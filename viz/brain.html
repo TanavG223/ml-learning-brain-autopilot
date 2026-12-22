@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Universal Autopilot · 2nd Brain</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e13'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%23c792ea'/%3E%3Ccircle cx='22' cy='9' r='2.5' fill='%235aa8ff'/%3E%3Ccircle cx='17' cy='22' r='3.5' fill='%233ddc84'/%3E%3Cpath d='M10 11 22 9M10 11l7 11M22 9l-5 13' stroke='%23ffffff55' stroke-width='1.2'/%3E%3C/svg%3E" />
+  </head>
+  <body class="brain">
+    <div id="b-app">
+      <header id="b-top">
+        <div class="b-title">
+          <a href="./" class="b-back" title="Back to the live drive">◂ Live</a>
+          <h1>2nd Brain</h1>
+          <span id="b-live" class="b-live" title="Polling the vault">●</span>
+        </div>
+        <div id="b-stats" class="b-stats">—</div>
+        <input id="b-search" type="search" placeholder="Search notes…  (crash, blinker, truck…)" autocomplete="off" />
+        <div class="b-actions">
+          <button id="b-ingest" title="Re-read torture runs, exams, models and the crash library into the vault">Ingest</button>
+          <button id="b-fit" title="Fit graph to view">Fit</button>
+        </div>
+      </header>
+      <nav id="b-kinds" aria-label="Note kinds"></nav>
+      <main id="b-main">
+        <canvas id="b-canvas"></canvas>
+        <section id="b-feed" aria-label="What the brain learned recently">
+          <h3>Learning now</h3>
+          <ul id="b-feed-list"></ul>
+        </section>
+        <div id="b-tip" hidden></div>
+      </main>
+      <aside id="b-note" aria-label="Selected note">
+        <div class="b-empty">
+          <p><b>Click a note.</b></p>
+          <p>Every crash, cause, lesson, belief, model and exam result the driving brain has, linked like an Obsidian vault.</p>
+          <p>Beliefs are <b>overridden</b> when what it sees on the road contradicts them. The old version stays, struck through and linked to what replaced it.</p>
+          <p>Thoughts and concepts are an <b>audit log</b>: what it decided, and whether a collision followed within four seconds. They explain its driving and do not change it.</p>
+          <p>What can change its driving: two of the beliefs, the surprise model, the motion forecaster, and the numbers it tuned in practice. Measured by switching each off, the forecaster makes a clear difference; the beliefs and the practice tuning do not yet.</p>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="/src/brain/main.ts"></script>
+  </body>
+</html>

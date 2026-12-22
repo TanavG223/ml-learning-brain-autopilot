@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Universal Autopilot · Live View</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e13'/%3E%3Cpath d='M9 26 14 6h4l5 20' stroke='%232f86ff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="viewport">
+        <div id="scene-host"></div>
+
+        <section id="hud" aria-label="Driving status">
+          <div class="speed-row">
+            <div class="speed"><span id="speed">0</span><small>MPH</small></div>
+            <div id="limit-sign" class="limit" hidden><small>SPEED<br />LIMIT</small><b id="limit">--</b></div>
+          </div>
+          <div class="ap-row">
+            <svg id="blink-l" class="blink" viewBox="0 0 24 24" aria-label="left blinker"><path d="M10 5 3 12l7 7v-4h11V9H10z" /></svg>
+            <span id="ap" class="ap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" /><circle cx="12" cy="12" r="2.6" fill="currentColor" /><path d="M3.5 11h6M14.5 11h6M12 14.6V21" stroke="currentColor" stroke-width="2.4" /></svg><span id="ap-text">—</span></span>
+            <svg id="blink-r" class="blink" viewBox="0 0 24 24" aria-label="right blinker"><path d="m14 5 7 7-7 7v-4H3V9h11z" /></svg>
+          </div>
+          <div id="ruleset" class="chip" title="Active traffic-law ruleset">—</div>
+          <div id="perc" class="perc" hidden title="Agents seen by at least one camera this frame · agents within 80 m that no camera can see">
+            <span id="perc-mode" class="perc-mode">CAMERAS</span>
+            <span>Seeing <b id="perc-seeing">0</b></span><span class="sep">·</span><span>Hidden <b id="perc-hidden">0</b></span>
+          </div>
+          <div id="wx" class="wx" hidden title="Top: the real weather (sim truth). Bottom: what the brain worked out on its own from its 4 cameras and its tyres — it is never told.">
+            <div class="wx-row"><span id="wx-label" class="wx-label">Clear</span><span class="wx-truth">grip <b id="wx-mu">1.00</b> · see <b id="wx-vis">—</b></span></div>
+            <div class="wx-row wx-brain"><span class="wx-tag">BRAIN</span><span>thinks <b id="wx-cue">dry</b> · grip <b id="wx-bmu">—</b> · sees <b id="wx-bvis">—</b> · max <b id="wx-vmax">—</b></span></div>
+          </div>
+        </section>
+
+        <section id="nav">
+          <div class="nav-row">
+            <div id="sigw" class="card sigw" hidden data-color="" role="status" aria-live="polite" aria-label="Traffic signal ahead">
+              <div class="sigw-head" aria-hidden="true">
+                <i class="lamp" data-c="R"></i><i class="lamp" data-c="Y"></i><i class="lamp" data-c="G"></i>
+              </div>
+              <div class="sigw-body">
+                <div class="sigw-state"><b id="sigw-color">—</b><span id="sigw-move" class="sigw-move"></span></div>
+                <div class="sigw-meta"><span id="sigw-dist" class="sigw-dist"></span><span id="sigw-count" class="sigw-count" hidden></span></div>
+              </div>
+            </div>
+            <div id="maneuver" class="card maneuver" hidden>
+              <div id="m-icon" class="m-icon"></div>
+              <div class="m-body">
+                <div id="m-dist" class="m-dist"></div>
+                <div id="m-text" class="m-text"></div>
+              </div>
+            </div>
+          </div>
+          <div id="dest" class="card dest" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
+            <span id="dest-name"></span>
+            <span id="dest-roam" class="roam" hidden>(free roam)</span>
+            <span id="dest-eta" class="muted"></span>
+          </div>
+          <div id="scn" class="card scn" hidden data-status="running" role="status" aria-live="polite">
+            <div class="scn-row">
+              <span class="scn-tag">Scenario</span>
+              <b id="scn-name" class="scn-name"></b>
+              <span id="scn-driver" class="scn-driver"></span>
+              <span id="scn-status" class="scn-status"></span>
+              <span id="scn-t" class="scn-t"></span>
+            </div>
+            <div id="scn-note" class="scn-note"></div>
+            <div class="scn-actions">
+              <button id="scn-other" class="scn-other">Replay with naive driver</button>
+              <button id="scn-again">Replay</button>
+              <button id="scn-exit" title="Leave the scenario and reset to the selected map">Exit</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="crash-flash" aria-hidden="true"></div>
+
+        <div id="topright">
+          <div id="conn" class="conn" data-state="connecting"><i></i><span id="conn-text">Connecting…</span></div>
+          <div class="badges">
+            <span id="paused-badge" class="badge" hidden>PAUSED</span>
+            <span id="manual-badge" class="badge warn" hidden>MANUAL CONTROL</span>
+            <span id="simspeed-badge" class="badge" hidden></span>
+          </div>
+        </div>
+
+        <div id="minimap-wrap" class="minimap-wrap" title="Click to set the nearest destination">
+          <canvas id="minimap" width="200" height="200"></canvas>
+        </div>
+
+        <button id="cam-btn" class="cam-btn" title="Cycle camera (C)">Chase cam · C</button>
+
+        <canvas id="cam-main-boxes" class="cam-main-boxes" aria-hidden="true"></canvas>
+        <div id="cam-main-tag" class="cam-main-tag" hidden></div>
+        <div id="camstrip" class="camstrip" hidden aria-label="Ego camera views (click one to make it the main view)">
+          <canvas id="camstrip-boxes" class="camstrip-boxes" aria-hidden="true"></canvas>
+        </div>
+
+        <div id="empty" class="empty">
+          <div class="empty-card">
+            <div class="spinner"></div>
+            <h1 id="empty-title">Waiting for simulator</h1>
+            <p id="empty-sub">Connecting to <code id="empty-url"></code></p>
+            <p class="muted small">Loading the whole city takes a few seconds.</p>
+          </div>
+        </div>
+      </main>
+
+      <aside id="thinking" aria-label="What the planner is thinking">
+        <header>
+          <h2>Thinking</h2>
+          <div id="reason" class="reason">—</div>
+        </header>
+        <section id="b2">
+          <h3>2nd brain — learning <a id="b2-open" class="mini b2-open" href="./brain.html" target="_blank" title="Open the 2nd brain graph">open graph ↗</a></h3>
+          <div id="b2-stats" class="muted">—</div>
+          <ul id="b2-recent" class="checks b2-recent"></ul>
+        </section>
+        <section>
+          <h3>Stress-test incidents <span class="muted" id="inc-run"></span>
+            <button id="inc-refresh" class="mini" title="reload the latest torture-test results">↻</button></h3>
+          <ul id="incidents" class="checks incidents"><li class="muted">Loading…</li></ul>
+        </section>
+        <section>
+          <h3>Watching <span class="muted">(learned from what they did)</span></h3>
+          <ul id="watch" class="checks"><li class="muted">Nobody unusual</li></ul>
+        </section>
+        <section>
+          <h3>Candidate plans</h3>
+          <ol id="cands" class="cands"></ol>
+        </section>
+        <section>
+          <h3>Law checks <span id="law-ruleset" class="muted"></span></h3>
+          <ul id="checks" class="checks"></ul>
+        </section>
+        <section>
+          <h3>Metrics</h3>
+          <div id="metrics" class="metrics"></div>
+        </section>
+        <section class="log-sec">
+          <h3>Events <button id="log-clear" class="link">clear</button></h3>
+          <ol id="events" class="events"></ol>
+        </section>
+      </aside>
+
+      <footer id="controls" aria-label="Controls">
+        <div class="grp">
+          <select id="c-map" title="Map"><option value="metro">Metro</option><option value="city">City</option><option value="highway">Highway</option></select>
+          <select id="c-stress" title="Stress level"><option value="off">Stress: off</option><option value="normal" selected>Stress: normal</option><option value="extreme">Stress: extreme</option></select>
+          <select id="c-weather" title="Weather (the brain is not told — it has to work it out from its cameras and tyres)"><option value="clear">Weather: clear</option><option value="rain">Weather: rain</option><option value="heavy_rain">Weather: heavy rain</option><option value="fog">Weather: fog</option><option value="dense_fog">Weather: dense fog</option><option value="snow">Weather: snow</option><option value="storm">Weather: storm</option><option value="changing">Weather: changing</option></select>
+          <input id="c-seed" type="number" min="0" step="1" placeholder="seed" title="Seed (blank = random)" />
+          <button id="c-reset" title="Reset the simulation">Reset</button>
+          <select id="c-law" title="Traffic laws: which US state's rules the car is judged by (real-city maps use their own state)"><option value="">Laws: US generic</option></select>
+        </div>
+        <div class="grp">
+          <select id="c-dest" title="Destination"><option value="">No destination</option></select>
+          <button id="c-exit-take" title="Take the next exit">Take exit</button>
+          <button id="c-exit-skip" title="Skip the next exit">Skip exit</button>
+          <button id="c-tour" class="toggle tour" title="Auto-tour: pick destinations across city and highway">Tour</button>
+        </div>
+        <div class="grp" id="c-scn-grp" title="Scripted crash scenarios" hidden>
+          <select id="c-scn" title="Scenario"><option value="">Scenarios…</option></select>
+          <div class="seg" id="c-driver" title="Who drives the scenario">
+            <button data-v="planner" class="on">Planner (ours)</button><button data-v="naive">Naive driver</button><button data-v="oracle" title="Oracle: planner with perfect perception (sees everything)" hidden>Oracle</button>
+          </div>
+          <button id="c-scn-run" disabled>Run</button>
+        </div>
+        <div class="grp">
+          <button id="c-lane-l" title="Lane change left (←)">◀ Lane</button>
+          <button id="c-lane-r" title="Lane change right (→)">Lane ▶</button>
+        </div>
+        <div class="grp seg" id="c-profile" title="Driving mode: how brisk it drives and how far over the limit it may go">
+          <button data-v="chill" title="Relaxed: never over the limit, long gaps, few lane changes">Chill</button><button data-v="normal" class="on" title="Everyday driving: up to 3 mph over">Standard</button><button data-v="hurry" title="Brisker, more lane changes: up to 6 mph over">Hurry</button><button data-v="madmax" title="Most assertive: up to 10 mph over on a clear, dry road. Same safety checks">Mad Max</button>
+        </div>
+        <div class="grp" title="Speed offset vs. the limit">
+          <label for="c-offset" class="lbl">Speed</label>
+          <input id="c-offset" type="range" min="-20" max="20" step="1" value="0" />
+          <output id="c-offset-v">+0%</output>
+        </div>
+        <div class="grp">
+          <button id="c-takeover" class="toggle" title="Take over (T); hold ↑/↓ for throttle/brake">Take over · T</button>
+          <button id="c-thr-up" class="hold" title="Throttle (hold ↑)" disabled>▲</button>
+          <button id="c-thr-dn" class="hold" title="Brake (hold ↓)" disabled>▼</button>
+        </div>
+        <div class="grp">
+          <button id="c-pause" title="Pause / resume (Space)">Pause</button>
+          <button id="c-step" title="Step one tick while paused (.)">Step</button>
+          <div class="seg" id="c-speed" title="Simulation speed">
+            <button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="4">4×</button><button data-v="8">8×</button>
+          </div>
+        </div>
+        <div class="grp" id="c-perc-grp" title="What the planner perceives: the 4-camera rig (occlusion, range, FOV) or ground truth" hidden>
+          <span class="lbl">Perception</span>
+          <div class="seg" id="c-perc">
+            <button data-v="cameras" class="on">Cameras</button><button data-v="truth">Ground truth</button>
+          </div>
+        </div>
+        <div class="grp">
+          <label class="chk" title="Camera views strip (V)"><input type="checkbox" id="c-show-strip" checked />Cameras</label>
+          <label class="chk" title="Camera coverage wedges on the ground"><input type="checkbox" id="c-show-fov" />Coverage</label>
+          <label class="chk"><input type="checkbox" id="c-show-cands" checked />Candidates</label>
+          <label class="chk"><input type="checkbox" id="c-show-preds" checked />Predictions</label>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>inspect:loading</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0b0e13;
+        overflow: hidden;
+      }
+      #sheet {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      /* the live scene's renderer draws here, one view at a time; only the contact sheet is shown */
+      #scene-host {
+        position: absolute;
+        left: 0;
+        top: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sheet"></canvas>
+    <div id="scene-host"></div>
+    <script type="module" src="/src/inspect.ts"></script>
+  </body>
+</html>
