@@ -1,0 +1,66 @@
+{
+ "values": {
+  "dodge.lead_s": 6.422,
+  "dodge.room": 0.56,
+  "ego.wary": 2.792,
+  "dodge.edge": 1.317,
+  "around.watch_s": 3.0,
+  "around.queue_s": 9.64,
+  "around.keep_back": 9.0,
+  "around.clear": 0.537,
+  "around.v_pass": 7.0,
+  "around.margin_s": 1.5,
+  "ego.room_side": 1.2,
+  "ego.gap_offer_s": 3.19
+ },
+ "learned": "2026-12-22 03:42",
+ "from": {
+  "cases": 16,
+  "cost": [
+   597.4,
+   530.4
+  ],
+  "crashes": [
+   10,
+   9
+  ],
+  "moved": {
+   "dodge.lead_s": [
+    7.0,
+    6.422
+   ],
+   "dodge.room": [
+    0.35,
+    0.56
+   ],
+   "ego.wary": [
+    2.2,
+    2.792
+   ],
+   "dodge.edge": [
+    1.7,
+    1.317
+   ],
+   "around.queue_s": [
+    15.0,
+    9.64
+   ],
+   "around.clear": [
+    0.55,
+    0.537
+   ],
+   "ego.gap_offer_s": [
+    4.0,
+    3.19
+   ]
+  },
+  "fresh": [
+   -5.5,
+   -11.0
+  ],
+  "fresh_crashes": [
+   1,
+   1
+  ]
+ }
+}
