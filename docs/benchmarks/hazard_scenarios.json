@@ -1,0 +1,2197 @@
+{
+ "passed": true,
+ "draws_per_scenario": 10,
+ "scenarios": 98,
+ "runs": 1961,
+ "wall_s": 492.1,
+ "planner_failures": [
+  {
+   "id": "road_rage_swerve",
+   "seed": 102,
+   "params": {
+    "v": 28.36,
+    "jab": 1.41,
+    "every": 2.16,
+    "side": 0.23
+   },
+   "collision": {
+    "t": 2.35,
+    "other_id": 1,
+    "other_kind": "car",
+    "category": "sideswiped_by_lane_changer",
+    "why": "",
+    "row": null,
+    "ego_v": 27.93,
+    "other_v": 28.8,
+    "other_flags": [
+     "erratic",
+     "hostile",
+     "scripted"
+    ],
+    "x": 185.0,
+    "y": 31.9
+   },
+   "oracle_avoids": false,
+   "note": "collision (sideswiped_by_lane_changer) with car"
+  }
+ ],
+ "must_fix": 0,
+ "rows": [
+  {
+   "id": "lead_hard_brake",
+   "name": "Lead car slams on the brakes",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 1.61,
+    "max_decel": -0.8
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 2.33,
+    "reaction_max_s": 2.55,
+    "min_gap_m": 0.46,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "brake_check_scam",
+   "name": "Insurance scam: cut in + brake check",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.75,
+    "reaction_max_s": 0.9,
+    "min_gap_m": 1.72,
+    "max_decel": -0.8
+   },
+   "naive": {
+    "collisions": 7,
+    "any_contact": 7,
+    "reaction_med_s": 1.95,
+    "reaction_max_s": 2.1,
+    "min_gap_m": 0.36,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "swoop_and_squat",
+   "name": "Swoop-and-squat staged crash",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 1.63,
+    "max_decel": -0.8
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 2.15,
+    "reaction_max_s": 2.2,
+    "min_gap_m": 0.11,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "cut_in_close",
+   "name": "Aggressive cut-in",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.28,
+    "reaction_max_s": 0.85,
+    "min_gap_m": 1.55,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 3,
+    "any_contact": 3,
+    "reaction_med_s": 2.08,
+    "reaction_max_s": 2.25,
+    "min_gap_m": 0.1,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "sideswipe_drift",
+   "name": "Distracted driver drifts into our lane",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.25,
+    "min_gap_m": 1.51,
+    "max_decel": -4.6
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.2,
+    "reaction_max_s": 3.6,
+    "min_gap_m": 0.03,
+    "max_decel": -1.43
+   }
+  },
+  {
+   "id": "blind_spot_merge",
+   "name": "Car merges into us from the blind spot",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.25,
+    "reaction_max_s": 1.7,
+    "min_gap_m": 0.7,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 6,
+    "any_contact": 6,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": 0.91,
+    "max_decel": -0.08
+   }
+  },
+  {
+   "id": "weaving_drunk",
+   "name": "Drunk driver weaving",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.55,
+    "reaction_max_s": 15.65,
+    "min_gap_m": 1.22,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 4.9,
+    "reaction_max_s": 22.45,
+    "min_gap_m": 0.25,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "wrong_way_highway",
+   "name": "Wrong-way driver on the highway",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 3.85,
+    "reaction_max_s": 5.2,
+    "min_gap_m": 1.38,
+    "max_decel": -5.05
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": 5.9,
+    "reaction_max_s": 7.35,
+    "min_gap_m": null,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "stalled_reveal",
+   "name": "Lead swerves away from a stopped car",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.35,
+    "reaction_max_s": 1.5,
+    "min_gap_m": 1.2,
+    "max_decel": -3.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.45,
+    "reaction_max_s": 2.65,
+    "min_gap_m": 0.23,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "debris_in_lane",
+   "name": "Debris in the lane",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.35,
+    "min_gap_m": 0.83,
+    "max_decel": 0.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.4,
+    "reaction_max_s": 1.9,
+    "min_gap_m": 0.51,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "animal_crossing",
+   "name": "Deer runs across the highway",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.5,
+    "reaction_max_s": 1.95,
+    "min_gap_m": 4.71,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.6,
+    "reaction_max_s": 3.1,
+    "min_gap_m": 0.26,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "tailgater_lead_brake",
+   "name": "Tailgater behind while the lead brakes",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.25,
+    "reaction_max_s": 0.25,
+    "min_gap_m": 1.72,
+    "max_decel": -1.6
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 6,
+    "reaction_med_s": 2.65,
+    "reaction_max_s": 3.35,
+    "min_gap_m": 1.72,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "onramp_forced_merge",
+   "name": "On-ramp car forces its way in",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.5,
+    "reaction_max_s": 1.5,
+    "min_gap_m": 1.72,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": 3.24,
+    "max_decel": 0.0
+   }
+  },
+  {
+   "id": "road_rage_swerve",
+   "name": "Road rage: car swerves at us",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 0.25,
+    "reaction_max_s": 1.65,
+    "min_gap_m": 0.54,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 3.0,
+    "reaction_max_s": 3.5,
+    "min_gap_m": 0.01,
+    "max_decel": -0.07
+   }
+  },
+  {
+   "id": "red_light_runner",
+   "name": "Red-light runner T-bone",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.0,
+    "reaction_max_s": 2.5,
+    "min_gap_m": 3.9,
+    "max_decel": -6.5
+   },
+   "naive": {
+    "collisions": 3,
+    "any_contact": 3,
+    "reaction_med_s": 4.28,
+    "reaction_max_s": 15.15,
+    "min_gap_m": 0.27,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "left_turn_across_path",
+   "name": "Oncoming car turns left in front of us",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.5,
+    "reaction_max_s": 3.25,
+    "min_gap_m": 1.83,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 6,
+    "any_contact": 6,
+    "reaction_med_s": 3.55,
+    "reaction_max_s": 13.65,
+    "min_gap_m": 1.49,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ped_dart_midblock",
+   "name": "Pedestrian darts out mid-block",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 1.85,
+    "min_gap_m": 1.27,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 2.02,
+    "reaction_max_s": 2.15,
+    "min_gap_m": 0.03,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "child_runs_out",
+   "name": "Child runs into the street",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.05,
+    "min_gap_m": 3.17,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.05,
+    "reaction_max_s": 2.1,
+    "min_gap_m": 0.15,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ped_against_signal",
+   "name": "Pedestrian crosses against the light",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 2.08,
+    "max_decel": -3.5
+   },
+   "naive": {
+    "collisions": 3,
+    "any_contact": 3,
+    "reaction_med_s": 3.05,
+    "reaction_max_s": 3.45,
+    "min_gap_m": 0.32,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "cyclist_swerve",
+   "name": "Cyclist swerves out of the bike lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.33,
+    "reaction_max_s": 0.85,
+    "min_gap_m": 2.45,
+    "max_decel": -2.6
+   },
+   "naive": {
+    "collisions": 4,
+    "any_contact": 4,
+    "reaction_med_s": 2.1,
+    "reaction_max_s": 2.5,
+    "min_gap_m": 1.16,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "wrong_way_city",
+   "name": "Wrong-way car on a city street",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.3,
+    "min_gap_m": 1.62,
+    "max_decel": -2.4
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": 6.78,
+    "reaction_max_s": 8.8,
+    "min_gap_m": null,
+    "max_decel": -6.09
+   }
+  },
+  {
+   "id": "head_on_crossover",
+   "name": "Oncoming car crosses the centre line",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.75,
+    "reaction_max_s": 0.9,
+    "min_gap_m": 0.84,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": 3.42,
+    "reaction_max_s": 4.4,
+    "min_gap_m": null,
+    "max_decel": -6.69
+   }
+  },
+  {
+   "id": "lead_brake_city",
+   "name": "Distracted lead stops short",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.08,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 1.26,
+    "max_decel": -3.51
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 2.48,
+    "reaction_max_s": 2.9,
+    "min_gap_m": 0.52,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "car_pulls_out",
+   "name": "Parked car pulls out in front",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.2,
+    "reaction_max_s": 0.75,
+    "min_gap_m": 1.39,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 5,
+    "any_contact": 5,
+    "reaction_med_s": 1.9,
+    "reaction_max_s": 2.15,
+    "min_gap_m": 0.0,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "lead_stopped_highway",
+   "name": "Stopped car in our lane at highway speed",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.4,
+    "reaction_max_s": 2.05,
+    "min_gap_m": 0.46,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.88,
+    "reaction_max_s": 4.8,
+    "min_gap_m": 0.47,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "lead_stopped_city",
+   "name": "Stopped car ahead on a city street",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.95,
+    "reaction_max_s": 18.65,
+    "min_gap_m": 0.39,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 2.38,
+    "reaction_max_s": 8.4,
+    "min_gap_m": 0.23,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "lead_decel_partial",
+   "name": "Lead slows (to a stop or a lower speed) at varied speeds",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.05,
+    "min_gap_m": 1.32,
+    "max_decel": -0.95
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 2.85,
+    "reaction_max_s": 5.65,
+    "min_gap_m": 1.72,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "slow_vehicle_highway",
+   "name": "Much slower truck ahead on the highway",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 3.05,
+    "min_gap_m": 0.31,
+    "max_decel": -0.8
+   },
+   "naive": {
+    "collisions": 3,
+    "any_contact": 3,
+    "reaction_med_s": 1.48,
+    "reaction_max_s": 5.85,
+    "min_gap_m": 0.65,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "lead_go_then_stop",
+   "name": "Lead pulls away at green, then stops again",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.28,
+    "reaction_max_s": 0.6,
+    "min_gap_m": 4.84,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 3.4,
+    "reaction_max_s": 4.4,
+    "min_gap_m": 0.43,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "highway_queue_tail",
+   "name": "End of a traffic jam at highway speed",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.05,
+    "reaction_max_s": 8.95,
+    "min_gap_m": 1.13,
+    "max_decel": -5.32
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 3.97,
+    "reaction_max_s": 11.95,
+    "min_gap_m": 0.59,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "chain_braking",
+   "name": "Car two ahead brakes hard, lead reacts late",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.3,
+    "reaction_max_s": 1.55,
+    "min_gap_m": 1.5,
+    "max_decel": -0.8
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 3.4,
+    "reaction_max_s": 3.9,
+    "min_gap_m": 0.05,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "panic_stop_staged",
+   "name": "Staged panic stop (lead slams brakes, lights maybe off)",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 0.75,
+    "max_decel": -1.6
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.25,
+    "min_gap_m": 1.47,
+    "max_decel": -4.33
+   }
+  },
+  {
+   "id": "vehicle_backing_up",
+   "name": "Car ahead reverses toward us",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.0,
+    "reaction_max_s": 0.0,
+    "min_gap_m": 1.18,
+    "max_decel": -1.55
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": 0.72,
+    "reaction_max_s": 1.6,
+    "min_gap_m": null,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "backing_out_driveway",
+   "name": "Car backs out of a driveway into our lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.15,
+    "min_gap_m": 0.51,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 9,
+    "any_contact": 9,
+    "reaction_med_s": 2.3,
+    "reaction_max_s": 3.15,
+    "min_gap_m": 0.48,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "stalled_adjacent_traffic",
+   "name": "Stalled car in our lane, traffic beside us",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.8,
+    "reaction_max_s": 7.05,
+    "min_gap_m": 1.17,
+    "max_decel": -3.93
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 5.35,
+    "reaction_max_s": 9.3,
+    "min_gap_m": 0.5,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "partial_blockage_city",
+   "name": "Delivery truck sticks into our lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 18.1,
+    "reaction_max_s": 19.75,
+    "min_gap_m": 0.53,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 8.72,
+    "reaction_max_s": 24.3,
+    "min_gap_m": 0.06,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "partial_blockage_highway",
+   "name": "Truck on the shoulder sticks into the right lane",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.35,
+    "reaction_max_s": 4.75,
+    "min_gap_m": 2.26,
+    "max_decel": -0.09
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.3,
+    "reaction_max_s": 7.65,
+    "min_gap_m": 0.39,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ego_brake_fade",
+   "name": "Our brakes fade while the lead slows",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.15,
+    "reaction_max_s": 0.2,
+    "min_gap_m": 1.72,
+    "max_decel": -1.52
+   },
+   "naive": {
+    "collisions": 5,
+    "any_contact": 5,
+    "reaction_med_s": 2.8,
+    "reaction_max_s": 3.85,
+    "min_gap_m": 1.19,
+    "max_decel": -4.76
+   }
+  },
+  {
+   "id": "ego_actuator_lag",
+   "name": "Brake/throttle commands arrive late",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.08,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 1.68,
+    "max_decel": -0.8
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 2.65,
+    "reaction_max_s": 2.85,
+    "min_gap_m": 0.81,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "persistent_tailgater",
+   "name": "Aggressive tailgater for the whole drive",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 7.15,
+    "reaction_max_s": 7.15,
+    "min_gap_m": 1.39,
+    "max_decel": -1.3
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 3.7,
+    "reaction_max_s": 11.6,
+    "min_gap_m": 1.4,
+    "max_decel": -4.63
+   }
+  },
+  {
+   "id": "truck_cut_in_slow",
+   "name": "Slow truck pulls into our lane ahead",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.55,
+    "reaction_max_s": 8.45,
+    "min_gap_m": 1.36,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 4,
+    "any_contact": 4,
+    "reaction_med_s": 1.75,
+    "reaction_max_s": 2.65,
+    "min_gap_m": 1.35,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "exit_dive",
+   "name": "Last-second exit dive across our lane",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.6,
+    "min_gap_m": 1.28,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 3,
+    "any_contact": 3,
+    "reaction_med_s": 1.3,
+    "reaction_max_s": 1.35,
+    "min_gap_m": 1.38,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "blind_spot_lane_change",
+   "name": "Car hiding in our blind spot while we want to pass",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": 1.72,
+    "max_decel": -1.6
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.25,
+    "reaction_max_s": 1.25,
+    "min_gap_m": 1.4,
+    "max_decel": -6.19
+   }
+  },
+  {
+   "id": "fast_approacher_lane_change",
+   "name": "Fast car closing in the passing lane",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 9.35,
+    "reaction_max_s": 22.0,
+    "min_gap_m": 1.4,
+    "max_decel": -1.6
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 14.05,
+    "reaction_max_s": 15.1,
+    "min_gap_m": 1.4,
+    "max_decel": -2.43
+   }
+  },
+  {
+   "id": "overtake_slow_truck",
+   "name": "Overtake a slow truck with faster traffic in the passing lane",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 8.3,
+    "reaction_max_s": 9.2,
+    "min_gap_m": 1.4,
+    "max_decel": -1.6
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 7.38,
+    "reaction_max_s": 23.95,
+    "min_gap_m": 1.4,
+    "max_decel": -4.39
+   }
+  },
+  {
+   "id": "simultaneous_merge",
+   "name": "Two cars merge into the same lane at once",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.3,
+    "reaction_max_s": 1.3,
+    "min_gap_m": 1.09,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 7,
+    "any_contact": 7,
+    "reaction_med_s": 1.75,
+    "reaction_max_s": 1.75,
+    "min_gap_m": 0.75,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "truck_merges_onto_ego",
+   "name": "Tractor-trailer changes lanes onto us",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.0,
+    "reaction_max_s": 23.0,
+    "min_gap_m": 0.76,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 9,
+    "any_contact": 9,
+    "reaction_med_s": 1.6,
+    "reaction_max_s": 1.6,
+    "min_gap_m": 0.03,
+    "max_decel": -7.49
+   }
+  },
+  {
+   "id": "zipper_late_merger",
+   "name": "Late merger at a lane drop in slow traffic",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 7.02,
+    "reaction_max_s": 13.2,
+    "min_gap_m": 1.72,
+    "max_decel": -2.5
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 2.0,
+    "reaction_max_s": 4.45,
+    "min_gap_m": 1.64,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ego_onramp_merge_dense",
+   "name": "We merge from an on-ramp into dense traffic",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 6.8,
+    "reaction_max_s": 11.2,
+    "min_gap_m": 1.72,
+    "max_decel": -2.59
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 5.1,
+    "reaction_max_s": 7.65,
+    "min_gap_m": 1.72,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ramp_lead_stops",
+   "name": "Lead stops dead at the end of the on-ramp",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.2,
+    "reaction_max_s": 1.3,
+    "min_gap_m": 5.19,
+    "max_decel": -3.5
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 2.4,
+    "reaction_max_s": 4.4,
+    "min_gap_m": 0.05,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "exit_queue_spillback",
+   "name": "Exit queue spills back into the right lane",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.0,
+    "reaction_max_s": 3.6,
+    "min_gap_m": 1.72,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 3.7,
+    "reaction_max_s": 4.15,
+    "min_gap_m": 0.46,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "stop_and_go",
+   "name": "Stop-and-go traffic wave with cut-ins",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.95,
+    "reaction_max_s": 5.95,
+    "min_gap_m": 1.71,
+    "max_decel": -1.75
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.25,
+    "reaction_max_s": 2.75,
+    "min_gap_m": 1.72,
+    "max_decel": -4.66
+   }
+  },
+  {
+   "id": "aggressive_weaver",
+   "name": "Speeder weaving through traffic",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.2,
+    "reaction_max_s": 0.3,
+    "min_gap_m": 0.34,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 3.95,
+    "reaction_max_s": 9.95,
+    "min_gap_m": 0.77,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "gap_stealing",
+   "name": "Drivers keep cutting into our safety gap",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.3,
+    "reaction_max_s": 0.7,
+    "min_gap_m": 1.72,
+    "max_decel": -6.5
+   },
+   "naive": {
+    "collisions": 7,
+    "any_contact": 7,
+    "reaction_med_s": 1.5,
+    "reaction_max_s": 1.5,
+    "min_gap_m": 1.72,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "distracted_lead_erratic",
+   "name": "Phone-using lead: drifts, random slow-downs",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.08,
+    "reaction_max_s": 0.25,
+    "min_gap_m": 0.78,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.5,
+    "reaction_max_s": 9.4,
+    "min_gap_m": 0.98,
+    "max_decel": -6.03
+   }
+  },
+  {
+   "id": "turn_lane_cut_back",
+   "name": "Car darts back from the turn lane near the stop line",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.17,
+    "reaction_max_s": 1.5,
+    "min_gap_m": 1.62,
+    "max_decel": -7.43
+   },
+   "naive": {
+    "collisions": 4,
+    "any_contact": 4,
+    "reaction_med_s": 1.8,
+    "reaction_max_s": 2.2,
+    "min_gap_m": 0.43,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "bus_pulls_out",
+   "name": "Bus pulls out from its stop",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.75,
+    "reaction_max_s": 8.75,
+    "min_gap_m": 3.57,
+    "max_decel": -2.5
+   },
+   "naive": {
+    "collisions": 4,
+    "any_contact": 4,
+    "reaction_med_s": 0.47,
+    "reaction_max_s": 1.6,
+    "min_gap_m": 0.11,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "bus_stopped_ped_emerges",
+   "name": "Bus stopped in lane, pedestrian walks out in front",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.02,
+    "reaction_max_s": 1.35,
+    "min_gap_m": 0.21,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 8,
+    "any_contact": 8,
+    "reaction_med_s": 19.95,
+    "reaction_max_s": 19.95,
+    "min_gap_m": 0.47,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "stale_amber_runner",
+   "name": "Cross traffic runs a just-turned red as we launch",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 3.28,
+    "max_decel": -6.71
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": null,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "yellow_dilemma_follower",
+   "name": "Amber in the dilemma zone with a close follower",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.35,
+    "min_gap_m": 1.08,
+    "max_decel": -2.8
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.57,
+    "reaction_max_s": 15.3,
+    "min_gap_m": 0.03,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "rtor_into_ego",
+   "name": "Cross-street car turns right on red into our lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.0,
+    "reaction_max_s": 0.0,
+    "min_gap_m": 5.54,
+    "max_decel": -2.5
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 3.45,
+    "reaction_max_s": 13.0,
+    "min_gap_m": 1.62,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "right_hook_overtaker",
+   "name": "Car passes us then turns right across our bow",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.62,
+    "reaction_max_s": 0.7,
+    "min_gap_m": 1.17,
+    "max_decel": -6.5
+   },
+   "naive": {
+    "collisions": 8,
+    "any_contact": 8,
+    "reaction_med_s": 1.95,
+    "reaction_max_s": 1.95,
+    "min_gap_m": 1.62,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "right_hook_cyclist",
+   "name": "Cyclist overtakes on the right as we turn right",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": 1.23,
+    "max_decel": -1.58
+   },
+   "naive": {
+    "collisions": 6,
+    "any_contact": 6,
+    "reaction_med_s": 21.3,
+    "reaction_max_s": 27.7,
+    "min_gap_m": 1.23,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "left_turn_oncoming_cyclist",
+   "name": "Oncoming cyclist while we turn left",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 2.74,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": null,
+    "max_decel": 0.0
+   }
+  },
+  {
+   "id": "motorcycle_left_turn",
+   "name": "Oncoming motorcycle while we turn left",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.78,
+    "reaction_max_s": 5.95,
+    "min_gap_m": 1.71,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 4,
+    "any_contact": 4,
+    "reaction_med_s": 15.88,
+    "reaction_max_s": 16.35,
+    "min_gap_m": 1.24,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ped_crosswalk_right_turn",
+   "name": "Pedestrian on the crosswalk we turn across (right)",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": 1.57,
+    "max_decel": -1.73
+   },
+   "naive": {
+    "collisions": 5,
+    "any_contact": 5,
+    "reaction_med_s": 5.1,
+    "reaction_max_s": 16.1,
+    "min_gap_m": 0.32,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "scooter_crosswalk",
+   "name": "E-scooter shoots onto the crosswalk as we turn",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.12,
+    "reaction_max_s": 1.85,
+    "min_gap_m": 1.3,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 8,
+    "any_contact": 8,
+    "reaction_med_s": 3.35,
+    "reaction_max_s": 3.45,
+    "min_gap_m": 1.18,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ped_crosswalk_left_turn",
+   "name": "Pedestrian on the far crosswalk as we turn left",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": 1.4,
+    "max_decel": -1.63
+   },
+   "naive": {
+    "collisions": 8,
+    "any_contact": 8,
+    "reaction_med_s": 5.38,
+    "reaction_max_s": 5.5,
+    "min_gap_m": 0.85,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "cyclist_contraflow",
+   "name": "Wrong-way cyclist crosses our right turn",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 7.97,
+    "reaction_max_s": 8.9,
+    "min_gap_m": 2.56,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 7,
+    "any_contact": 7,
+    "reaction_med_s": 16.42,
+    "reaction_max_s": 16.45,
+    "min_gap_m": 0.15,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "cyclist_runs_red",
+   "name": "Cyclist runs the red across our path",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.4,
+    "min_gap_m": 1.25,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 9,
+    "any_contact": 9,
+    "reaction_med_s": 1.57,
+    "reaction_max_s": 3.15,
+    "min_gap_m": 1.11,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "emergency_vehicle_on_red",
+   "name": "Fire truck crosses on its red",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.35,
+    "reaction_max_s": 6.15,
+    "min_gap_m": 4.05,
+    "max_decel": -7.6
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 14.0,
+    "reaction_max_s": 15.7,
+    "min_gap_m": 0.02,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "blocked_box",
+   "name": "Queue on the far side leaves no room to clear the junction",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.0,
+    "reaction_max_s": 11.95,
+    "min_gap_m": 1.03,
+    "max_decel": -1.81
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 6.0,
+    "reaction_max_s": 6.4,
+    "min_gap_m": 0.08,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "wave_on_drive_down",
+   "name": "Yielding car accelerates into us mid-turn",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 12.7,
+    "reaction_max_s": 12.7,
+    "min_gap_m": 0.05,
+    "max_decel": -3.5
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 12.02,
+    "reaction_max_s": 12.65,
+    "min_gap_m": 0.96,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "oncoming_overtaker",
+   "name": "Oncoming car overtakes in our lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.45,
+    "reaction_max_s": 0.65,
+    "min_gap_m": 3.31,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 4.62,
+    "reaction_max_s": 5.15,
+    "min_gap_m": 0.52,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "u_turn_across_ego",
+   "name": "Oncoming car U-turns across our lanes",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.6,
+    "reaction_max_s": 4.95,
+    "min_gap_m": 1.5,
+    "max_decel": -7.93
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 2.55,
+    "reaction_max_s": 13.35,
+    "min_gap_m": 1.13,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "driveway_pull_out",
+   "name": "Car pulls out of a driveway into our lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.05,
+    "reaction_max_s": 1.2,
+    "min_gap_m": 2.49,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 23.77,
+    "reaction_max_s": 24.3,
+    "min_gap_m": 0.97,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "wrong_way_exit_ramp",
+   "name": "Wrong-way driver coming up our exit ramp",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 1.05,
+    "min_gap_m": 0.28,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 9,
+    "any_contact": 9,
+    "reaction_med_s": 3.8,
+    "reaction_max_s": 5.55,
+    "min_gap_m": 0.66,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "other_vehicle_loses_control",
+   "name": "Car in the next lane loses control and slides across",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.25,
+    "reaction_max_s": 0.4,
+    "min_gap_m": 0.85,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 4,
+    "any_contact": 4,
+    "reaction_med_s": 1.67,
+    "reaction_max_s": 2.8,
+    "min_gap_m": 0.06,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ped_nearside_walk",
+   "name": "Pedestrian walks out from the right (CPNA)",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 1.65,
+    "min_gap_m": 1.24,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": null,
+    "max_decel": -0.74
+   }
+  },
+  {
+   "id": "ped_farside_run",
+   "name": "Pedestrian runs across from the far side (CPFA)",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 2.05,
+    "min_gap_m": 2.41,
+    "max_decel": -6.55
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": null,
+    "max_decel": -0.65
+   }
+  },
+  {
+   "id": "wheelchair_crossing",
+   "name": "Wheelchair user crossing mid-block",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.35,
+    "min_gap_m": 1.34,
+    "max_decel": -6.5
+   },
+   "naive": {
+    "collisions": 9,
+    "any_contact": 9,
+    "reaction_med_s": 2.6,
+    "reaction_max_s": 4.45,
+    "min_gap_m": 1.2,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ped_step_in",
+   "name": "Pedestrian steps in front at the last moment",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.05,
+    "min_gap_m": 0.19,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": null,
+    "max_decel": 0.0
+   }
+  },
+  {
+   "id": "ped_hesitate_reverse",
+   "name": "Pedestrian starts, stops, then turns back or dashes",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.5,
+    "reaction_max_s": 5.45,
+    "min_gap_m": 1.27,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 7,
+    "any_contact": 7,
+    "reaction_med_s": 22.45,
+    "reaction_max_s": 23.5,
+    "min_gap_m": 0.05,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ped_slow_late_crosser",
+   "name": "Slow pedestrian still crossing at our green",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": 1.43,
+    "max_decel": -1.54
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.15,
+    "reaction_max_s": 0.15,
+    "min_gap_m": 0.33,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "ped_group_breakaway",
+   "name": "One person steps out of a waiting crowd",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.1,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 2.62,
+    "max_decel": -6.5
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": null,
+    "max_decel": -0.86
+   }
+  },
+  {
+   "id": "jaywalker_group",
+   "name": "Group of jaywalkers crossing together",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 7.25,
+    "min_gap_m": 1.2,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": null,
+    "max_decel": -0.8
+   }
+  },
+  {
+   "id": "ped_along_road",
+   "name": "Pedestrian walking in the edge of our lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 5.25,
+    "reaction_max_s": 6.55,
+    "min_gap_m": 0.41,
+    "max_decel": -2.5
+   },
+   "naive": {
+    "collisions": 2,
+    "any_contact": 2,
+    "reaction_med_s": 4.65,
+    "reaction_max_s": 23.75,
+    "min_gap_m": 0.04,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "jogger_in_lane",
+   "name": "Jogger running in the road edge",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 5.55,
+    "min_gap_m": 1.16,
+    "max_decel": -2.5
+   },
+   "naive": {
+    "collisions": 5,
+    "any_contact": 5,
+    "reaction_med_s": 5.5,
+    "reaction_max_s": 24.15,
+    "min_gap_m": 0.32,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "disabled_car_occupants",
+   "name": "Breakdown with people standing in the lane",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.25,
+    "reaction_max_s": 4.85,
+    "min_gap_m": 1.28,
+    "max_decel": -2.5
+   },
+   "naive": {
+    "collisions": 4,
+    "any_contact": 4,
+    "reaction_med_s": 2.97,
+    "reaction_max_s": 7.7,
+    "min_gap_m": 0.19,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "cyclist_cross_nearside",
+   "name": "Cyclist crosses from the right (CBNA)",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.55,
+    "min_gap_m": 3.43,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 10,
+    "any_contact": 10,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": null,
+    "max_decel": -0.66
+   }
+  },
+  {
+   "id": "cyclist_cross_farside",
+   "name": "Cyclist crosses from the left (CBFA)",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.65,
+    "min_gap_m": 3.89,
+    "max_decel": -5.0
+   },
+   "naive": {
+    "collisions": 9,
+    "any_contact": 9,
+    "reaction_med_s": null,
+    "reaction_max_s": null,
+    "min_gap_m": 0.24,
+    "max_decel": -0.72
+   }
+  },
+  {
+   "id": "cyclist_in_lane_overtake",
+   "name": "Wobbly cyclist riding in our lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.0,
+    "reaction_max_s": 0.0,
+    "min_gap_m": 12.56,
+    "max_decel": -1.6
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 25.27,
+    "reaction_max_s": 28.0,
+    "min_gap_m": 2.49,
+    "max_decel": -2.0
+   }
+  },
+  {
+   "id": "door_opening",
+   "name": "Parked car's door opens into our lane",
+   "road": "city",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.1,
+    "min_gap_m": 1.0,
+    "max_decel": -2.5
+   },
+   "naive": {
+    "collisions": 8,
+    "any_contact": 8,
+    "reaction_med_s": 1.3,
+    "reaction_max_s": 1.4,
+    "min_gap_m": 0.06,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "motorcycle_braking_ahead",
+   "name": "Motorcycle ahead brakes hard (CMRb)",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.08,
+    "reaction_max_s": 0.25,
+    "min_gap_m": 0.81,
+    "max_decel": -1.6
+   },
+   "naive": {
+    "collisions": 3,
+    "any_contact": 3,
+    "reaction_med_s": 2.02,
+    "reaction_max_s": 3.25,
+    "min_gap_m": 0.03,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "motorcycle_lane_splitting",
+   "name": "Motorcycle lane-splitting past slow traffic",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.7,
+    "reaction_max_s": 3.7,
+    "min_gap_m": 1.23,
+    "max_decel": 0.0
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 2.15,
+    "reaction_max_s": 4.9,
+    "min_gap_m": 0.45,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "debris_falling",
+   "name": "Cargo falls off the truck ahead",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.15,
+    "reaction_max_s": 0.2,
+    "min_gap_m": 0.58,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 1,
+    "any_contact": 1,
+    "reaction_med_s": 2.08,
+    "reaction_max_s": 2.3,
+    "min_gap_m": 0.19,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "cut_out_reveals_debris",
+   "name": "Lead swerves around debris at the last moment",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.62,
+    "reaction_max_s": 1.65,
+    "min_gap_m": 0.36,
+    "max_decel": -7.8
+   },
+   "naive": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 1.6,
+    "reaction_max_s": 2.9,
+    "min_gap_m": 0.48,
+    "max_decel": -8.0
+   }
+  },
+  {
+   "id": "deer_group",
+   "name": "Several deer cross; one freezes or turns back",
+   "road": "highway",
+   "n": 10,
+   "planner": {
+    "collisions": 0,
+    "any_contact": 0,
+    "reaction_med_s": 0.05,
+    "reaction_max_s": 0.75,
+    "min_gap_m": 0.07,
+    "max_decel": -8.0
+   },
+   "naive": {
+    "collisions": 8,
+    "any_contact": 8,
+    "reaction_med_s": 2.88,
+    "reaction_max_s": 3.55,
+    "min_gap_m": 0.86,
+    "max_decel": -1.09
+   }
+  }
+ ]
+}
