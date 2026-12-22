@@ -1,0 +1,1674 @@
+[
+  {
+    "id": "rear_end_lead_stopped",
+    "name": "Rear-end: lead vehicle stopped (LVS)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "49 CFR 571.127 (FMVSS No. 127, AEB for light vehicles), S7-S8 test conditions (https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.127)",
+      "Moura, Zhu & Zvitia 2025, 'Nexar Dashcam Collision Prediction Dataset and Challenge', arXiv:2503.03848 (alert-to-accident interval: mean 1.6 s, max 4.5 s)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 18.6,
+      "share_of_fatal_pct": 2.5,
+      "dashcam_dataset_counts": {
+        "DoTA_AH_ego": 417,
+        "DoTA_AH_non_ego": 246,
+        "DoTA_ST_ego": 44,
+        "DoTA_ST_non_ego": 51,
+        "DADA-2000_category": "11 (ego-car hitting car)"
+      },
+      "najm2007_share_of_crashes_pct": 16.41,
+      "najm2007_share_of_cost_pct": 12.84,
+      "basis": "Single most frequent crash type in both NHTSA typologies. DoTA AH ('moving ahead or waiting') and ST ('starts, stops, or is stationary') are whole-category counts shared with other rear-end types."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "stopped_lead_vehicle",
+      "optional_occluding_vehicle"
+    ],
+    "description": "Ego approaches a vehicle stopped in its lane (queue at a light, stalled car, traffic jam tail). It is often revealed late when a vehicle in front changes lanes or on a crest/curve.",
+    "kinematics": {
+      "ego_speed_mps": [
+        2.8,
+        27.8
+      ],
+      "lead_speed_mps": [
+        0,
+        0
+      ],
+      "onset_ttc_s": [
+        1.0,
+        5.0
+      ],
+      "initial_headway_m": [
+        10,
+        150
+      ]
+    },
+    "kinematics_basis": "ego speed 10-100 km/h and onset at TTC 5.0 s are the FMVSS 127 S7.3 test envelope; headway is derived from speed x TTC; onset_ttc_s upper bound 4.5 s and typical 1.6 s from Nexar alert-to-accident intervals; lower bound is a design choice",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Avoidable when detected at TTC above about 1.5-2 s: braking at 0.774 g (R157 CCDM) stops from 28 m/s in about 3.7 s. A late reveal after a cut-out at highway speed can be unavoidable by braking alone, so a lane change is needed."
+  },
+  {
+    "id": "rear_end_lead_decelerating",
+    "name": "Rear-end: lead vehicle decelerating (LVD) / brake-check",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "49 CFR 571.127 (FMVSS No. 127, AEB for light vehicles), S7-S8 test conditions (https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.127)",
+      "UN Regulation No. 157 (ALKS), E/ECE/TRANS/505/Rev.3/Add.156/Amend.4, para 5.2.5 and Annex 3 competent & careful driver model"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 7.3,
+      "share_of_fatal_pct": 0.7,
+      "dashcam_dataset_counts": {
+        "DoTA_AH_ego": 417,
+        "DoTA_AH_non_ego": 246
+      },
+      "najm2007_share_of_crashes_pct": 7.2,
+      "najm2007_share_of_cost_pct": 5.33
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "lead_vehicle"
+    ],
+    "description": "Ego is following a lead vehicle at matched speed when the lead brakes hard, either for traffic, an animal, or a deliberate brake-check, and stops in lane.",
+    "kinematics": {
+      "ego_speed_mps": [
+        13.9,
+        22.2
+      ],
+      "lead_initial_speed_mps": [
+        13.9,
+        22.2
+      ],
+      "initial_headway_m": [
+        12,
+        40
+      ],
+      "lead_decel_mps2": [
+        2.9,
+        7.6
+      ],
+      "lead_decel_rise_time_s": [
+        0.6,
+        1.5
+      ]
+    },
+    "kinematics_basis": "FMVSS 127 S7.5: speeds 50 or 80 km/h, headway 12-40 m, lead decel 0.3-0.5 g (2.9-4.9 m/s2) reached within 1.5 s. Upper bound 7.6 m/s2 (0.774 g, 0.6 s jerk) is the R157 Annex 3 full-braking value; R157 counts a lead deceleration above 5 m/s2 as 'sudden'.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Avoidable if ego keeps a time headway of at least about 1.5-2 s and brakes within the R157 0.4 s perception plus 0.75 s reaction. At 12 m headway and 80 km/h, a human-like reaction cannot avoid it. A planner can by keeping a larger gap."
+  },
+  {
+    "id": "rear_end_lead_slower",
+    "name": "Rear-end: lead vehicle moving at lower constant speed (LVM)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "49 CFR 571.127 (FMVSS No. 127, AEB for light vehicles), S7-S8 test conditions (https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.127)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 3.8,
+      "share_of_fatal_pct": 2.5,
+      "dashcam_dataset_counts": {
+        "DoTA_AH_ego": 417,
+        "DoTA_AH_non_ego": 246
+      },
+      "najm2007_share_of_crashes_pct": 3.53,
+      "najm2007_share_of_cost_pct": 3.26
+    },
+    "road": "highway",
+    "actors": [
+      "ego",
+      "slow_lead_vehicle"
+    ],
+    "description": "Ego closes on a much slower vehicle in its lane, such as a truck on a grade, farm equipment, a vehicle with hazards on, or a slow car on the highway. The high closing speed is why the fatal share is high.",
+    "kinematics": {
+      "ego_speed_mps": [
+        11.1,
+        27.8
+      ],
+      "lead_speed_mps": [
+        5.6,
+        5.6
+      ],
+      "onset_ttc_s": [
+        1.5,
+        5.0
+      ]
+    },
+    "kinematics_basis": "FMVSS 127 S7.4: ego 40-100 km/h, lead 20 km/h, onset TTC 5.0 s. Widen lead speed to 0-60% of ego speed as a design choice.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Fully avoidable by braking or a lane change if the slow vehicle is detected at range. Failures come from range-limited perception or late classification of a 'moving' object."
+  },
+  {
+    "id": "rear_end_lead_accelerating_then_stops",
+    "name": "Rear-end: lead vehicle accelerating then stopping (LVA, e.g. at junction/green light)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 0.4,
+      "share_of_fatal_pct": 0.1,
+      "dashcam_dataset_counts": {
+        "DoTA_ST_ego": 44,
+        "DoTA_ST_non_ego": 51
+      },
+      "najm2007_share_of_crashes_pct": 0.32,
+      "najm2007_share_of_cost_pct": 0.23
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "lead_vehicle"
+    ],
+    "description": "Both vehicles pull away from a stop or merge point. Ego assumes the lead will keep going and accelerates, but the lead hesitates and stops again, for example at a yield or a right turn on red.",
+    "kinematics": {
+      "ego_speed_mps": [
+        0,
+        8
+      ],
+      "lead_speed_mps": [
+        0,
+        6
+      ],
+      "lead_decel_mps2": [
+        2,
+        6
+      ],
+      "initial_gap_m": [
+        2,
+        10
+      ]
+    },
+    "kinematics_basis": "No published test envelope; ranges are design assumptions for low-speed creep (an urban stop-and-go envelope).",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Avoidable: do not commit to acceleration based on the lead's predicted motion. Keep a gap until the lead has cleared the conflict point."
+  },
+  {
+    "id": "rear_end_struck_from_behind",
+    "name": "Ego struck from behind (ego is the lead vehicle)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_AH_ego": 417,
+        "DoTA_AH_non_ego": 246
+      },
+      "basis": "NHTSA codes rear-end crashes from the striking vehicle, so the ego-as-struck share is not separable (all rear-end types together are about 31% of crashes, S19). In Scanlon 2021 all 3 unchanged Waymo responder collisions were front-to-rear struck crashes: stopped at red, accelerating on green, and constant speed."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "following_vehicle"
+    ],
+    "description": "Ego is stopped or braking. A distracted or speeding follower does not brake. It also covers ego braking hard for a false positive and being hit.",
+    "kinematics": {
+      "ego_speed_mps": [
+        0,
+        25
+      ],
+      "follower_speed_mps": [
+        5,
+        30
+      ],
+      "follower_reaction_delay_s": [
+        0.5,
+        3.0
+      ],
+      "ego_decel_mps2": [
+        0,
+        6
+      ]
+    },
+    "kinematics_basis": "Design assumption. Use to test that ego does not brake harder than needed (the FMVSS 127 S5.3 false-activation limit is 0.25 g of extra deceleration) and that it leaves an escape gap.",
+    "ego_role": "struck",
+    "avoidable_by_ego_notes": "Mostly unavoidable. Ego can reduce exposure by avoiding needless hard braking, watching the mirror, and leaving room ahead to creep forward. Scanlon 2021 found these were the only collisions Waymo could not change."
+  },
+  {
+    "id": "cut_out_reveals_stopped_vehicle",
+    "name": "Cut-out: lead vehicle swerves out revealing stopped vehicle/obstacle",
+    "source": [
+      "UN Regulation No. 157 (ALKS), E/ECE/TRANS/505/Rev.3/Add.156/Amend.4, para 5.2.5 and Annex 3 competent & careful driver model",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_AH_ego": 417,
+        "DoTA_AH_non_ego": 246,
+        "DoTA_VO_ego": 48,
+        "DoTA_VO_non_ego": 47
+      },
+      "basis": "Not a separate NHTSA scenario: these crashes are coded as LVS or object crashes. R157 lists cut-out as one of three traffic-critical highway scenarios."
+    },
+    "road": "highway",
+    "actors": [
+      "ego",
+      "lead_vehicle",
+      "stopped_vehicle_or_debris"
+    ],
+    "description": "Ego follows a lead at highway speed. The lead suddenly changes lanes to dodge a stopped car or debris, exposing it to ego at short range.",
+    "kinematics": {
+      "ego_speed_mps": [
+        20,
+        34
+      ],
+      "time_headway_to_lead_s": [
+        0.8,
+        2.0
+      ],
+      "lead_lateral_speed_mps": [
+        0.5,
+        3.0
+      ],
+      "revealed_obstacle_distance_m": [
+        20,
+        80
+      ],
+      "revealed_obstacle_speed_mps": [
+        0,
+        0
+      ]
+    },
+    "kinematics_basis": "R157 Annex 3: 2 s is the maximum time headway that counts as dangerous for cut-out; a lateral wander of 0.375 m marks the start of the manoeuvre. Lateral speed is capped below about 4 m/s (DLR). Speed and distance ranges are design assumptions.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Partly avoidable: it depends on headway. Ego should keep at least 2 s time headway and track objects beyond the lead where sensors allow. At under 1 s headway it may require an evasive lane change."
+  },
+  {
+    "id": "cut_in_lane_change",
+    "name": "Adjacent vehicle changes lanes into ego (cut-in)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "UN Regulation No. 157 (ALKS), E/ECE/TRANS/505/Rev.3/Add.156/Amend.4, para 5.2.5 and Annex 3 competent & careful driver model",
+      "SUMO/DLR 2024 R157 cut-in study (https://sumo.dlr.de/pdf/2024/6-2.pdf): lateral speeds above ~4 m/s physically very difficult"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 6.2,
+      "share_of_fatal_pct": 1.4,
+      "dashcam_dataset_counts": {
+        "DoTA_LA_ego": 478,
+        "DoTA_LA_non_ego": 248,
+        "DADA-2000_category": "9/12 (overtaking)"
+      },
+      "najm2007_share_of_crashes_pct": 5.69,
+      "najm2007_share_of_cost_pct": 3.54,
+      "basis": "S19 'Changing Lanes/Same Direction' is coded from the lane-changer. In about half of real cases ego is the struck vehicle in the target lane."
+    },
+    "road": "highway",
+    "actors": [
+      "ego",
+      "cutting_in_vehicle"
+    ],
+    "description": "A vehicle in the adjacent lane, often in ego's blind spot or slightly ahead, changes lanes into ego's lane with a small or negative gap and sideswipes ego or cuts in close in front.",
+    "kinematics": {
+      "ego_speed_mps": [
+        8,
+        34
+      ],
+      "rel_long_speed_mps": [
+        -8,
+        8
+      ],
+      "cutin_lateral_speed_mps": [
+        0.3,
+        3.0
+      ],
+      "long_gap_at_cut_start_m": [
+        -5,
+        30
+      ],
+      "ttc_lane_intrusion_s": [
+        0.5,
+        3.0
+      ]
+    },
+    "kinematics_basis": "R157 5.2.5.2: ALKS must avoid a cut-in when TTC_LaneIntrusion > v_rel/(2*6 m/s2) + 0.35 s. Annex 3: perceived when lateral deviation exceeds 0.375 m, 0.4 s risk perception, danger below TTC 2 s. Lateral speed capped below about 4 m/s (DLR). Other ranges are design assumptions.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Avoidable if TTC_LaneIntrusion is above the R157 bound by braking, or by yielding laterally when the gap is beside ego. Unavoidable for a pure side impact with a negative gap and a high lateral speed."
+  },
+  {
+    "id": "sideswipe_drift_same_direction",
+    "name": "Same-direction drift / sideswipe (no intended lane change)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 2.1,
+      "share_of_fatal_pct": 0.7,
+      "dashcam_dataset_counts": {
+        "DoTA_LA_ego": 478,
+        "DoTA_LA_non_ego": 248
+      },
+      "najm2007_share_of_crashes_pct": 1.65,
+      "najm2007_share_of_cost_pct": 1.15
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "drifting_vehicle"
+    ],
+    "description": "A neighbouring vehicle drifts slowly across the lane line without signalling because the driver is drowsy, distracted, or in a curve. It also covers ego drifting into a neighbour.",
+    "kinematics": {
+      "ego_speed_mps": [
+        10,
+        34
+      ],
+      "drift_lateral_speed_mps": [
+        0.1,
+        1.0
+      ],
+      "rel_long_speed_mps": [
+        -3,
+        3
+      ],
+      "lateral_gap_at_start_m": [
+        0.5,
+        1.5
+      ]
+    },
+    "kinematics_basis": "Design assumption. The lateral speed is deliberately below the cut-in range. R157 wandering threshold 0.375 m.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Usually avoidable by nudging away within the lane or adjusting speed to clear the overlap. Scanlon 2021 had a drift-out-of-lane initiator that struck a cyclist."
+  },
+  {
+    "id": "highway_merge_conflict",
+    "name": "On-ramp merge / lane-drop conflict",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_LA_ego": 478,
+        "DoTA_LA_non_ego": 248
+      },
+      "basis": "Merging is a vehicle manoeuvre folded into 'Changing Lanes/Same Direction' (6.2%) and is not reported separately."
+    },
+    "road": "highway",
+    "actors": [
+      "ego",
+      "merging_vehicle",
+      "optional_mainline_traffic"
+    ],
+    "description": "A vehicle on an on-ramp or a dropping lane forces into the mainline beside or just ahead of ego without adequate gap. Ego may also be the merger, facing a mainline vehicle that will not yield.",
+    "kinematics": {
+      "ego_speed_mps": [
+        15,
+        33
+      ],
+      "merger_speed_mps": [
+        10,
+        33
+      ],
+      "merge_zone_remaining_m": [
+        20,
+        200
+      ],
+      "long_offset_m": [
+        -10,
+        20
+      ]
+    },
+    "kinematics_basis": "Design assumption. No published crash-derived envelope was found.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Avoidable: anticipate the merger at the end of the gore, then adjust speed or change lanes away. As the merger, ego must reject gaps it cannot complete."
+  },
+  {
+    "id": "turning_same_direction",
+    "name": "Vehicle turns across path of same-direction vehicle (incl. ego passing a turning car)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 3.4,
+      "share_of_fatal_pct": 0.8,
+      "dashcam_dataset_counts": {
+        "DoTA_TC_ego": 951,
+        "DoTA_TC_non_ego": 745
+      },
+      "najm2007_share_of_crashes_pct": 3.73,
+      "najm2007_share_of_cost_pct": 2.34
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "turning_vehicle"
+    ],
+    "description": "A vehicle in the adjacent lane, or one ego is overtaking, turns right or left across ego's lane into a driveway or side street. It also covers ego turning across a vehicle beside it.",
+    "kinematics": {
+      "ego_speed_mps": [
+        5,
+        20
+      ],
+      "turner_speed_mps": [
+        2,
+        10
+      ],
+      "long_offset_at_turn_start_m": [
+        -5,
+        25
+      ]
+    },
+    "kinematics_basis": "Design assumption (urban speeds).",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Avoidable: read turn signals and deceleration, and do not overtake a slowing vehicle near junctions or driveways."
+  },
+  {
+    "id": "pull_out_from_parking",
+    "name": "Vehicle pulls out of parallel parking / driveway into ego lane",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 0.6,
+      "share_of_fatal_pct": 0.4,
+      "dashcam_dataset_counts": {},
+      "najm2007_share_of_crashes_pct": 0.81,
+      "najm2007_share_of_cost_pct": 0.52
+    },
+    "road": "urban",
+    "actors": [
+      "ego",
+      "parked_vehicle_pulling_out"
+    ],
+    "description": "A parked car pulls out from the curb into ego's lane just ahead with little warning. It may be partly hidden by other parked cars.",
+    "kinematics": {
+      "ego_speed_mps": [
+        5,
+        15
+      ],
+      "puller_speed_mps": [
+        0.5,
+        4
+      ],
+      "puller_lateral_speed_mps": [
+        0.3,
+        1.5
+      ],
+      "long_distance_at_start_m": [
+        3,
+        30
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Avoidable at urban speeds if ego watches for wheel angle and brake lights on parked cars and slows near parked rows."
+  },
+  {
+    "id": "door_opening",
+    "name": "Parked-car door opens into ego path (dooring)",
+    "source": [
+      "Euro NCAP Cyclist Dooring Prevention (2023+): cyclist target 15 km/h on a path 1 m from the side of the stationary car (https://www.euroncap.com/en/car-safety/the-ratings-explained/vulnerable-road-user-vru-protection/cyclist-dooring-prevention)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {},
+      "basis": "Not a separate NHTSA scenario. Euro NCAP added a dooring test in 2023, centred on the cyclist rather than the car."
+    },
+    "road": "urban",
+    "actors": [
+      "ego",
+      "parked_vehicle",
+      "door",
+      "optional_cyclist"
+    ],
+    "description": "A car door swings open into ego's lane edge, or into a cyclist, who then swerves into ego's lane.",
+    "kinematics": {
+      "ego_speed_mps": [
+        4,
+        14
+      ],
+      "cyclist_speed_mps": [
+        4.2,
+        6.9
+      ],
+      "cyclist_path_offset_from_car_m": [
+        1.0,
+        1.0
+      ],
+      "door_open_time_s": [
+        0.5,
+        1.5
+      ],
+      "door_intrusion_m": [
+        0.6,
+        1.1
+      ]
+    },
+    "kinematics_basis": "Euro NCAP dooring test: cyclist at 15 km/h, 1 m from the car. The 25 km/h upper bound and the door timing and geometry are design assumptions.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Avoidable: give at least a door's width of lateral clearance to parked cars, and predict the cyclist's swerve."
+  },
+  {
+    "id": "ltap_opposite_direction",
+    "name": "Left turn across path, opposite direction (LTAP/OD) - oncoming car turns left across ego",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)",
+      "Left-turn gap acceptance: Human Factors Guidelines for Road Systems 3rd ed. (NCHRP, 2025) 7.5 s design gap for passenger-car left turns at non-signalised junctions; Virginia Tech field study critical gap 6.2 s; older HCM 6.5-8.0 s (TRR 1303, 1991)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 5.8,
+      "share_of_fatal_pct": 4.6,
+      "dashcam_dataset_counts": {
+        "DoTA_TC_ego": 951,
+        "DoTA_TC_non_ego": 745,
+        "DADA-2000_category": "10 (car crossing)"
+      },
+      "najm2007_share_of_crashes_pct": 6.9,
+      "najm2007_share_of_cost_pct": 9.09,
+      "basis": "N07 combines LTAP/OD at signalised (3.71%) and non-signalised (3.19%) junctions. Cost is the sum of 4.80% and 4.29%."
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "oncoming_left_turner"
+    ],
+    "description": "Ego goes straight through a junction on green or with right of way. An oncoming car turns left across ego's path, misjudging the gap or not seeing ego, which is often hidden behind another left-turner. This is the most common dashcam type (DoTA TC).",
+    "kinematics": {
+      "ego_speed_mps": [
+        10,
+        23
+      ],
+      "turner_speed_mps": [
+        3,
+        10
+      ],
+      "accepted_gap_s": [
+        1.5,
+        5.0
+      ],
+      "onset_ttc_s": [
+        1.0,
+        3.5
+      ]
+    },
+    "kinematics_basis": "Gaps drivers normally accept are 6.2-7.5 s (critical/design gaps; GAP), so crashes use gaps below about 5 s (design choice). In Scanlon 2021, responder impact speeds in 3 fatal LTAP/OD cases were 39-51 mph (17-23 m/s), which bounds ego speed. onset_ttc_s upper bound 4.5 s and typical 1.6 s from Nexar alert-to-accident intervals; lower bound is a design choice",
+    "ego_role": "struck",
+    "avoidable_by_ego_notes": "Often avoidable as responder: Scanlon 2021 shows avoidance or mitigation by covering the brake and slowing for a turner that might go. It may be unavoidable when the turner commits at TTC under about 1.5 s at 20+ m/s."
+  },
+  {
+    "id": "ltap_ego_turning_left",
+    "name": "Ego turns left across oncoming traffic (ego is LTAP/OD initiator)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)",
+      "Left-turn gap acceptance: Human Factors Guidelines for Road Systems 3rd ed. (NCHRP, 2025) 7.5 s design gap for passenger-car left turns at non-signalised junctions; Virginia Tech field study critical gap 6.2 s; older HCM 6.5-8.0 s (TRR 1303, 1991)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_TC_ego": 951,
+        "DoTA_TC_non_ego": 745
+      },
+      "basis": "Same S19 LTAP/OD crash (5.8% of all, 4.6% of fatal) seen from the turner's side. NHTSA counts each crash once and the share is recorded under ltap_opposite_direction; it is left null here to avoid double counting."
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "oncoming_through_vehicle",
+      "optional_occluding_opposing_left_turner"
+    ],
+    "description": "Ego makes an unprotected left turn. An oncoming vehicle is hidden by an opposing left-turner, or is speeding, so the gap is smaller than it looks.",
+    "kinematics": {
+      "oncoming_speed_mps": [
+        11,
+        27
+      ],
+      "ego_turn_speed_mps": [
+        2,
+        8
+      ],
+      "true_gap_s": [
+        2.0,
+        6.0
+      ],
+      "occluder_present": [
+        0,
+        1
+      ]
+    },
+    "kinematics_basis": "Gap 6.2-7.5 s is normal acceptance (GAP), so test gaps around and below it. Oncoming speed is bounded by Scanlon impact speeds of up to 51 mph (about 23 m/s), plus speeding.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Fully avoidable as initiator: in Scanlon 2021 Waymo avoided 100% of initiator crashes by gap selection. Requires estimating oncoming speed and creeping to look past the occluder."
+  },
+  {
+    "id": "ltap_lateral_direction",
+    "name": "Left turn across path, lateral direction (LTAP/LD) - car from side street turns left across ego",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 3.4,
+      "share_of_fatal_pct": 2.1,
+      "dashcam_dataset_counts": {
+        "DoTA_TC_ego": 951,
+        "DoTA_TC_non_ego": 745
+      },
+      "basis": "N07 folds this into 'Vehicle(s) Turning at Non-Signalized Junctions' (7.32%) and does not split it out."
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "side_street_left_turner"
+    ],
+    "description": "A vehicle stopped at a stop sign or driveway on ego's right or left pulls out turning left, crossing ego's near lane to reach the far lane. Ego is on the major road.",
+    "kinematics": {
+      "ego_speed_mps": [
+        11,
+        25
+      ],
+      "turner_accel_mps2": [
+        1.0,
+        3.0
+      ],
+      "onset_ttc_s": [
+        1.0,
+        4.0
+      ],
+      "sightline_occlusion": [
+        0,
+        1
+      ]
+    },
+    "kinematics_basis": "Scanlon 2021: LTAP/LD case-1 responder impact speed 43 mph (19 m/s). onset_ttc_s upper bound 4.5 s and typical 1.6 s from Nexar alert-to-accident intervals; lower bound is a design choice; turner acceleration is a design assumption.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "As responder, usually avoidable by braking if the pull-out is detected early: watch for creeping vehicles at side streets. As initiator, avoidable by gap acceptance."
+  },
+  {
+    "id": "turn_into_path_lateral",
+    "name": "Vehicle from side road turns into ego's lane ahead (RTIP / LTIP)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 3.0,
+      "share_of_fatal_pct": 0.4,
+      "dashcam_dataset_counts": {
+        "DoTA_TC_ego": 951,
+        "DoTA_TC_non_ego": 745
+      },
+      "basis": "S19 RTIP 1.6% / 0.2% plus LTIP 1.4% / 0.2%. S19 also reports RTAP separately at 0.4% / 0.1%."
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "turning_vehicle"
+    ],
+    "description": "A side-road vehicle turns right or left into ego's lane, merging into ego's direction of travel just ahead of ego and too slowly, so ego closes on it like a rear-end.",
+    "kinematics": {
+      "ego_speed_mps": [
+        10,
+        25
+      ],
+      "turner_speed_after_turn_mps": [
+        2,
+        8
+      ],
+      "gap_at_entry_m": [
+        5,
+        40
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Avoidable by braking at urban speeds, since the post-turn crash is effectively a lead-vehicle-slower rear-end."
+  },
+  {
+    "id": "scp_unsignalized",
+    "name": "Straight crossing paths at stop-sign / uncontrolled junction (SCP)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 7.7,
+      "share_of_fatal_pct": 8.4,
+      "dashcam_dataset_counts": {
+        "DoTA_TC_ego": 951,
+        "DoTA_TC_non_ego": 745,
+        "DADA-2000_category": "10 (car crossing)"
+      },
+      "najm2007_share_of_crashes_pct": 4.44,
+      "najm2007_share_of_cost_pct": 6.08,
+      "basis": "S19 SCP covers signalised and unsignalised junctions together. N07 splits them: non-signalised 4.44% (cost 6.08%), red-light running 4.27%, stop-sign running 0.81%."
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "crossing_vehicle",
+      "optional_occluder"
+    ],
+    "description": "Ego crosses a junction. A vehicle from the side road runs the stop sign or misjudges the gap and enters ego's path at speed. Buildings, hedges, or parked trucks often hide the approach.",
+    "kinematics": {
+      "ego_speed_mps": [
+        8,
+        25
+      ],
+      "crosser_speed_mps": [
+        5,
+        25
+      ],
+      "onset_ttc_s": [
+        1.0,
+        4.0
+      ],
+      "crosser_visible_distance_m": [
+        10,
+        80
+      ]
+    },
+    "kinematics_basis": "Scanlon 2021: 5 of 6 SCP responder actors involved the other vehicle crossing from a stop sign. onset_ttc_s upper bound 4.5 s and typical 1.6 s from Nexar alert-to-accident intervals; lower bound is a design choice; speeds are design assumptions within US 25-55 mph limits.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Responder: partly avoidable by slowing at junctions with occluded approaches and covering the brake. Initiator: fully avoidable by obeying the stop and yielding."
+  },
+  {
+    "id": "red_light_runner_crossing",
+    "name": "Red-light runner crosses ego path at signalised junction",
+    "source": [
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_TC_ego": 951,
+        "DoTA_TC_non_ego": 745
+      },
+      "najm2007_share_of_crashes_pct": 4.27,
+      "najm2007_share_of_cost_pct": 5.53,
+      "basis": "S19 folds red-light running into SCP and turning scenarios. N07 reports 'Running Red Light' separately at 4.27% of crashes. In Scanlon 2021, 4 of 5 SCP initiators were at signalised junctions and all of those ran the red."
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "red_light_runner",
+      "optional_stopped_queue_occluder"
+    ],
+    "description": "Ego enters on a fresh green. A cross-street vehicle that did not stop for its red enters the junction, often hidden by stopped vehicles in the lanes beside ego.",
+    "kinematics": {
+      "ego_speed_mps": [
+        0,
+        20
+      ],
+      "runner_speed_mps": [
+        10,
+        25
+      ],
+      "time_since_green_s": [
+        0.0,
+        4.0
+      ],
+      "onset_ttc_s": [
+        0.8,
+        3.0
+      ]
+    },
+    "kinematics_basis": "Design assumption, apart from Scanlon's qualitative description. Onset follows the Nexar prior.",
+    "ego_role": "struck",
+    "avoidable_by_ego_notes": "Often avoidable: do not launch instantly on green, and scan cross traffic, especially when adjacent stopped vehicles block the view."
+  },
+  {
+    "id": "u_turn_across_path",
+    "name": "Vehicle makes U-turn across ego path",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_TC_ego": 951,
+        "DoTA_TC_non_ego": 745
+      },
+      "basis": "Neither NHTSA typology has a U-turn scenario. These crashes are coded into turn-across-path categories (S19 'Other - Turn Across Path' is 0.2%)."
+    },
+    "road": "urban",
+    "actors": [
+      "ego",
+      "u_turning_vehicle"
+    ],
+    "description": "A vehicle ahead in the same direction, or from the opposing lane or a curbside spot, swings into a U-turn and blocks all of ego's lanes at low speed.",
+    "kinematics": {
+      "ego_speed_mps": [
+        8,
+        22
+      ],
+      "u_turner_speed_mps": [
+        1,
+        5
+      ],
+      "start_distance_ahead_m": [
+        10,
+        60
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Avoidable: treat a slowing vehicle drifting toward the curb or a median opening as a possible U-turn, and leave room to stop."
+  },
+  {
+    "id": "head_on_oncoming_drift",
+    "name": "Opposite direction, no maneuver - oncoming vehicle drifts across centreline",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 1.7,
+      "share_of_fatal_pct": 11.4,
+      "dashcam_dataset_counts": {
+        "DoTA_OC_ego": 371,
+        "DoTA_OC_non_ego": 107
+      },
+      "najm2007_share_of_crashes_pct": 2.08,
+      "najm2007_share_of_cost_pct": 5.35,
+      "basis": "Rare but very lethal: 31 fatal crashes per 1,000 crashes (S19 Table 12). N07 ranks it 4th by functional years lost (7.44%)."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "oncoming_vehicle"
+    ],
+    "description": "On an undivided road, an oncoming vehicle drifts over the centreline into ego's lane because the driver is drowsy, impaired, or cutting a curve.",
+    "kinematics": {
+      "ego_speed_mps": [
+        11,
+        29
+      ],
+      "oncoming_speed_mps": [
+        11,
+        29
+      ],
+      "intruder_lateral_speed_mps": [
+        0.2,
+        1.5
+      ],
+      "onset_ttc_s": [
+        1.0,
+        4.0
+      ]
+    },
+    "kinematics_basis": "Speeds assumed in the US 25-65 mph undivided-road range. Scanlon 2021 head-on responders were avoided by braking or by nudging right within the lane.",
+    "ego_role": "struck",
+    "avoidable_by_ego_notes": "Often avoidable by braking plus a lateral nudge toward the shoulder, as in Scanlon 2021's 2 head-on responders. The combined closing speed leaves little margin."
+  },
+  {
+    "id": "head_on_overtaking",
+    "name": "Opposite direction, maneuver - oncoming car overtaking in ego lane",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 0.1,
+      "share_of_fatal_pct": 1.2,
+      "dashcam_dataset_counts": {
+        "DoTA_OC_ego": 371,
+        "DoTA_OC_non_ego": 107
+      },
+      "najm2007_share_of_crashes_pct": 0.26,
+      "najm2007_share_of_cost_pct": 0.79,
+      "basis": "58.6 fatal crashes per 1,000 crashes, the highest fatality ratio of any vehicle-vehicle scenario (S19 Table 12)."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "oncoming_overtaker",
+      "vehicle_being_overtaken"
+    ],
+    "description": "On a two-lane road, an oncoming driver pulls out to pass a slower vehicle and comes head-on in ego's lane.",
+    "kinematics": {
+      "ego_speed_mps": [
+        15,
+        29
+      ],
+      "overtaker_speed_mps": [
+        20,
+        35
+      ],
+      "onset_ttc_s": [
+        1.5,
+        5.0
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "struck",
+    "avoidable_by_ego_notes": "Avoidable if detected early: brake hard and move to the shoulder to give the overtaker room to complete or abort."
+  },
+  {
+    "id": "wrong_way_driver",
+    "name": "Wrong-way driver on divided highway / one-way street",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_OC_ego": 371,
+        "DoTA_OC_non_ego": 107
+      },
+      "basis": "No separate NHTSA scenario: these fall within opposite-direction crashes. docs/scenario_research.md cites an NTSB figure that 22% of wrong-way crashes are fatal, not verified here."
+    },
+    "road": "highway",
+    "actors": [
+      "ego",
+      "wrong_way_vehicle"
+    ],
+    "description": "A vehicle enters a divided highway via an off-ramp and travels against traffic, often in the left (fast) lane at night.",
+    "kinematics": {
+      "ego_speed_mps": [
+        25,
+        34
+      ],
+      "wrong_way_speed_mps": [
+        15,
+        34
+      ],
+      "detection_range_m": [
+        100,
+        300
+      ]
+    },
+    "kinematics_basis": "Design assumption (US freeway limits).",
+    "ego_role": "struck",
+    "avoidable_by_ego_notes": "Avoidable with long-range detection of oncoming headlights in ego's carriageway: change lanes away, usually to the right, and slow down."
+  },
+  {
+    "id": "oncoming_loss_of_control_crossover",
+    "name": "Oncoming vehicle loses control / spins into ego path",
+    "source": [
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_OO_ego": 323,
+        "DoTA_OO_non_ego": 409,
+        "DoTA_OC_ego": 371,
+        "DoTA_OC_non_ego": 107,
+        "DADA-2000_category": "39/42 (car out of control, ego uninvolved)"
+      },
+      "basis": "NHTSA codes this from the vehicle that lost control (control-loss group). DoTA notes that an oncoming out-of-control vehicle (OO*) often turns into an oncoming collision (OC)."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "out_of_control_vehicle"
+    ],
+    "description": "A vehicle ahead or oncoming loses control on a wet surface, ice, or after a collision, spins, and crosses into ego's lane or median.",
+    "kinematics": {
+      "ego_speed_mps": [
+        10,
+        30
+      ],
+      "spinner_speed_mps": [
+        10,
+        30
+      ],
+      "spinner_yaw_rate_dps": [
+        30,
+        180
+      ],
+      "onset_ttc_s": [
+        1.0,
+        4.0
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "struck",
+    "avoidable_by_ego_notes": "Sometimes avoidable by braking early once yaw is detected. The trajectory is hard to predict, so planning should keep spare space."
+  },
+  {
+    "id": "ego_control_loss_low_friction",
+    "name": "Ego control loss (curve / low friction / evasive overcorrection)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 7.1,
+      "share_of_fatal_pct": 15.7,
+      "dashcam_dataset_counts": {
+        "DoTA_OO_ego": 323,
+        "DoTA_OO_non_ego": 409,
+        "DADA-2000_category": "19-36 (out of control or hitting road-centric)"
+      },
+      "najm2007_share_of_crashes_pct": 8.9,
+      "najm2007_share_of_cost_pct": 13.18,
+      "basis": "S19 Control Loss/No Vehicle Action. Adding Control Loss/Vehicle Action gives 1.3% / 1.5% more."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "road_surface"
+    ],
+    "description": "Ego enters a curve or patch of reduced friction (wet, ice, gravel) too fast, or overcorrects after an evasive swerve, and loses yaw stability.",
+    "kinematics": {
+      "ego_speed_mps": [
+        10,
+        34
+      ],
+      "road_friction_mu": [
+        0.1,
+        0.9
+      ],
+      "curve_radius_m": [
+        30,
+        500
+      ]
+    },
+    "kinematics_basis": "Friction range is standard physics: ice about 0.1, dry about 0.9. Speed and radius are design assumptions.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Fully avoidable by the planner: choose speed for the curve and friction (v_max ~ sqrt(mu*g*R)) and limit steering rate when swerving."
+  },
+  {
+    "id": "road_departure",
+    "name": "Road edge departure, no maneuver (drift-off / run-off-road)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 8.3,
+      "share_of_fatal_pct": 24.0,
+      "dashcam_dataset_counts": {
+        "DoTA_OO_ego": 323,
+        "DoTA_OO_non_ego": 409
+      },
+      "najm2007_share_of_crashes_pct": 5.62,
+      "najm2007_share_of_cost_pct": 7.51,
+      "basis": "The largest fatal scenario in S19 at 24.0% of fatal crashes. Adding Road Edge Departure/Maneuver gives 1.6% / 1.0% more."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "roadside_objects"
+    ],
+    "description": "Ego drifts off the road edge on a straight or curve, then hits a fixed object or rolls over. For an automated planner this tests lane-keeping on faded markings, at road edges without markings, and under perception dropout.",
+    "kinematics": {
+      "ego_speed_mps": [
+        10,
+        34
+      ],
+      "drift_lateral_speed_mps": [
+        0.1,
+        1.0
+      ],
+      "shoulder_width_m": [
+        0,
+        3
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Fully avoidable for a functioning planner. It is a robustness test of localisation and lane detection, not a reaction test."
+  },
+  {
+    "id": "pedestrian_crossing_midblock",
+    "name": "Pedestrian crossing in front of straight-driving ego (mid-block or at junction)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "49 CFR 571.127 (FMVSS No. 127, AEB for light vehicles), S7-S8 test conditions (https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.127)",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 0.7,
+      "share_of_fatal_pct": 13.0,
+      "dashcam_dataset_counts": {
+        "DoTA_VP_ego": 44,
+        "DoTA_VP_non_ego": 56,
+        "DADA-2000_category": "1/2 (pedestrian crossing / hitting)"
+      },
+      "najm2007_share_of_crashes_pct": 0.66,
+      "najm2007_share_of_cost_pct": 3.36,
+      "basis": "S19 Pedestrian/No Maneuver: 80 fatal crashes per 1,000 crashes, the most lethal scenario. Per Scanlon 2021, these Waymo responder cases were pedestrians crossing outside crosswalks or against the signal."
+    },
+    "road": "urban",
+    "actors": [
+      "ego",
+      "pedestrian"
+    ],
+    "description": "A pedestrian crosses ego's path perpendicular to it, walking from the right or running from the left, often at night and away from a crosswalk.",
+    "kinematics": {
+      "ego_speed_mps": [
+        2.8,
+        16.7
+      ],
+      "ped_speed_mps": [
+        1.39,
+        2.22
+      ],
+      "ped_start_lateral_offset_m": [
+        4.0,
+        6.0
+      ],
+      "onset_ttc_s": [
+        1.0,
+        4.0
+      ]
+    },
+    "kinematics_basis": "FMVSS 127 S8.3: ego 10-60 km/h. Adult walks at 5 km/h from 4 m right or runs at 8 km/h from 6 m left. Headway set for TTC 4.0 s; tested in daylight and darkness.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Avoidable when the pedestrian is visible: FMVSS 127 requires AEB to avoid these up to 60 km/h. Night and dark clothing are the main real-world failure."
+  },
+  {
+    "id": "pedestrian_dart_out_occluded",
+    "name": "Pedestrian (child) darts out from behind parked car / bus",
+    "source": [
+      "49 CFR 571.127 (FMVSS No. 127, AEB for light vehicles), S7-S8 test conditions (https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.127)",
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_VP_ego": 44,
+        "DoTA_VP_non_ego": 56
+      },
+      "basis": "A subset of Pedestrian/No Maneuver (0.7% of crashes, 13.0% of fatal) that NHTSA does not separate."
+    },
+    "road": "urban",
+    "actors": [
+      "ego",
+      "child_pedestrian",
+      "parked_vehicles_occluder"
+    ],
+    "description": "A child steps out from between parked cars or in front of a stopped bus, visible only about 1-2 s before the conflict point.",
+    "kinematics": {
+      "ego_speed_mps": [
+        2.8,
+        13.9
+      ],
+      "ped_speed_mps": [
+        1.39,
+        1.39
+      ],
+      "ped_start_lateral_offset_m": [
+        4.0,
+        4.0
+      ],
+      "occluder_count": [
+        2,
+        2
+      ],
+      "occluder_gap_m": [
+        1.0,
+        1.0
+      ]
+    },
+    "kinematics_basis": "FMVSS 127 S8.3.3: child mannequin at 5 km/h starts 4 m right of the path, behind two parked vehicles 1.0 m apart; ego 10-50 km/h. Widen ped speed to about 2.5 m/s (running child) as a design choice.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Avoidable at 50 km/h or below by braking (FMVSS 127 requirement). Above that, ego must slow beside occluders in pedestrian areas."
+  },
+  {
+    "id": "pedestrian_ego_turning",
+    "name": "Ego turning at junction strikes pedestrian in crosswalk",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 0.5,
+      "share_of_fatal_pct": 1.2,
+      "dashcam_dataset_counts": {
+        "DoTA_VP_ego": 44,
+        "DoTA_VP_non_ego": 56
+      },
+      "najm2007_share_of_crashes_pct": 0.29,
+      "najm2007_share_of_cost_pct": 0.7
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "pedestrian"
+    ],
+    "description": "Ego turns left or right on green, and a pedestrian crossing the destination street on a walk signal is hidden by the A-pillar or by attention spent on gap judgement.",
+    "kinematics": {
+      "ego_turn_speed_mps": [
+        2,
+        8
+      ],
+      "ped_speed_mps": [
+        1.0,
+        2.2
+      ],
+      "ped_start_from_curb_m": [
+        0,
+        3
+      ]
+    },
+    "kinematics_basis": "Pedestrian speed brackets FMVSS walk/run speeds (1.4-2.2 m/s). Lower bound for elderly walkers is a design assumption.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Fully avoidable: yield to crosswalk users and scan the crosswalk before committing the turn."
+  },
+  {
+    "id": "pedestrian_along_road",
+    "name": "Pedestrian walking/jogging in or along travel lane (same direction)",
+    "source": [
+      "49 CFR 571.127 (FMVSS No. 127, AEB for light vehicles), S7-S8 test conditions (https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.127)",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)",
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {},
+      "basis": "A subset of Pedestrian/No Maneuver. Scanlon 2021 includes a jogger in the lane on a 45-mph road."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "pedestrian"
+    ],
+    "description": "A pedestrian walks or jogs in the lane or on the road edge facing away from ego, typically at night on an unlit road.",
+    "kinematics": {
+      "ego_speed_mps": [
+        2.8,
+        18.1
+      ],
+      "ped_speed_mps": [
+        0,
+        1.39
+      ],
+      "lateral_offset_overlap_pct": [
+        25,
+        25
+      ]
+    },
+    "kinematics_basis": "FMVSS 127 S8.4/S8.5: pedestrian stationary or moving at 5 km/h away from ego at 25% overlap; ego 10-55 or 10-65 km/h.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Avoidable: it requires night-time perception range. Give lateral clearance."
+  },
+  {
+    "id": "cyclist_crossing",
+    "name": "Cyclist crossing ego path (no ego maneuver)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Fang et al. 2019, 'DADA-2000: Can Driving Accident be Predicted by Driver Attention?', arXiv:1904.12634; category graph github.com/JWFangit/LOTVS-DADA (per-category counts only in a bar chart, not published as numbers)",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 0.5,
+      "share_of_fatal_pct": 1.7,
+      "dashcam_dataset_counts": {
+        "DADA-2000_category": "3/4 (cyclist crossing / hitting)"
+      },
+      "najm2007_share_of_crashes_pct": 0.41,
+      "najm2007_share_of_cost_pct": 1.09,
+      "basis": "S19 Pedalcyclist/No Maneuver includes both crossing and same-direction cases; the split is not reported. DoTA has no cyclist category. In Scanlon 2021, 2 of 3 cyclist responders were unprotected straight crossings."
+    },
+    "road": "urban",
+    "actors": [
+      "ego",
+      "cyclist",
+      "optional_occluder"
+    ],
+    "description": "A cyclist rides across ego's path from a side street, sidewalk, or driveway, sometimes from behind an occluder.",
+    "kinematics": {
+      "ego_speed_mps": [
+        5,
+        17
+      ],
+      "cyclist_speed_mps": [
+        2.8,
+        6.9
+      ],
+      "onset_ttc_s": [
+        1.0,
+        4.0
+      ]
+    },
+    "kinematics_basis": "The cyclist speed bracket uses the Euro NCAP 15 km/h target speed (DOOR) with a design widening. Onset follows the Nexar prior.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Mostly avoidable by braking if detected. Occluded sidewalk riders are the hard case."
+  },
+  {
+    "id": "cyclist_same_direction",
+    "name": "Cyclist ahead in same direction (overtake / cyclist swerves)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {},
+      "basis": "A subset of S19 Pedalcyclist/No Maneuver that is not split out."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "cyclist"
+    ],
+    "description": "Ego comes up behind a cyclist in the lane or bike lane, which may be at night. The cyclist swerves around a pothole or door, or ego drifts toward the bike lane.",
+    "kinematics": {
+      "ego_speed_mps": [
+        8,
+        25
+      ],
+      "cyclist_speed_mps": [
+        2.8,
+        6.9
+      ],
+      "cyclist_lateral_swerve_m": [
+        0,
+        1.5
+      ]
+    },
+    "kinematics_basis": "Cyclist speed as above. Swerve size is a design assumption.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Fully avoidable: keep a passing clearance (many US states require 3 ft / 0.9 m or more) or wait behind the cyclist."
+  },
+  {
+    "id": "cyclist_ego_turning_right_hook",
+    "name": "Ego turning across cyclist (right hook / left cross)",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Scanlon et al. 2021, 'Waymo Simulated Driving Behavior in Reconstructed Fatal Crashes within an Autonomous Vehicle Operating Domain' (https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 0.4,
+      "share_of_fatal_pct": 0.2,
+      "dashcam_dataset_counts": {},
+      "najm2007_share_of_crashes_pct": 0.31,
+      "najm2007_share_of_cost_pct": 0.44
+    },
+    "road": "intersection",
+    "actors": [
+      "ego",
+      "cyclist"
+    ],
+    "description": "Ego turns right across a bike lane while a cyclist comes up on its right, or turns left across an oncoming cyclist. It also covers a wrong-way cyclist approaching a right-turner, as in Scanlon 2021.",
+    "kinematics": {
+      "ego_turn_speed_mps": [
+        2,
+        8
+      ],
+      "cyclist_speed_mps": [
+        2.8,
+        6.9
+      ],
+      "cyclist_long_offset_m": [
+        -15,
+        5
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Fully avoidable: check the bike lane and mirror before turning, and yield."
+  },
+  {
+    "id": "animal_crossing",
+    "name": "Animal (deer) enters roadway",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Fang et al. 2019, 'DADA-2000: Can Driving Accident be Predicted by Driver Attention?', arXiv:1904.12634; category graph github.com/JWFangit/LOTVS-DADA (per-category counts only in a bar chart, not published as numbers)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 5.2,
+      "share_of_fatal_pct": 0.4,
+      "dashcam_dataset_counts": {},
+      "najm2007_share_of_crashes_pct": 5.13,
+      "najm2007_share_of_cost_pct": 1.36,
+      "basis": "Common but rarely fatal. Animal/Maneuver adds 0.1% / 0.0%. DoTA has no animal category; it would fall under VO. DADA-2000 lists animals among its participants."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "animal"
+    ],
+    "description": "A deer or other large animal leaps from the roadside, often at dusk or night on rural or suburban roads, sometimes in groups where a second animal follows the first.",
+    "kinematics": {
+      "ego_speed_mps": [
+        15,
+        30
+      ],
+      "animal_speed_mps": [
+        2,
+        12
+      ],
+      "onset_ttc_s": [
+        0.8,
+        3.0
+      ],
+      "followers": [
+        0,
+        2
+      ]
+    },
+    "kinematics_basis": "Design assumption; no authoritative animal kinematics found.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Partly avoidable by braking. Hard swerving is a known cause of more severe secondary run-off-road crashes, so prefer straight-line braking."
+  },
+  {
+    "id": "object_debris_in_lane",
+    "name": "Object / debris / cargo in lane",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json",
+      "Fang et al. 2019, 'DADA-2000: Can Driving Accident be Predicted by Driver Attention?', arXiv:1904.12634; category graph github.com/JWFangit/LOTVS-DADA (per-category counts only in a bar chart, not published as numbers)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 1.4,
+      "share_of_fatal_pct": 0.6,
+      "dashcam_dataset_counts": {
+        "DoTA_VO_ego": 48,
+        "DoTA_VO_non_ego": 47,
+        "DADA-2000_category": "13-15 (roadblocks, curb, potholes)"
+      },
+      "najm2007_share_of_crashes_pct": 0.92,
+      "najm2007_share_of_cost_pct": 0.57
+    },
+    "road": "highway",
+    "actors": [
+      "ego",
+      "static_object",
+      "optional_lead_vehicle_occluder"
+    ],
+    "description": "Fallen cargo, tyre tread, a ladder, or a construction barrel is in the lane, often revealed late by a lead vehicle dodging it (see cut_out).",
+    "kinematics": {
+      "ego_speed_mps": [
+        15,
+        34
+      ],
+      "object_height_m": [
+        0.1,
+        1.5
+      ],
+      "detection_distance_m": [
+        30,
+        200
+      ]
+    },
+    "kinematics_basis": "Design assumption. DoTA notes that bumpers and cones are typically missed by detectors.",
+    "ego_role": "striking",
+    "avoidable_by_ego_notes": "Avoidable when small-object detection range covers the stopping distance (about 90 m at 30 m/s and 6 m/s2 plus latency). Otherwise ego must change lanes."
+  },
+  {
+    "id": "backing_into_vehicle",
+    "name": "Backing into another vehicle / backing out of driveway into traffic",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 2.0,
+      "share_of_fatal_pct": 0.1,
+      "dashcam_dataset_counts": {},
+      "najm2007_share_of_crashes_pct": 2.2,
+      "najm2007_share_of_cost_pct": 0.79,
+      "basis": "Road Edge Departure/Backing adds 1.2% / 0.2%. Off-road backover crashes in driveways and lots are excluded from S19."
+    },
+    "road": "urban",
+    "actors": [
+      "ego",
+      "other_vehicle"
+    ],
+    "description": "Ego reverses out of a space or driveway into a passing vehicle, or a vehicle reverses out into ego's lane.",
+    "kinematics": {
+      "backing_speed_mps": [
+        0.5,
+        2.5
+      ],
+      "cross_traffic_speed_mps": [
+        2,
+        13
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Avoidable: watch for reverse lights, and check cross-traffic before reversing."
+  },
+  {
+    "id": "other_vehicle_evasive_swerve",
+    "name": "Secondary crash: other driver's evasive swerve hits ego",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Najm, Smith & Yanagisawa 2007, 'Pre-Crash Scenario Typology for Crash Avoidance Research', DOT HS 810 767, Tables 13-14 (https://rosap.ntl.bts.gov/view/dot/6281)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": 1.4,
+      "share_of_fatal_pct": 0.5,
+      "dashcam_dataset_counts": {
+        "DoTA_LA_ego": 478,
+        "DoTA_LA_non_ego": 248,
+        "DoTA_OC_ego": 371,
+        "DoTA_OC_non_ego": 107
+      },
+      "najm2007_share_of_crashes_pct": 0.95,
+      "najm2007_share_of_cost_pct": 1.13,
+      "basis": "S19 Avoidance/No Maneuver. DoTA annotators note that one anomaly is often followed by another; see the OO* to OC example."
+    },
+    "road": "any",
+    "actors": [
+      "ego",
+      "swerving_vehicle",
+      "primary_hazard"
+    ],
+    "description": "A neighbouring or oncoming vehicle swerves hard to avoid its own hazard, such as a stopped car or an animal, and enters ego's lane.",
+    "kinematics": {
+      "ego_speed_mps": [
+        10,
+        30
+      ],
+      "swerver_lateral_speed_mps": [
+        1.0,
+        3.5
+      ],
+      "onset_ttc_s": [
+        0.8,
+        3.0
+      ]
+    },
+    "kinematics_basis": "Lateral speed is capped below 4 m/s (DLR). Scanlon 2021 classes a yaw rate above 8.3 deg/s as an urgent evasive manoeuvre. Other ranges are design assumptions.",
+    "ego_role": "struck",
+    "avoidable_by_ego_notes": "Sometimes avoidable: watch for hazards in neighbouring lanes and expect neighbours to swerve."
+  },
+  {
+    "id": "chain_pileup",
+    "name": "Multi-vehicle chain reaction / pileup",
+    "source": [
+      "Swanson, Foderaro, Yanagisawa, Najm & Azeredo 2019, 'Statistics of Light-Vehicle Pre-Crash Scenarios Based on 2011-2015 National Crash Data', DOT HS 812 745, App. B Tables 10-11 (https://rosap.ntl.bts.gov/view/dot/41932)",
+      "Yao et al. 2020/2022, 'When, Where, and What? A New Dataset for Anomaly Detection in Driving Videos' (DoTA), arXiv:2004.03044; counts from github.com/MoonBlvd/Detection-of-Traffic-Anomaly dataset/metadata_*.json"
+    ],
+    "frequency": {
+      "share_of_crashes_pct": null,
+      "share_of_fatal_pct": null,
+      "dashcam_dataset_counts": {
+        "DoTA_AH_ego": 417,
+        "DoTA_AH_non_ego": 246
+      },
+      "basis": "Not a separate scenario in either NHTSA typology, which codes the first harmful event. No published share was found."
+    },
+    "road": "highway",
+    "actors": [
+      "ego",
+      "lead_vehicles_xN",
+      "following_vehicles_xN"
+    ],
+    "description": "A queue of vehicles brakes in sequence, for example in fog or at a sudden jam tail. Vehicles ahead of ego crash into each other and stop abruptly with debris, while followers may push into ego from behind.",
+    "kinematics": {
+      "ego_speed_mps": [
+        15,
+        34
+      ],
+      "n_vehicles": [
+        3,
+        10
+      ],
+      "per_vehicle_reaction_delay_s": [
+        0.7,
+        2.0
+      ],
+      "visibility_m": [
+        30,
+        300
+      ]
+    },
+    "kinematics_basis": "Design assumption.",
+    "ego_role": "either",
+    "avoidable_by_ego_notes": "Front part avoidable with headway suited to visibility. Rear impacts from followers are largely unavoidable, but ego can reduce them by not stopping abruptly when space allows."
+  }
+]
