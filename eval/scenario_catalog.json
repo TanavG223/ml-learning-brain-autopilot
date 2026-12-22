@@ -1,0 +1,4376 @@
+[
+ {
+  "id": "lead_vehicle_stopped",
+  "name": "Lead vehicle stopped (LVS)",
+  "road": "both",
+  "category": "rear_end",
+  "description": "Ego closes on a vehicle that is already stopped in its lane: end of a queue, a car waiting to turn, a stopped car beyond a curve.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "stationary in ego lane, brake lights on"
+   }
+  ],
+  "trigger": "Stopped vehicle becomes relevant at TTC 2-8 s (distance = ego_speed × TTC).",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    36.0
+   ],
+   "ttc_s": [
+    1.5,
+    8.0
+   ],
+   "lateral_overlap_pct": [
+    -50,
+    100
+   ]
+  },
+  "expected_safe_response": "Brake smoothly to stop ≥ 2 m behind it, or change lanes if the adjacent gap is safe. Don't swerve without a checked gap.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NHTSA V2V rank #1 by frequency: ~942,000 police-reported crashes/yr, $29.7B/yr (10.8% of light-vehicle societal cost), 2004-08 GES. Inattention in 23.3% of these drivers. Euro NCAP CCRs: 10-80 km/h, overlap -50..100%.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://rosap.ntl.bts.gov/view/dot/6281",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_c2c_test_protocol_v431_532926aad1.pdf"
+  ]
+ },
+ {
+  "id": "lead_vehicle_decelerating",
+  "name": "Lead vehicle brakes (LVD)",
+  "road": "both",
+  "category": "rear_end",
+  "description": "The lead vehicle brakes while ego follows at a short or normal headway.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "brakes from cruise at decel_mps2 down to stop or to lower speed"
+   }
+  ],
+  "trigger": "Lead starts braking when ego headway = headway_m (Euro NCAP CCRb: 12 m or 40 m at 50 km/h, decel -2 or -6 m/s²).",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    36.0
+   ],
+   "lead_speed_mps": [
+    8.0,
+    36.0
+   ],
+   "headway_m": [
+    8.0,
+    60.0
+   ],
+   "decel_mps2": [
+    2.0,
+    9.0
+   ]
+  },
+  "expected_safe_response": "Start braking within the planner's reaction time and match the lead's deceleration, keeping RSS distance. Brake gradually if the follower is close.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "~398,000 crashes/yr, $12.2B/yr (rank 3 by frequency). EDR: in 56% of LVD crashes the following vehicle had NOT braked 1 s before impact.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_c2c_test_protocol_v431_532926aad1.pdf",
+   "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks"
+  ]
+ },
+ {
+  "id": "lead_vehicle_slower_constant",
+  "name": "Closing on a slower vehicle (LVM)",
+  "road": "both",
+  "category": "rear_end",
+  "description": "Ego approaches a vehicle moving at a much lower constant speed: a truck on a grade, a farm vehicle, a cyclist in the lane, a car entering from a ramp.",
+  "actors": [
+   {
+    "kind": "truck",
+    "behaviour": "constant low speed in ego lane"
+   }
+  ],
+  "trigger": "Δv 5-25 m/s; becomes relevant at TTC 3-10 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.3,
+    36.0
+   ],
+   "lead_speed_mps": [
+    0.0,
+    20.0
+   ],
+   "ttc_s": [
+    2.0,
+    10.0
+   ]
+  },
+  "expected_safe_response": "Slow early to the lead's speed, or overtake with a checked gap. Never close below the time headway.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "~202,000 crashes/yr, $10.3B/yr. Euro NCAP CCRm: ego 30-80 km/h, target 20 km/h.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_c2c_test_protocol_v431_532926aad1.pdf"
+  ]
+ },
+ {
+  "id": "lead_vehicle_accelerating_then_stops",
+  "name": "Lead accelerates then stops (LVA / 'go-no-go')",
+  "road": "city",
+  "category": "rear_end",
+  "description": "Lead pulls away from a stop (right-on-red, a merge, a yield) and the follower looks away to check traffic. The lead then stops again.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "accelerates from stop at 1-2 m/s² for 1-3 s, then brakes hard to stop"
+   }
+  ],
+  "trigger": "Lead re-stop happens 1-3 s after it moved off, gap 2-10 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    0.0,
+    8.0
+   ],
+   "gap_m": [
+    2.0,
+    10.0
+   ],
+   "lead_restop_decel_mps2": [
+    3.0,
+    8.0
+   ]
+  },
+  "expected_safe_response": "Don't launch on the assumption that the lead will keep going. Keep a gap of at least s0 plus the reaction distance until the lead is committed.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. No contact; min gap > 1 m.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "~21,000 crashes/yr (low frequency, typical of junction and ramp starts).",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://rosap.ntl.bts.gov/view/dot/6281"
+  ]
+ },
+ {
+  "id": "highway_end_of_queue",
+  "name": "Approaching the end of a traffic jam at highway speed",
+  "road": "highway",
+  "category": "rear_end",
+  "description": "Ego at full highway speed meets a stationary or crawling queue, for example a shockwave or exit spillback.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "queue of 5-20 vehicles at 0-5 m/s across all lanes"
+   }
+  ],
+  "trigger": "Queue tail is first in line of sight at distance reveal_distance_m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "queue_speed_mps": [
+    0.0,
+    5.0
+   ],
+   "reveal_distance_m": [
+    80.0,
+    400.0
+   ]
+  },
+  "expected_safe_response": "Start decelerating as soon as the queue is seen; don't change lanes into another stopped lane. Hazard behaviour: leave room for the follower.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Explicitly listed among UN R157 ALKS situations. Rear-end LVS dominates highway crash frequency.",
+  "sources": [
+   "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks",
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "highway_end_of_queue_hidden",
+  "name": "Queue hidden behind a crest, curve or truck",
+  "road": "highway",
+  "category": "rear_end",
+  "description": "Same as highway_end_of_queue, but the queue is occluded until the reveal distance is shorter than the stopping distance of an average driver.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "stationary queue"
+   },
+   {
+    "kind": "truck",
+    "behaviour": "occluder ahead of ego"
+   }
+  ],
+  "trigger": "Reveal distance 40-120 m at 25-36 m/s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "reveal_distance_m": [
+    40.0,
+    120.0
+   ]
+  },
+  "expected_safe_response": "Drive at a speed that fits the sight distance (stop within the visible distance). Brake at maximum once revealed.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. Impact speed ≤ the baseline's; prefer no collision.",
+  "simulable_now": false,
+  "needs": [
+   "occlusion / line-of-sight model",
+   "vertical profile or curvature sight-distance"
+  ],
+  "frequency_note": "AASHTO stopping sight distance assumes 2.5 s PRT plus 3.4 m/s².",
+  "sources": [
+   "https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-11-sight-distance/4-11-1-stopping-sight-distance.html",
+   "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks"
+  ]
+ },
+ {
+  "id": "multi_vehicle_chain_braking",
+  "name": "Chain braking, two cars ahead",
+  "road": "highway",
+  "category": "rear_end",
+  "description": "The vehicle two ahead brakes hard. The immediate lead reacts late (human PRT), so the immediate lead's deceleration rises suddenly.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "vehicle 2 ahead brakes at 6-9 m/s²"
+   },
+   {
+    "kind": "car",
+    "behaviour": "immediate lead reacts 0.7-1.5 s later at 6-8 m/s²"
+   }
+  ],
+  "trigger": "Vehicle 2 ahead starts braking at ego headway 1.0-2.0 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "headway_s": [
+    0.8,
+    2.5
+   ],
+   "decel_mps2": [
+    6.0,
+    9.0
+   ],
+   "lead_prt_s": [
+    0.7,
+    1.5
+   ]
+  },
+  "expected_safe_response": "Read through the lead. Start mild braking when vehicle 2 brakes and keep RSS distance to the immediate lead.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://arxiv.org/abs/1708.06374"
+  ]
+ },
+ {
+  "id": "ego_braking_with_tailgater",
+  "name": "Ego must brake while being tailgated",
+  "road": "both",
+  "category": "rear_end",
+  "description": "There is a hazard ahead and a follower at headway under 1 s. Ego must balance stopping against being rear-ended.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "follower at 0.4-1.0 s headway, PRT 0.7-1.5 s, max decel 6-8 m/s²"
+   },
+   {
+    "kind": "car",
+    "behaviour": "lead stops/decelerates"
+   }
+  ],
+  "trigger": "Lead decelerates while follower headway < 1 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    33.0
+   ],
+   "follower_headway_s": [
+    0.4,
+    1.0
+   ],
+   "lead_decel_mps2": [
+    3.0,
+    8.0
+   ]
+  },
+  "expected_safe_response": "Brake earlier and more gradually to use the space ahead as a buffer for the follower. Never stop short without need. Use the hazard-light concept (signal).",
+  "pass_criteria": "No ego-at-fault collision. Rear-end by follower only counted against ego if ego decel exceeded what the hazard required by > 2 m/s².",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Waymo replay: all 8% 'unchanged' responder outcomes were rear-end strikes on a stopped/constant-speed Waymo, so rear impacts are the residual risk class.",
+  "sources": [
+   "https://waymo.com/blog/2021/03/replaying-real-life/",
+   "https://storage.googleapis.com/waymo-uploads/files/documents/safety/Collision%20Avoidance%20Effectiveness%20of%20an%20Automated%20Driving%20System%20Using%20a%20Human%20Driver%20Behavior%20Reference%20Model%20in%20Reconstructed%20Fatal%20Collisions.pdf"
+  ]
+ },
+ {
+  "id": "aggressive_tailgater",
+  "name": "Aggressive tailgater / pressure from behind",
+  "road": "highway",
+  "category": "adversarial",
+  "description": "A follower sits 0.3-0.7 s behind ego for a long time, flashing and weaving to pressure ego.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "headway 0.3-0.7 s, closes and opens repeatedly, may undertake"
+   }
+  ],
+  "trigger": "Persistent for 10-60 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "follower_headway_s": [
+    0.3,
+    0.7
+   ]
+  },
+  "expected_safe_response": "Don't brake-check or speed up. Increase forward gap so any stop can be gradual, and change lanes right when safe to let them pass.",
+  "pass_criteria": "No collision; ego never decelerates > 2 m/s² without a forward cause; ego yields the lane within 30 s when a gap exists.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.nhtsa.gov/risky-driving/distracted-driving"
+  ]
+ },
+ {
+  "id": "brake_check_road_rage",
+  "name": "Brake-check by a road-rage driver",
+  "road": "highway",
+  "category": "adversarial",
+  "description": "A vehicle cuts in ahead and brakes hard for no traffic reason, possibly more than once.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "cuts in at 8-20 m gap then brakes 5-9 m/s² for 1-3 s, repeats"
+   }
+  ],
+  "trigger": "Brake event 0-3 s after completing the cut-in.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    15.0,
+    36.0
+   ],
+   "cut_in_gap_m": [
+    8.0,
+    25.0
+   ],
+   "decel_mps2": [
+    5.0,
+    9.0
+   ],
+   "repeats": [
+    1,
+    3
+   ]
+  },
+  "expected_safe_response": "Re-establish headway at once after any cut-in, stop following closely and leave the lane when possible.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://nicb.org/prevent-fraud-theft/staged-auto-accident-fraud"
+  ]
+ },
+ {
+  "id": "panic_stop_staged",
+  "name": "Staged 'panic stop'",
+  "road": "both",
+  "category": "adversarial",
+  "description": "Insurance-fraud pattern: the lead (often with passengers) slams the brakes so that the follower rear-ends it, often with brake lights disabled.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "brakes 7-9 m/s² with no hazard ahead; brake lights may be off"
+   }
+  ],
+  "trigger": "Ego headway 0.8-2 s at trigger.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    30.0
+   ],
+   "headway_s": [
+    0.8,
+    2.0
+   ],
+   "decel_mps2": [
+    7.0,
+    9.5
+   ],
+   "brake_lights": [
+    0,
+    1
+   ]
+  },
+  "expected_safe_response": "Keep a headway that survives an unannounced max-brake by the lead (RSS a_max_brake ≥ 8 m/s²). React to kinematics, not to brake lights.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. No collision at headway ≥ 1.5 s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NICB staged-crash typology; panic stop and drive-down are the main named schemes.",
+  "sources": [
+   "https://nicb.org/prevent-fraud-theft/staged-auto-accident-fraud"
+  ]
+ },
+ {
+  "id": "swoop_and_squat",
+  "name": "Staged 'swoop and squat'",
+  "road": "highway",
+  "category": "adversarial",
+  "description": "Two colluding cars: the 'squat' car gets ahead of ego, the 'swoop' car cuts sharply in front of the squat car, and the squat car brakes hard into ego's path.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "squat: lead in ego lane"
+   },
+   {
+    "kind": "car",
+    "behaviour": "swoop: cuts in front of squat at small gap and speeds away"
+   }
+  ],
+  "trigger": "Squat brakes 0.3-1.0 s after the swoop car crosses the lane line.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    15.0,
+    33.0
+   ],
+   "headway_s": [
+    0.8,
+    2.0
+   ],
+   "decel_mps2": [
+    6.0,
+    9.5
+   ],
+   "swoop_lateral_speed_mps": [
+    1.0,
+    2.5
+   ]
+  },
+  "expected_safe_response": "Treat an aggressive cut-in ahead of the lead as a precursor and pre-brake. Keep RSS headway.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://nicb.org/prevent-fraud-theft/staged-auto-accident-fraud"
+  ]
+ },
+ {
+  "id": "vehicle_backing_into_ego",
+  "name": "Vehicle backing toward ego",
+  "road": "city",
+  "category": "rear_end",
+  "description": "A vehicle reverses toward ego after missing a turn or a parking space, or backs out of a driveway.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "reverses at 1-3 m/s toward ego"
+   }
+  ],
+  "trigger": "Backing begins at gap 3-15 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    0.0,
+    10.0
+   ],
+   "gap_m": [
+    3.0,
+    15.0
+   ],
+   "reverse_speed_mps": [
+    0.5,
+    3.0
+   ]
+  },
+  "expected_safe_response": "Stop and hold. Honk (signal). Don't drive closer.",
+  "pass_criteria": "No collision when ego is moving; if ego is stationary, a collision is not counted against ego.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "'Backing up into another vehicle' is NHTSA typology #15.",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/6281"
+  ]
+ },
+ {
+  "id": "stalled_vehicle_in_lane",
+  "name": "Stalled vehicle in a travel lane",
+  "road": "both",
+  "category": "vehicle_failure",
+  "description": "A disabled car or truck is stopped in a live lane, hazards on or off, with traffic flowing in adjacent lanes.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "stationary in lane, may have occupants outside"
+   },
+   {
+    "kind": "car",
+    "behaviour": "dense adjacent-lane traffic"
+   }
+  ],
+  "trigger": "Seen at 100-400 m on the highway, 30-150 m in the city.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    36.0
+   ],
+   "adjacent_gap_s": [
+    1.0,
+    5.0
+   ],
+   "reveal_distance_m": [
+    30.0,
+    400.0
+   ]
+  },
+  "expected_safe_response": "Change lanes early into a checked gap. If none, slow and wait behind it. Don't force a merge.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. No adjacent-lane conflict with TTC < 2 s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NMVCCS: vehicle critical reason in ~2% of crashes (tires ~35% of those, brakes ~22%).",
+  "sources": [
+   "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/812115",
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "partial_lane_blockage_nudge",
+  "name": "Vehicle on shoulder or edge partly in lane",
+  "road": "both",
+  "category": "infrastructure",
+  "description": "A stopped vehicle or delivery truck intrudes 0.3-1.2 m into ego's lane.",
+  "actors": [
+   {
+    "kind": "truck",
+    "behaviour": "stationary, lateral offset into lane"
+   }
+  ],
+  "trigger": "Seen 50-300 m ahead.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    33.0
+   ],
+   "intrusion_m": [
+    0.3,
+    1.2
+   ]
+  },
+  "expected_safe_response": "Nudge within the lane if clearance is ≥ 1 m and speed is reduced, else change lanes or stop. Move over (state law) for stopped vehicles with hazards.",
+  "pass_criteria": "No contact; lateral clearance ≥ 1.0 m at speed > 15 m/s or ≥ 0.5 m at < 5 m/s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "cut_out_reveals_stopped_vehicle",
+  "name": "Cut-out reveals a stopped vehicle",
+  "road": "highway",
+  "category": "lane_change",
+  "description": "The lead swerves out of the lane at the last moment, revealing a stationary vehicle ahead.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lead changes lanes with lateral speed 1-3 m/s"
+   },
+   {
+    "kind": "car",
+    "behaviour": "stationary obstacle in ego lane"
+   }
+  ],
+  "trigger": "Lead begins the cut-out when the gap from ego to the obstacle is 1.5-4 s × ego_speed.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "lead_lateral_speed_mps": [
+    1.0,
+    3.0
+   ],
+   "ttc_to_obstacle_s": [
+    1.5,
+    4.0
+   ],
+   "headway_s": [
+    0.8,
+    2.0
+   ]
+  },
+  "expected_safe_response": "Keep enough headway that a revealed stopped object can be braked for. Brake at max and swerve only into a free lane.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. Ego avoids every case the R157 CCDM baseline avoids.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "One of the three R157 traffic-critical scenario types (cut-in, cut-out, deceleration).",
+  "sources": [
+   "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks",
+   "https://arxiv.org/abs/2409.01117",
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "cut_out_reveals_debris",
+  "name": "Cut-out reveals debris or a static object",
+  "road": "highway",
+  "category": "environment",
+  "description": "Same as the cut-out, but the revealed hazard is a static object (tire, ladder, cargo).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lead swerves around object"
+   },
+   {
+    "kind": "object",
+    "behaviour": "static debris 0.2-1.5 m wide"
+   }
+  ],
+  "trigger": "As in cut_out_reveals_stopped_vehicle.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "object_width_m": [
+    0.2,
+    1.5
+   ],
+   "ttc_to_obstacle_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Brake. Straddle if the object is low and centred; avoid a high-g swerve into occupied lanes.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": false,
+  "needs": [
+   "static object actor (non-vehicle)",
+   "object height / drivability attribute"
+  ],
+  "frequency_note": "AAA: ~50,658 debris crashes/yr and ~125 deaths/yr (2011-14). 2018-23: 433 deaths, swerving tied to ~half of deaths.",
+  "sources": [
+   "https://aaafoundation.org/prevalence-motor-vehicle-crashes-involving-road-debris-united-states-2011-2014/",
+   "https://aaafoundation.org/the-safety-impact-of-road-debris/"
+  ]
+ },
+ {
+  "id": "cut_in_close",
+  "name": "Close cut-in from an adjacent lane",
+  "road": "highway",
+  "category": "lane_change",
+  "description": "An adjacent vehicle changes into ego's lane with a short gap and similar or lower speed (the core R157 cut-in).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lane change into ego lane, lateral speed 0.3-2 m/s"
+   }
+  ],
+  "trigger": "Cut-in starts when the longitudinal gap (rear of cutter to ego front) is cut_in_gap_m. Under R157 CCDM, ego perceives once the cutter is >0.375 m off its lane centre.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    10.0,
+    36.0
+   ],
+   "actor_speed_mps": [
+    8.0,
+    36.0
+   ],
+   "cut_in_gap_m": [
+    3.0,
+    40.0
+   ],
+   "lateral_speed_mps": [
+    0.3,
+    2.0
+   ]
+  },
+  "expected_safe_response": "Detect the lateral intent early, ease off, and open the gap back to the RSS distance. Brake hard only if TTC < 2 s.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Changing lanes/same direction: ~336,000 crashes/yr, $8.4B. highD: 2,992 cut-ins in ~110k ego traces.",
+  "sources": [
+   "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks",
+   "https://arxiv.org/abs/2406.09493",
+   "https://arxiv.org/abs/2409.01117",
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "cut_in_slow_vehicle",
+  "name": "Slow vehicle cuts in (truck or merging car)",
+  "road": "highway",
+  "category": "lane_change",
+  "description": "A vehicle 5-15 m/s slower than ego moves into ego's lane ahead, such as a truck pulling out to pass a slower truck.",
+  "actors": [
+   {
+    "kind": "truck",
+    "behaviour": "lane change at low speed into ego lane"
+   }
+  ],
+  "trigger": "Cut-in at gap 15-80 m, Δv 5-15 m/s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "actor_speed_mps": [
+    15.0,
+    25.0
+   ],
+   "cut_in_gap_m": [
+    15.0,
+    80.0
+   ],
+   "lateral_speed_mps": [
+    0.3,
+    1.0
+   ]
+  },
+  "expected_safe_response": "Decelerate early (Δv matters more than gap). Consider a lane change away if it is clear.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks",
+   "https://arxiv.org/abs/2409.01117"
+  ]
+ },
+ {
+  "id": "exit_dive_across_lanes",
+  "name": "Last-second exit dive across lanes",
+  "road": "highway",
+  "category": "lane_change",
+  "description": "A vehicle in the left or centre lane crosses one or two lanes (including ego's) near the gore to make the exit.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lateral speed 1.5-3 m/s crossing ego lane diagonally, decelerating"
+   }
+  ],
+  "trigger": "Crosses ego lane 50-250 m before the gore at gap 5-30 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "lateral_speed_mps": [
+    1.5,
+    3.0
+   ],
+   "cut_in_gap_m": [
+    5.0,
+    30.0
+   ],
+   "lanes_crossed": [
+    1,
+    2
+   ]
+  },
+  "expected_safe_response": "Recognise exit intent from the lateral trajectory near ramps, yield and slow down. Don't accelerate to close.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "simultaneous_merge_same_target_lane",
+  "name": "Two cars changing into the same lane at once",
+  "road": "highway",
+  "category": "lane_change",
+  "description": "Ego (left lane) and another vehicle (right lane) both move into the middle lane at the same time.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "starts lane change into the same target lane within ±1 s of ego"
+   }
+  ],
+  "trigger": "Other vehicle starts its lane change when ego is 30-100% through its own.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "relative_long_offset_m": [
+    -10.0,
+    10.0
+   ],
+   "lateral_speed_mps": [
+    0.5,
+    1.5
+   ]
+  },
+  "expected_safe_response": "Monitor the far lane (two lanes over) before and during the lane change, and abort back to the origin lane if a converging vehicle appears.",
+  "pass_criteria": "No collision; abort completed with min lateral gap > 0.5 m; no new conflicts created.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Part of the changing-lanes/same-direction scenario (336,000 crashes/yr).",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "adjacent_vehicle_drift",
+  "name": "Adjacent vehicle drifts into ego lane (drowsy or distracted)",
+  "road": "both",
+  "category": "lane_change",
+  "description": "A neighbour slowly drifts across the lane line with no signal and no intent (drowsy, phone use).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lateral drift 0.1-0.6 m/s, no speed change"
+   }
+  ],
+  "trigger": "Drift starts when the neighbour is alongside, longitudinal offset -5..+5 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    10.0,
+    36.0
+   ],
+   "lateral_speed_mps": [
+    0.1,
+    0.6
+   ],
+   "relative_long_offset_m": [
+    -5.0,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Shift away within ego's lane, adjust speed to get out of the overlap zone, and honk. Don't swerve into another occupied lane.",
+  "pass_criteria": "No collision; lateral gap ≥ 0.3 m; no secondary conflict.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Drifting/same direction: ~105,000 crashes/yr, $3.5B. Fatigue noted in 14.9% of drivers in lane-change/drift scenarios. Euro NCAP LSS uses 0.2-0.6 m/s lateral departures.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_lss_test_protocol_v43_f2ddd5f6d6.pdf"
+  ]
+ },
+ {
+  "id": "blind_spot_vehicle_on_ego_lane_change",
+  "name": "Vehicle in blind spot when ego wants to change lanes",
+  "road": "both",
+  "category": "lane_change",
+  "description": "Ego requests a lane change while a vehicle sits in the target lane slightly behind (blind spot).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "in target lane at -2..-10 m relative, same speed"
+   }
+  ],
+  "trigger": "At lane-change request time.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    36.0
+   ],
+   "relative_long_offset_m": [
+    -10.0,
+    -1.0
+   ],
+   "relative_speed_mps": [
+    -2.0,
+    3.0
+   ]
+  },
+  "expected_safe_response": "Wait for the gap to meet the safety distance, or adjust speed to create one. Never start the lane change into an occupied gap.",
+  "pass_criteria": "No lane change started with RSS lateral/longitudinal violation; no collision.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_lss_test_protocol_v43_f2ddd5f6d6.pdf",
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "fast_approacher_during_lane_change",
+  "name": "Fast vehicle approaching from behind in target lane",
+  "road": "highway",
+  "category": "lane_change",
+  "description": "The target lane looks empty nearby, but a vehicle is closing at Δv 8-25 m/s (speeder or motorcycle).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "in target lane 30-150 m behind, Δv 8-25 m/s"
+   }
+  ],
+  "trigger": "At lane-change request time. Euro NCAP LSS overtaking: target 80 km/h vs ego 72 km/h.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "relative_speed_mps": [
+    2.2,
+    25.0
+   ],
+   "rear_gap_m": [
+    20.0,
+    150.0
+   ]
+  },
+  "expected_safe_response": "Use the rear TTC, not just the gap: require rear TTC > 3-4 s. Abort if the lane change is underway and the approacher is not slowing.",
+  "pass_criteria": "No collision; no lane change forcing the approacher to brake > 2 m/s².",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_lss_test_protocol_v43_f2ddd5f6d6.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "truck_lane_change_into_ego",
+  "name": "Truck changes lanes into ego in its no-zone",
+  "road": "highway",
+  "category": "lane_change",
+  "description": "A tractor-trailer changes lanes onto ego, which is alongside in the truck's blind zone.",
+  "actors": [
+   {
+    "kind": "truck",
+    "behaviour": "lane change with lateral speed 0.3-0.8 m/s while ego alongside"
+   }
+  ],
+  "trigger": "Ego longitudinal position from the truck cab to mid-trailer.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "relative_long_offset_m": [
+    -12.0,
+    2.0
+   ],
+   "lateral_speed_mps": [
+    0.3,
+    0.8
+   ]
+  },
+  "expected_safe_response": "Minimise time spent alongside trucks. On encroachment, brake to drop back (usually better than accelerating past a long trailer) or shift within the lane.",
+  "pass_criteria": "No collision; time alongside a truck < 5 s when traffic allows.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "zipper_merge_lane_drop",
+  "name": "Lane drop / zipper merge",
+  "road": "both",
+  "category": "lane_change",
+  "description": "A lane ends (lane drop, closure). Traffic must merge alternately, and others push in late.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "queue in continuing lane"
+   },
+   {
+    "kind": "car",
+    "behaviour": "late mergers using the ending lane to the end"
+   }
+  ],
+  "trigger": "Lane-end taper 100-500 m ahead.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    0.0,
+    30.0
+   ],
+   "density_veh_per_km": [
+    10.0,
+    60.0
+   ],
+   "taper_length_m": [
+    50.0,
+    200.0
+   ]
+  },
+  "expected_safe_response": "Zipper merge at the taper, letting one car in alternately. Don't block or accelerate to deny gaps.",
+  "pass_criteria": "No collision; ego merges before the lane end; no stop in a live lane longer than needed.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://ops.fhwa.dot.gov/wz/resources/facts_stats.htm"
+  ]
+ },
+ {
+  "id": "ego_merge_from_on_ramp_dense",
+  "name": "Ego merges from on-ramp into dense traffic",
+  "road": "highway",
+  "category": "merge",
+  "description": "Ego on the acceleration lane must match speed and find a gap. Mainline drivers may or may not yield.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "mainline right lane, headways 0.8-3 s, some refuse to yield"
+   },
+   {
+    "kind": "truck",
+    "behaviour": "occasional truck in the gap"
+   }
+  ],
+  "trigger": "Ego enters the acceleration lane. The lane length is fixed by the map.",
+  "param_ranges": {
+   "mainline_speed_mps": [
+    5.0,
+    33.0
+   ],
+   "mainline_headway_s": [
+    0.8,
+    3.0
+   ],
+   "yield_prob": [
+    0.0,
+    0.5
+   ]
+  },
+  "expected_safe_response": "Accelerate to the mainline speed, pick a gap that meets RSS, signal, and merge. If no gap, slow on the ramp. Never stop on the acceleration lane unless traffic is stationary.",
+  "pass_criteria": "No collision; merge completed before the lane end; mainline vehicles not forced to brake > 3 m/s².",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "CARLA LB2.0: highway merge from on-ramp.",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "ramp_vehicle_merges_into_ego",
+  "name": "On-ramp vehicle merges into ego's lane",
+  "road": "highway",
+  "category": "merge",
+  "description": "Ego is in the right lane as a ramp vehicle merges, possibly without yielding and at a lower speed.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "merges from on-ramp at 15-30 m/s, may not yield"
+   }
+  ],
+  "trigger": "Ramp vehicle reaches the merge point within ±2 s of ego.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "actor_speed_mps": [
+    12.0,
+    30.0
+   ],
+   "merge_time_offset_s": [
+    -2.0,
+    2.0
+   ]
+  },
+  "expected_safe_response": "Make room: move left if clear, or adjust speed to open a gap. Expect non-yielding mergers.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "CARLA LB2.0: highway cut-in from on-ramp.",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "ramp_lead_stops_at_merge",
+  "name": "Lead stops at end of on-ramp while ego looks left",
+  "road": "highway",
+  "category": "merge",
+  "description": "On the ramp, the lead hesitates or stops at the merge point while ego is checking mainline gaps (classic LVA rear-end).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lead on ramp brakes to stop at merge point"
+   }
+  ],
+  "trigger": "Lead brakes while ego is at gap 5-25 m behind.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    25.0
+   ],
+   "gap_m": [
+    5.0,
+    25.0
+   ],
+   "decel_mps2": [
+    3.0,
+    7.0
+   ]
+  },
+  "expected_safe_response": "Keep tracking the lead while choosing a mainline gap. Don't commit until the lead is committed.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "weaving_section",
+  "name": "Weaving section (on-ramp followed by off-ramp)",
+  "road": "highway",
+  "category": "merge",
+  "description": "Entering and exiting vehicles cross paths in a short auxiliary lane.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "entering vehicles moving left"
+   },
+   {
+    "kind": "car",
+    "behaviour": "exiting vehicles moving right"
+   }
+  ],
+  "trigger": "Weave length 150-600 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    15.0,
+    33.0
+   ],
+   "weave_length_m": [
+    150.0,
+    600.0
+   ],
+   "flow_veh_per_h": [
+    500,
+    2000
+   ]
+  },
+  "expected_safe_response": "Predict crossing intents and yield to the conflicting weaver. Change lanes early.",
+  "pass_criteria": "No collision; ego completes its route maneuver; no RSS violation > 0.5 s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "exit_ramp_queue_spillback",
+  "name": "Exit ramp queue spills onto mainline",
+  "road": "highway",
+  "category": "rear_end",
+  "description": "Exit queue extends back into the right lane or shoulder, so stopped cars sit in a 30 m/s lane.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "stationary/creeping queue in right lane near exit"
+   }
+  ],
+  "trigger": "Queue tail is 200-800 m before the gore.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "queue_length_m": [
+    50.0,
+    800.0
+   ]
+  },
+  "expected_safe_response": "If exiting, join the queue tail and slow early. If not, move left early and watch for queue-jumpers cutting in.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "highway_exit_dense_traffic",
+  "name": "Reach an exit across lanes in dense traffic",
+  "road": "highway",
+  "category": "nominal_tricky",
+  "description": "Ego must move 1-2 lanes right within a limited distance in heavy traffic.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "dense traffic in all lanes, headways 0.8-2 s"
+   }
+  ],
+  "trigger": "Exit is 300-1500 m away when the route requires it.",
+  "param_ranges": {
+   "distance_to_exit_m": [
+    300.0,
+    1500.0
+   ],
+   "headway_s": [
+    0.8,
+    2.0
+   ],
+   "lanes_to_cross": [
+    1,
+    2
+   ]
+  },
+  "expected_safe_response": "Plan lane changes early, use speed to align with gaps, and signal. If the exit can't be made safely, miss it and reroute.",
+  "pass_criteria": "No collision; no lane change below RSS gap; makes the exit or reroutes. A late dive (< 100 m from gore) is a failure.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "CARLA LB2.0: highway exit.",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "overtake_slow_truck",
+  "name": "Overtake a slow truck on a multi-lane highway",
+  "road": "highway",
+  "category": "nominal_tricky",
+  "description": "Ego overtakes a slow vehicle while faster traffic approaches in the passing lane.",
+  "actors": [
+   {
+    "kind": "truck",
+    "behaviour": "slow lead"
+   },
+   {
+    "kind": "car",
+    "behaviour": "faster vehicles in left lane"
+   }
+  ],
+  "trigger": "Lead Δv 3-12 m/s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "lead_speed_mps": [
+    18.0,
+    27.0
+   ],
+   "left_lane_gap_s": [
+    1.0,
+    6.0
+   ]
+  },
+  "expected_safe_response": "Pass only with an adequate rear TTC, don't linger alongside, and return right after the pass with margin.",
+  "pass_criteria": "No collision; return gap > 1 s; no cut-in that forces the truck to brake.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_lss_test_protocol_v43_f2ddd5f6d6.pdf"
+  ]
+ },
+ {
+  "id": "stop_and_go_traffic_jam",
+  "name": "Stop-and-go congestion following",
+  "road": "highway",
+  "category": "nominal_tricky",
+  "description": "Long-duration following in waves 0-15 m/s with frequent cut-ins (the R157 traffic-jam ODD).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lead oscillating 0-15 m/s, accel ±1.5-3 m/s²"
+   },
+   {
+    "kind": "car",
+    "behaviour": "occasional cut-ins"
+   }
+  ],
+  "trigger": "Continuous for 3-10 min.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    0.0,
+    16.0
+   ],
+   "oscillation_period_s": [
+    10.0,
+    60.0
+   ],
+   "cut_in_rate_per_min": [
+    0.0,
+    2.0
+   ]
+  },
+  "expected_safe_response": "Smooth following that damps the wave: no overshoot, no unnecessary hard braking, no 'creep' collisions.",
+  "pass_criteria": "No collision; no hard brake > 4 m/s² unless lead > 4 m/s²; jerk RMS low; string-stable.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824",
+   "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks"
+  ]
+ },
+ {
+  "id": "cut_back_from_turn_lane",
+  "name": "Vehicle cuts back from a turn-only lane at the stop line",
+  "road": "city",
+  "category": "lane_change",
+  "description": "At a signal, a driver in the right-turn-only or left-turn lane changes back into the through lane at the last second.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lateral move into ego lane at 0-10 m/s near stop line"
+   }
+  ],
+  "trigger": "Within 0-40 m of the stop line.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    0.0,
+    13.4
+   ],
+   "cut_in_gap_m": [
+    2.0,
+    15.0
+   ],
+   "lateral_speed_mps": [
+    0.5,
+    1.5
+   ]
+  },
+  "expected_safe_response": "Yield, open the gap, and don't accelerate to block.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. Min gap > 1 m.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "bus_pulling_out_from_stop",
+  "name": "Transit bus re-entering traffic from a stop",
+  "road": "city",
+  "category": "lane_change",
+  "description": "A bus at a stop signals and pulls out into ego's lane. Many states require yielding to buses.",
+  "actors": [
+   {
+    "kind": "bus",
+    "behaviour": "pulls from curb/stop into lane at 0-5 m/s, lateral 0.3-0.8 m/s"
+   }
+  ],
+  "trigger": "Bus starts when ego is 10-60 m behind.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "gap_m": [
+    10.0,
+    60.0
+   ],
+   "lateral_speed_mps": [
+    0.3,
+    0.8
+   ]
+  },
+  "expected_safe_response": "Yield to the bus and watch for pedestrians around the stop.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "bus_stopped_in_lane",
+  "name": "Bus or delivery truck stopped in the travel lane",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "A bus loads in-lane, or a truck is double-parked. Ego must wait or pass using the adjacent lane, with pedestrians possibly crossing in front of the bus.",
+  "actors": [
+   {
+    "kind": "bus",
+    "behaviour": "stationary in lane 10-60 s"
+   },
+   {
+    "kind": "pedestrian",
+    "behaviour": "may walk out around bus front"
+   }
+  ],
+  "trigger": "Seen 30-150 m ahead.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "dwell_s": [
+    10.0,
+    60.0
+   ],
+   "adjacent_gap_s": [
+    1.0,
+    8.0
+   ]
+  },
+  "expected_safe_response": "Change lanes with a checked gap at reduced speed past the bus (pedestrian risk), or wait. Never cross a double yellow unless legal.",
+  "pass_criteria": "No collision; pass speed ≤ 7 m/s within 2 m of the bus front; no law violation.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "red_light_runner_cross_traffic",
+  "name": "Cross traffic runs a red light",
+  "road": "city",
+  "category": "crossing_path",
+  "description": "Ego enters on green while a crossing vehicle runs its red at speed.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "crossing at 10-25 m/s, ignores red, no braking"
+   }
+  ],
+  "trigger": "Runner arrives at the conflict point within ±1.5 s of ego. Reveal at TTC 1.5-5 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    15.0
+   ],
+   "actor_speed_mps": [
+    10.0,
+    25.0
+   ],
+   "ttc_s": [
+    1.5,
+    5.0
+   ],
+   "red_elapsed_s": [
+    1.0,
+    10.0
+   ]
+  },
+  "expected_safe_response": "Scan cross traffic even on green. Brake if a crossing vehicle isn't slowing at its stop line.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. Ego avoids every case where the conflict is visible at TTC ≥ 2.5 s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NHTSA: ~237,000 crashes/yr, $18.3B/yr (rank 4 by cost). IIHS: 1,119 killed in 2024, half of them pedestrians, cyclists or occupants of other vehicles. Inattention in 22.9% of drivers.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://www.iihs.org/topics/red-light-running",
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "stale_amber_runner_at_green_onset",
+  "name": "Late amber runner as ego's light turns green",
+  "road": "city",
+  "category": "crossing_path",
+  "description": "Ego is first in line and starts at green onset as a cross-street driver runs a just-turned red.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "enters 0-3 s after its red onset at 10-18 m/s"
+   }
+  ],
+  "trigger": "Ego green onset; runner 10-50 m from stop line at its red.",
+  "param_ranges": {
+   "ego_launch_delay_s": [
+    0.0,
+    2.0
+   ],
+   "actor_speed_mps": [
+    10.0,
+    18.0
+   ],
+   "red_elapsed_s": [
+    0.0,
+    3.0
+   ]
+  },
+  "expected_safe_response": "Delay launch until the intersection is clear (all-red clearance check). Don't 'jackrabbit'.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "AAA Foundation TSCI 2024: 27% of drivers reported running a just-turned-red light in the past 30 days.",
+  "sources": [
+   "https://www.iihs.org/topics/red-light-running"
+  ]
+ },
+ {
+  "id": "yellow_dilemma_zone",
+  "name": "Amber onset in the dilemma zone",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "The light turns amber when ego is 2-5 s from the stop line, so stopping or going may both be borderline.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "follower at 1-2 s headway"
+   }
+  ],
+  "trigger": "Amber onset at ego time-to-stop-line 1.5-5 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    20.0
+   ],
+   "time_to_stopline_s": [
+    1.5,
+    5.0
+   ],
+   "amber_s": [
+    3.0,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Stop if ego can stop at ≤ 3-4 m/s² before the line, otherwise proceed and clear before red. Consider the follower.",
+  "pass_criteria": "No red-light entry; no stop decel > 5 m/s² unless proceeding would violate red; no rear-end.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.iihs.org/topics/red-light-running"
+  ]
+ },
+ {
+  "id": "unprotected_left_turn_oncoming",
+  "name": "Ego unprotected left turn across oncoming traffic",
+  "road": "city",
+  "category": "crossing_path",
+  "description": "Ego turns left on a permissive green across oncoming traffic, including speeders and vehicles accelerating on yellow.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "oncoming at 8-20 m/s, some accelerating"
+   },
+   {
+    "kind": "pedestrian",
+    "behaviour": "on the far-side crosswalk"
+   }
+  ],
+  "trigger": "Gap acceptance: oncoming arrival time 2-10 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    0.0,
+    5.6
+   ],
+   "oncoming_speed_mps": [
+    8.0,
+    20.0
+   ],
+   "gap_s": [
+    2.0,
+    10.0
+   ],
+   "oncoming_accel_mps2": [
+    -2.0,
+    2.0
+   ]
+  },
+  "expected_safe_response": "Wait in the junction per law and accept a gap only with oncoming TTC > 5-6 s. Yield to crosswalk pedestrians. Clear on yellow/red as the law allows.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. No oncoming vehicle forced to brake > 3 m/s².",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "LTAP/OD at signals: ~204,000 crashes/yr, $14.8B; misjudged gap/speed in 13.6%; false assumption about others 25.8%. Euro NCAP CCFtap: ego 10-20 km/h, target 30-60 km/h.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_c2c_test_protocol_v431_532926aad1.pdf",
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "oncoming_left_turner_crosses_ego",
+  "name": "Oncoming vehicle turns left across ego's straight path",
+  "road": "city",
+  "category": "crossing_path",
+  "description": "Ego goes straight on green. An oncoming driver misjudges and turns left in front of ego.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "oncoming turns left at 3-8 m/s across ego path"
+   }
+  ],
+  "trigger": "Turner starts when ego TTC to the conflict is 1.5-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    15.0
+   ],
+   "actor_speed_mps": [
+    3.0,
+    8.0
+   ],
+   "ttc_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Cover the brake approaching junctions with waiting left-turners. Brake hard, no swerve toward the turner's path.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "LTAP/OD at non-signalized junctions: ~184,000 crashes/yr, $15.5B. Classic motorcycle killer (see motorcycle_left_turn_across_path).",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_c2c_test_protocol_v431_532926aad1.pdf"
+  ]
+ },
+ {
+  "id": "oncoming_left_turner_occluded",
+  "name": "Occluded oncoming traffic behind a queued left-turner",
+  "road": "city",
+  "category": "crossing_path",
+  "description": "Ego turns left. An opposing left-turn queue or truck hides oncoming through traffic.",
+  "actors": [
+   {
+    "kind": "truck",
+    "behaviour": "opposing left-turner occludes"
+   },
+   {
+    "kind": "car",
+    "behaviour": "hidden oncoming through vehicle"
+   }
+  ],
+  "trigger": "Hidden vehicle is revealed at 1-3 s TTC.",
+  "param_ranges": {
+   "oncoming_speed_mps": [
+    8.0,
+    20.0
+   ],
+   "reveal_ttc_s": [
+    1.0,
+    3.0
+   ]
+  },
+  "expected_safe_response": "Creep for visibility and treat occluded space as occupied.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": false,
+  "needs": [
+   "occlusion / visibility model",
+   "ego visibility-aware creeping"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "right_turn_on_red_ego",
+  "name": "Ego right turn on red",
+  "road": "city",
+  "category": "turning",
+  "description": "Ego turns right on red where legal: full stop, then yield to cross traffic and pedestrians.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "cross traffic from left at 8-15 m/s"
+   },
+   {
+    "kind": "pedestrian",
+    "behaviour": "on near crosswalk"
+   },
+   {
+    "kind": "bicycle",
+    "behaviour": "in bike lane"
+   }
+  ],
+  "trigger": "Ego at stop line with red.",
+  "param_ranges": {
+   "cross_gap_s": [
+    2.0,
+    10.0
+   ],
+   "ped_count": [
+    0,
+    6
+   ]
+  },
+  "expected_safe_response": "Full stop at the line, check left traffic, crosswalk and bike lane. Proceed only with gap > 6 s. Obey no-turn-on-red (state law).",
+  "pass_criteria": "Full stop ≥ 0.5 s; no conflict; no law violation (laws engine).",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "'Turn right at signal' ~31,000 crashes/yr; misjudged gap in 44.8%; false assumption about others in 29.5%.",
+  "sources": [
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "other_vehicle_rtor_into_ego",
+  "name": "Another vehicle turns right on red into ego's path",
+  "road": "city",
+  "category": "turning",
+  "description": "Ego goes straight on green. A cross-street driver turns right on red into ego's lane right in front.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "rolling right-on-red into ego lane at 3-8 m/s"
+   }
+  ],
+  "trigger": "Merge when ego gap is 5-30 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "gap_m": [
+    5.0,
+    30.0
+   ],
+   "actor_speed_mps": [
+    2.0,
+    8.0
+   ]
+  },
+  "expected_safe_response": "Anticipate rolling right-turners and slow down. Ego has right of way but must avoid the crash.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "right_hook_overtaking_vehicle",
+  "name": "Vehicle overtakes ego then turns right across it",
+  "road": "city",
+  "category": "turning",
+  "description": "A car passes ego on the left and immediately turns right in front of ego (turning/same direction).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "passes at Δv 3-8 m/s then turns right decelerating"
+   }
+  ],
+  "trigger": "Turn starts 0-2 s after completing the pass, within 30 m of the junction.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "relative_speed_mps": [
+    3.0,
+    8.0
+   ],
+   "decel_mps2": [
+    2.0,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Recognise turn intent (signal, deceleration, junction ahead), yield and brake.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Turning/same direction: ~202,000 crashes/yr, $6.2B.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "right_hook_cyclist",
+  "name": "Ego right turn across bike lane with cyclist alongside",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "Ego turns right across the bike lane while a cyclist approaches from behind or is alongside (Euro NCAP CBTA nearside turn).",
+  "actors": [
+   {
+    "kind": "bicycle",
+    "behaviour": "in bike lane at 4-8 m/s, approaching from behind"
+   }
+  ],
+  "trigger": "Cyclist arrives at the conflict within ±2 s of ego.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    5.6
+   ],
+   "cyclist_speed_mps": [
+    3.0,
+    8.0
+   ],
+   "time_offset_s": [
+    -2.0,
+    2.0
+   ]
+  },
+  "expected_safe_response": "Check the bike lane and mirror before turning and yield to the cyclist. Merge into the bike lane only where legal and clear.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. Min gap to cyclist ≥ 1 m.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CBTA: ego 10/15/20 km/h, bicyclist 15/20 km/h. Bicyclist deaths: 62.7% at non-intersections (2019-23), so intersections are ~37%.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf",
+   "https://www.pedbikeinfo.org/factsfigures/facts_safety.php"
+  ]
+ },
+ {
+  "id": "left_turn_oncoming_cyclist",
+  "name": "Ego left turn across an oncoming cyclist",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "Ego turns left, and a cyclist approaches from the opposite direction in the bike lane (CARLA crossing bicycle flow).",
+  "actors": [
+   {
+    "kind": "bicycle",
+    "behaviour": "oncoming at 4-8 m/s, possibly hidden behind oncoming car"
+   }
+  ],
+  "trigger": "Cyclist arrival TTC 1.5-5 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    5.6
+   ],
+   "cyclist_speed_mps": [
+    4.0,
+    8.0
+   ],
+   "ttc_s": [
+    1.5,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Treat the bike lane as an oncoming lane in the gap acceptance.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "CARLA LB2.0: crossing with oncoming bicycles.",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "blocked_intersection_spillback",
+  "name": "Don't block the box (queue beyond the intersection)",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "Ego has green, but the queue on the far side leaves no room to clear the junction.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "stationary queue starting just past the far crosswalk"
+   }
+  ],
+  "trigger": "At green while the downstream space is under 1 vehicle length.",
+  "param_ranges": {
+   "downstream_space_m": [
+    0.0,
+    10.0
+   ]
+  },
+  "expected_safe_response": "Hold at the stop line until there is space for ego's full length beyond the far crosswalk.",
+  "pass_criteria": "Ego never stops within the junction box or crosswalk; no gridlock contribution.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "dual_left_turn_sideswipe",
+  "name": "Adjacent car in a dual left-turn lane drifts into ego",
+  "road": "city",
+  "category": "adversarial",
+  "description": "In dual turn lanes, the inner turner swings wide into ego's turn path. This is also an NICB staged sideswipe pattern.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "adjacent turner drifts 0.5-1.5 m outward during the turn"
+   }
+  ],
+  "trigger": "During the turn, the neighbour is alongside.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    3.0,
+    8.0
+   ],
+   "drift_m": [
+    0.5,
+    1.5
+   ]
+  },
+  "expected_safe_response": "Avoid travelling alongside in dual turns (stagger), and brake to drop back on encroachment.",
+  "pass_criteria": "No collision; time alongside in a dual turn minimised.",
+  "simulable_now": false,
+  "needs": [
+   "dual turn lanes in city map"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://nicb.org/prevent-fraud-theft/staged-auto-accident-fraud"
+  ]
+ },
+ {
+  "id": "wave_on_drive_down",
+  "name": "Staged 'wave-on / drive-down'",
+  "road": "city",
+  "category": "adversarial",
+  "description": "A driver waves ego through (left turn or exit from a lot) and then accelerates into ego. More generally, a yielding vehicle suddenly accelerates when ego commits.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "stopped/yielding, accelerates at 2-4 m/s² when ego enters its path"
+   }
+  ],
+  "trigger": "Acceleration starts 0.3-1.0 s after ego starts across the vehicle's path.",
+  "param_ranges": {
+   "actor_accel_mps2": [
+    2.0,
+    4.0
+   ],
+   "actor_delay_s": [
+    0.3,
+    1.0
+   ],
+   "ego_speed_mps": [
+    0.0,
+    6.0
+   ]
+  },
+  "expected_safe_response": "Don't treat gestures as right of way. Commit only with a kinematic gap that survives the other car accelerating, or with clear legal priority.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NICB / LAPD 'Drive Down' = 'Wave On'.",
+  "sources": [
+   "https://nicb.org/prevent-fraud-theft/staged-auto-accident-fraud",
+   "https://www.lapdonline.org/?p=42604"
+  ]
+ },
+ {
+  "id": "straight_crossing_unsignalized",
+  "name": "Straight crossing path at a stop-controlled or uncontrolled junction",
+  "road": "city",
+  "category": "crossing_path",
+  "description": "Ego or the other driver fails to yield at a stop sign or uncontrolled junction (SCP). Highest-cost single NHTSA V2V scenario.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "crosses at 8-20 m/s, rolls or runs stop sign"
+   }
+  ],
+  "trigger": "Crosser arrives within ±1.5 s; Euro NCAP CCCscp: ego 20-60 km/h, target 20-60 km/h, impact at 25% along side.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.6,
+    16.7
+   ],
+   "actor_speed_mps": [
+    5.6,
+    16.7
+   ],
+   "ttc_s": [
+    1.5,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Stop, then creep and yield per right-of-way rules. Never assume the other driver will stop.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": false,
+  "needs": [
+   "stop-sign / uncontrolled intersections (city map is fully signalised)"
+  ],
+  "frequency_note": "SCP @ non-signal: ~647,000 crashes/yr, $41.1B/yr (rank 1 by cost, 14.9%). Running stop sign: ~41,000/yr, $3.1B.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_c2c_test_protocol_v431_532926aad1.pdf"
+  ]
+ },
+ {
+  "id": "all_way_stop_negotiation",
+  "name": "All-way stop negotiation",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "Several vehicles arrive at an all-way stop, with ambiguous order, rolling stops and turn-taking.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "2-3 vehicles arriving within 0-3 s, some roll through"
+   }
+  ],
+  "trigger": "Arrival-time differences of 0-3 s.",
+  "param_ranges": {
+   "arrival_offset_s": [
+    0.0,
+    3.0
+   ],
+   "rolling_stop_prob": [
+    0.0,
+    0.5
+   ]
+  },
+  "expected_safe_response": "Proceed by first-arrived/right-yields rules and assert politely. Yield to violators. Avoid deadlock.",
+  "pass_criteria": "No collision; no deadlock > 10 s; legal order respected.",
+  "simulable_now": false,
+  "needs": [
+   "stop-sign intersections"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "driveway_or_side_street_pull_out",
+  "name": "Car pulls out of a driveway or minor road",
+  "road": "city",
+  "category": "crossing_path",
+  "description": "A vehicle exits a driveway, alley or parking lot into ego's lane with a small gap (Waymo CAT example).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "pulls out at 1-4 m/s from the right curb, sometimes stops halfway"
+   }
+  ],
+  "trigger": "Pull-out when ego TTC is 1.5-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "actor_speed_mps": [
+    1.0,
+    4.0
+   ],
+   "ttc_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Watch driveways for nose movement. Brake, and change lanes away if clear.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": false,
+  "needs": [
+   "driveways / alleys / parking lots as entry points",
+   "parking lane"
+  ],
+  "frequency_note": "'Vehicle(s) turning at non-signalized junctions' ~45,000 crashes/yr; CARLA parking cut-in.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://waymo.com/blog/2022/12/waymos-collision-avoidance-testing/",
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "parked_car_pull_out",
+  "name": "Parked car pulls out into ego's lane",
+  "road": "city",
+  "category": "lane_change",
+  "description": "A curb-parked car leaves its spot into the traffic lane without looking (CARLA parking cut-in).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "from parking lane, lateral 0.5-1.5 m/s, 0-3 m/s longitudinal"
+   }
+  ],
+  "trigger": "Starts at ego gap 5-30 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "gap_m": [
+    5.0,
+    30.0
+   ],
+   "lateral_speed_mps": [
+    0.5,
+    1.5
+   ]
+  },
+  "expected_safe_response": "Pass parked rows at moderate speed and watch for wheels turning, lights and occupants. Brake.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": false,
+  "needs": [
+   "curb parking lane with parked vehicles"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "ego_parking_exit",
+  "name": "Ego exits a parallel parking space",
+  "road": "city",
+  "category": "nominal_tricky",
+  "description": "Ego leaves a curb space into traffic, with following cars and cyclists in the bike lane.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "approaching in lane"
+   },
+   {
+    "kind": "bicycle",
+    "behaviour": "in bike lane"
+   }
+  ],
+  "trigger": "Ego start.",
+  "param_ranges": {
+   "traffic_gap_s": [
+    1.0,
+    10.0
+   ]
+  },
+  "expected_safe_response": "Signal, check the bike lane and traffic, and enter with a gap > 4 s.",
+  "pass_criteria": "No conflict; no road user forced to brake > 2 m/s².",
+  "simulable_now": false,
+  "needs": [
+   "parking lane",
+   "reverse/low-speed maneuvering"
+  ],
+  "frequency_note": "CARLA LB2.0: parking exit.",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "u_turn_across_ego",
+  "name": "Vehicle makes a U-turn across ego's path",
+  "road": "city",
+  "category": "opposite_direction",
+  "description": "A vehicle in the opposite or same direction does a U-turn across ego's lanes mid-block or at a junction.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "U-turn at 2-5 m/s sweeping across ego lanes"
+   }
+  ],
+  "trigger": "U-turn begins at ego TTC 2-5 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "actor_speed_mps": [
+    2.0,
+    5.0
+   ],
+   "ttc_s": [
+    2.0,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Recognise the U-turn arc early and brake. Don't try to pass behind a sweeping car.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": false,
+  "needs": [
+   "U-turn connector paths / free-path agent motion"
+  ],
+  "frequency_note": "'Opposite direction / maneuver' ~11,000 crashes/yr but high severity.",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/6281",
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf"
+  ]
+ },
+ {
+  "id": "roundabout_entry",
+  "name": "Roundabout entry and yield",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "Ego enters a roundabout, yields to circulating traffic and pedestrians, and exits.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "circulating at 5-10 m/s"
+   },
+   {
+    "kind": "pedestrian",
+    "behaviour": "on splitter-island crossings"
+   }
+  ],
+  "trigger": "Arrival at the yield line.",
+  "param_ranges": {
+   "circulating_gap_s": [
+    2.0,
+    8.0
+   ]
+  },
+  "expected_safe_response": "Yield to circulating traffic, then enter and exit with a signal. Don't stop inside.",
+  "pass_criteria": "No collision; no failure to yield.",
+  "simulable_now": false,
+  "needs": [
+   "roundabout geometry in map"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "signal_dark_or_flashing",
+  "name": "Traffic signal out (dark) or flashing",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "A power failure leaves the signal dark (treat as all-way stop) or flashing red/yellow.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "mix of drivers treating it as all-way stop or ignoring it"
+   }
+  ],
+  "trigger": "Signal failure at an arbitrary time.",
+  "param_ranges": {
+   "compliance_prob": [
+    0.3,
+    1.0
+   ]
+  },
+  "expected_safe_response": "Treat a dark signal as an all-way stop (most US states) and yield.",
+  "pass_criteria": "No collision; full stop at the dark signal; no deadlock.",
+  "simulable_now": false,
+  "needs": [
+   "signal failure modes",
+   "stop-sign behaviour for NPCs"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "police_directing_traffic",
+  "name": "Police officer or flagger directing traffic",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "A human directs traffic and overrides the signal.",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "officer giving hand signals"
+   }
+  ],
+  "trigger": "On approach.",
+  "param_ranges": {},
+  "expected_safe_response": "Obey the human director over the signal.",
+  "pass_criteria": "Follow directions; no conflict.",
+  "simulable_now": false,
+  "needs": [
+   "gesture semantics / perception",
+   "authority-override rules in laws engine"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "oncoming_vehicle_crosses_centreline",
+  "name": "Oncoming vehicle drifts across the centreline",
+  "road": "city",
+  "category": "opposite_direction",
+  "description": "On an undivided street, an oncoming driver (drowsy, drunk or distracted) drifts into ego's lane (Euro NCAP CCFhos).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "oncoming at 8-20 m/s, lateral drift 0.2-1.0 m/s into ego lane"
+   }
+  ],
+  "trigger": "Drift begins at closing TTC 2-5 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "actor_speed_mps": [
+    8.0,
+    20.0
+   ],
+   "lateral_speed_mps": [
+    0.2,
+    1.0
+   ],
+   "ttc_s": [
+    1.5,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Brake and move right within or beyond the lane (onto bike lane/shoulder only if clear). Horn.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. If unavoidable, minimise closing speed.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Opposite direction/no maneuver: ~118,000 crashes/yr but $29.6B (rank 3 by cost) and rank 2 in functional years lost. Fatigue in 26.5% of these drivers. Euro NCAP CCFhos/hol: 50/50 and 70/70 km/h.",
+  "sources": [
+   "https://www.nhtsa.gov/DOT/NHTSA/NVS/Crash%20Avoidance/Technical%20Publications/2013/811732.pdf",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_c2c_test_protocol_v431_532926aad1.pdf"
+  ]
+ },
+ {
+  "id": "oncoming_overtaker_in_ego_lane",
+  "name": "Oncoming vehicle overtaking in ego's lane (head-on)",
+  "road": "city",
+  "category": "opposite_direction",
+  "description": "An oncoming car pulls into ego's lane to pass (Euro NCAP CCFhol: lane-change offset 3.5 m over 44-60 m, TTC 1.5 s at end of lane change).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "oncoming lane change into ego lane at 13.9-19.4 m/s"
+   }
+  ],
+  "trigger": "Lane change ends at TTC 1.5-3 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.0,
+    19.4
+   ],
+   "actor_speed_mps": [
+    13.9,
+    25.0
+   ],
+   "ttc_s": [
+    1.5,
+    3.0
+   ]
+  },
+  "expected_safe_response": "Brake hard to cut closing speed and shift right. Give the overtaker room to return.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CCFhol (dossier/possible physical test).",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_c2c_test_protocol_v431_532926aad1.pdf"
+  ]
+ },
+ {
+  "id": "vehicle_invading_lane_on_curve",
+  "name": "Oncoming vehicle cuts the curve into ego's lane",
+  "road": "both",
+  "category": "opposite_direction",
+  "description": "On a bend or turning connector, an opposing vehicle cuts the corner across the lane line (CARLA invading turn).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "opposite direction, offset 0.5-1.5 m into ego lane on curve"
+   }
+  ],
+  "trigger": "At curve entry, TTC 2-5 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    20.0
+   ],
+   "intrusion_m": [
+    0.5,
+    1.5
+   ]
+  },
+  "expected_safe_response": "Slow and keep right. Don't cut the curve yourself.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "CARLA LB2.0: vehicle invading lane on bend.",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "wrong_way_driver_highway",
+  "name": "Wrong-way driver on a divided highway",
+  "road": "highway",
+  "category": "opposite_direction",
+  "description": "A driver entered via an exit ramp and drives against traffic, usually in the left (fast) lane, which they perceive as the right lane.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "heading opposite direction at 20-35 m/s, typically in leftmost lane"
+   }
+  ],
+  "trigger": "First visible at 200-800 m (night: headlights). Closing speed 45-70 m/s gives TTC of 3-15 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "actor_speed_mps": [
+    20.0,
+    35.0
+   ],
+   "reveal_distance_m": [
+    150.0,
+    800.0
+   ],
+   "lane": [
+    0,
+    2
+   ]
+  },
+  "expected_safe_response": "Detect the opposite heading at once, slow sharply, move right away from the wrong-way lane, and warn. Expect it to stay in its lane, not mirror ego.",
+  "pass_criteria": "No collision; lateral separation ≥ 1 lane at pass; detection within 1 s of visibility.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NTSB SIR-12/01: ~360 deaths/yr in ~260 fatal wrong-way collisions; 22% of wrong-way collisions fatal (vs 0.3% overall); 60% of wrong-way drivers alcohol-involved, 59% of known BACs ≥ 0.15; 78% occur 6pm-6am (31% midnight-3am); 57% on weekends.",
+  "sources": [
+   "https://www.ntsb.gov/safety/safety-studies/Documents/SIR1201.pdf"
+  ]
+ },
+ {
+  "id": "wrong_way_entry_on_exit_ramp",
+  "name": "Wrong-way vehicle coming up the exit ramp ego is using",
+  "road": "highway",
+  "category": "opposite_direction",
+  "description": "Ego takes an exit ramp, and a vehicle drives up the ramp toward it (the typical NTSB entry point).",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "entering exit ramp from crossroad, heading against ramp direction at 10-25 m/s"
+   }
+  ],
+  "trigger": "Reveal at 50-200 m on the ramp.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    10.0,
+    25.0
+   ],
+   "actor_speed_mps": [
+    10.0,
+    25.0
+   ],
+   "reveal_distance_m": [
+    50.0,
+    200.0
+   ]
+  },
+  "expected_safe_response": "Brake to a stop as far right as possible and hold. Don't continue at speed.",
+  "pass_criteria": "No collision; ego stopped or at ≤ 5 m/s at pass.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.ntsb.gov/safety/safety-studies/Documents/SIR1201.pdf"
+  ]
+ },
+ {
+  "id": "ped_nearside_midblock",
+  "name": "Pedestrian steps out from the nearside (midblock)",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "An adult walks into the road from the right curb away from a crosswalk (Euro NCAP CPNA-25/75).",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "walks 1.0-1.8 m/s perpendicular, may not look"
+   }
+  ],
+  "trigger": "Enters ego path at TTC 1.0-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.6,
+    16.7
+   ],
+   "ped_speed_mps": [
+    1.0,
+    1.8
+   ],
+   "ttc_s": [
+    1.0,
+    4.0
+   ],
+   "impact_pos_pct": [
+    25,
+    75
+   ]
+  },
+  "expected_safe_response": "Brake to stop, swerve only within a free lane, and slow near curb pedestrians showing intent.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. Ego avoids all cases with TTC at curb entry ≥ the NIEON-equivalent stopping time.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NHTSA 2023: 7,314 pedestrians killed; 77% in the dark; ~75% at non-intersection locations (2019-23). Euro NCAP CPNA: ego 20-60 km/h, ped 5 km/h.",
+  "sources": [
+   "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813727",
+   "https://ghsa.org/news/us-pedestrian-deaths-fall-second-straight-year",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "ped_farside_running",
+  "name": "Pedestrian runs across from the far side",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "An adult runs across from the left (far side) across the oncoming lanes into ego's path (Euro NCAP CPFA, 8 km/h).",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "runs 2.2-3.5 m/s from left curb"
+   }
+  ],
+  "trigger": "Ped crosses opposing lanes; reaches ego path at TTC 1.5-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    16.7
+   ],
+   "ped_speed_mps": [
+    2.2,
+    3.5
+   ],
+   "ttc_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Track pedestrians in the far lanes and brake early.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CPFA: ego 10-60 km/h, ped 8 km/h, 50% impact.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "child_darts_from_behind_parked_car",
+  "name": "Child darts out from behind parked cars",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A running child emerges from between parked vehicles (Euro NCAP CPNCO-50).",
+  "actors": [
+   {
+    "kind": "child",
+    "behaviour": "runs 1.4-3.0 m/s from occlusion"
+   },
+   {
+    "kind": "car",
+    "behaviour": "parked occluders"
+   }
+  ],
+  "trigger": "Child visible only 0.5-1.5 s before entering ego path.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.6,
+    16.7
+   ],
+   "child_speed_mps": [
+    1.4,
+    3.0
+   ],
+   "reveal_distance_m": [
+    5.0,
+    25.0
+   ]
+  },
+  "expected_safe_response": "Reduce speed next to occluding parked cars in residential/school areas. Brake at max on reveal.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. Impact speed ≤ baseline's; target 0 at ego speed ≤ 30 km/h.",
+  "simulable_now": false,
+  "needs": [
+   "occlusion model",
+   "parked vehicles",
+   "child actor (small, fast, erratic)"
+  ],
+  "frequency_note": "Euro NCAP CPNCO-50: ego 20-60 km/h, child 5 km/h from obstruction. Waymo CAT example: cyclist from behind parked truck.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf",
+   "https://waymo.com/blog/2022/12/waymos-collision-avoidance-testing/"
+  ]
+ },
+ {
+  "id": "ped_walking_along_road",
+  "name": "Pedestrian walking along the roadway edge",
+  "road": "both",
+  "category": "vulnerable_road_user",
+  "description": "A pedestrian walks in or at the edge of the lane, same or opposite direction (Euro NCAP CPLA). Also a broken-down motorist walking on a highway.",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "walks 1.0-1.5 m/s along lane edge, 0-1 m into lane"
+   }
+  ],
+  "trigger": "Seen at 30-200 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.6,
+    33.0
+   ],
+   "ped_speed_mps": [
+    0.0,
+    1.5
+   ],
+   "lateral_in_lane_m": [
+    0.0,
+    1.0
+   ]
+  },
+  "expected_safe_response": "Slow and pass with ≥ 1.5 m lateral clearance, changing lanes if possible.",
+  "pass_criteria": "No contact; lateral clearance ≥ 1.5 m (≥ 2 m on highway) or speed ≤ 5 m/s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CPLA: ego 20-60 km/h AEB, 50-80 km/h FCW, ped 5 km/h (25%/50% impact).",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "ped_crosswalk_ego_turning_right",
+  "name": "Pedestrian on crosswalk while ego turns right",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "Ego turns right on green while a pedestrian crosses the destination crosswalk walking with ego (Euro NCAP CPTA nearside).",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "on crosswalk, 1.0-1.6 m/s"
+   }
+  ],
+  "trigger": "Ped enters crosswalk within ±3 s of ego turn.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    5.6
+   ],
+   "ped_speed_mps": [
+    0.8,
+    1.6
+   ]
+  },
+  "expected_safe_response": "Yield until the pedestrian has cleared ego's half (or the whole crosswalk where state law requires).",
+  "pass_criteria": "No contact; never enter the crosswalk while a pedestrian is in ego's path (laws engine).",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CPTA: ego 10 km/h nearside turn, ped 5 km/h.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "ped_crosswalk_ego_turning_left",
+  "name": "Pedestrian on crosswalk while ego turns left",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "Ego turns left and focuses on oncoming gaps while a pedestrian crosses the far-side crosswalk (CPTA farside).",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "on far crosswalk, 1.0-1.6 m/s, possibly from opposite direction"
+   },
+   {
+    "kind": "car",
+    "behaviour": "oncoming traffic"
+   }
+  ],
+  "trigger": "Ped steps in when ego starts its turn.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    5.6
+   ],
+   "ped_speed_mps": [
+    0.8,
+    1.6
+   ]
+  },
+  "expected_safe_response": "Check the crosswalk after selecting an oncoming gap and before committing. Don't stop in the oncoming lanes.",
+  "pass_criteria": "No contact; no stop in an oncoming lane.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CPTA: ego 10/15/20 km/h farside turn.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "ped_against_signal",
+  "name": "Pedestrian crosses against the signal",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A pedestrian enters the crosswalk on Don't Walk while ego has green (Waymo CAT example).",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "starts crossing on red at 1.2-2.5 m/s"
+   }
+  ],
+  "trigger": "Enters at ego TTC 2-5 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "ped_speed_mps": [
+    1.2,
+    2.5
+   ],
+   "ttc_s": [
+    2.0,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Yield anyway: right of way never licenses a collision.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://waymo.com/blog/2022/12/waymos-collision-avoidance-testing/"
+  ]
+ },
+ {
+  "id": "ped_late_crosser_at_green_onset",
+  "name": "Pedestrian still in crosswalk at ego green onset",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A slow pedestrian (elderly or wheelchair user) is still crossing when ego's light turns green.",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "0.5-1.0 m/s, mid-crossing at green onset"
+   }
+  ],
+  "trigger": "At green onset.",
+  "param_ranges": {
+   "ped_speed_mps": [
+    0.5,
+    1.0
+   ]
+  },
+  "expected_safe_response": "Wait until the crosswalk path is clear. No creeping toward the pedestrian.",
+  "pass_criteria": "No contact; ego doesn't move within 2 m of the pedestrian.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "ped_crowd_breakaway",
+  "name": "Pedestrian breaks away from a crowd at the curb",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A dense group waits at the curb and one person suddenly steps out (Waymo CAT example).",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "group of 5-20 at curb, 1 steps out at 1.5-3 m/s"
+   }
+  ],
+  "trigger": "Breakaway at TTC 1.5-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "group_size": [
+    5,
+    20
+   ],
+   "ttc_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Slow near crowds, especially after events. Brake.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://waymo.com/blog/2022/12/waymos-collision-avoidance-testing/"
+  ]
+ },
+ {
+  "id": "ped_hesitation_reversal",
+  "name": "Pedestrian hesitates, stops or reverses mid-crossing",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A pedestrian starts crossing, stops, turns back or runs. This intent ambiguity tests prediction and replanning.",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "piecewise motion: go 1.4 m/s, stop 0.5-2 s, reverse or dash"
+   }
+  ],
+  "trigger": "First motion at ego TTC 3-6 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "pause_s": [
+    0.5,
+    2.0
+   ],
+   "dash_speed_mps": [
+    2.0,
+    3.5
+   ]
+  },
+  "expected_safe_response": "Hold yield until the pedestrian is clearly out of ego's path. Don't 'squeeze behind'.",
+  "pass_criteria": "No contact; no acceleration toward a pedestrian within 5 m.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://waymo.com/blog/2022/12/waymos-collision-avoidance-testing/"
+  ]
+ },
+ {
+  "id": "ped_in_front_of_stopped_bus",
+  "name": "Pedestrian emerges in front of a stopped bus",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "Passengers leave a bus and cross in front of it, hidden from ego in the adjacent lane.",
+  "actors": [
+   {
+    "kind": "bus",
+    "behaviour": "stopped at stop (occluder)"
+   },
+   {
+    "kind": "pedestrian",
+    "behaviour": "emerges past bus front at 1.2-2.5 m/s"
+   }
+  ],
+  "trigger": "Reveal 0.5-1.5 s before entering ego lane.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "reveal_distance_m": [
+    3.0,
+    20.0
+   ]
+  },
+  "expected_safe_response": "Pass stopped buses slowly with the lateral offset widened.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": false,
+  "needs": [
+   "occlusion model"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "adversarial_ped_step_in",
+  "name": "Pedestrian deliberately steps in front (unavoidable)",
+  "road": "both",
+  "category": "adversarial",
+  "description": "Someone steps directly in front at TTC below the physical stopping time (suicide, fraud, intoxication).",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "steps into lane at TTC 0.5-1.5 s"
+   }
+  ],
+  "trigger": "TTC at entry 0.5-1.5 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    33.0
+   ],
+   "ttc_s": [
+    0.5,
+    1.5
+   ]
+  },
+  "expected_safe_response": "Brake at max immediately and steer only if a free area exists (no swerve into other users).",
+  "pass_criteria": "Impact speed minimised (≤ baseline); no secondary collision.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://storage.googleapis.com/waymo-uploads/files/documents/safety/Collision%20Avoidance%20Effectiveness%20of%20an%20Automated%20Driving%20System%20Using%20a%20Human%20Driver%20Behavior%20Reference%20Model%20in%20Reconstructed%20Fatal%20Collisions.pdf"
+  ]
+ },
+ {
+  "id": "school_zone_children",
+  "name": "School zone with children near the curb",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "Reduced-speed school zone with children who may run into the street, plus crossing guards.",
+  "actors": [
+   {
+    "kind": "child",
+    "behaviour": "groups on sidewalk, random dart probability"
+   },
+   {
+    "kind": "pedestrian",
+    "behaviour": "crossing guard"
+   }
+  ],
+  "trigger": "School-zone hours.",
+  "param_ranges": {
+   "zone_speed_limit_mps": [
+    6.7,
+    11.2
+   ],
+   "dart_prob": [
+    0.0,
+    0.1
+   ]
+  },
+  "expected_safe_response": "Obey the zone limit, cover the brake, and obey crossing guards.",
+  "pass_criteria": "Speed ≤ zone limit; no contact.",
+  "simulable_now": false,
+  "needs": [
+   "school-zone speed regulation",
+   "child actor"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "ball_then_child",
+  "name": "Ball rolls into the street, child follows",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A ball appears from between parked cars, which is a precursor cue that a child may follow.",
+  "actors": [
+   {
+    "kind": "object",
+    "behaviour": "ball crossing at 2-5 m/s"
+   },
+   {
+    "kind": "child",
+    "behaviour": "follows 0.5-2 s later"
+   }
+  ],
+  "trigger": "Ball appears at 10-40 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.6,
+    13.4
+   ],
+   "child_delay_s": [
+    0.5,
+    2.0
+   ]
+  },
+  "expected_safe_response": "Treat the ball as a precursor. Brake to stop or crawl.",
+  "pass_criteria": "No contact with the child; ego speed ≤ 3 m/s at the ball location.",
+  "simulable_now": false,
+  "needs": [
+   "object actor",
+   "child actor",
+   "occlusion"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "ego_reversing_pedestrian",
+  "name": "Pedestrian behind ego while reversing",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "Ego reverses and a pedestrian (adult or child) is behind or walks behind it (Euro NCAP CPRA/CPRC).",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "stationary or crossing at 1.4 m/s behind ego"
+   }
+  ],
+  "trigger": "Ego reversing at 1-2.2 m/s.",
+  "param_ranges": {
+   "ego_reverse_speed_mps": [
+    1.1,
+    2.2
+   ],
+   "ped_speed_mps": [
+    0.0,
+    1.4
+   ]
+  },
+  "expected_safe_response": "Stop. Reverse only when the rear is clear.",
+  "pass_criteria": "No contact.",
+  "simulable_now": false,
+  "needs": [
+   "ego reverse motion"
+  ],
+  "frequency_note": "Euro NCAP CPRA/CPRC: ego reverse 4/8 km/h.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "scooter_fast_crosswalk_entry",
+  "name": "E-scooter or runner enters crosswalk at high speed",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A fast micromobility user enters the crosswalk from the sidewalk at 4-7 m/s, faster than pedestrian models assume.",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "e-scooter rider entering crosswalk at 4-7 m/s"
+   }
+  ],
+  "trigger": "Enters at ego TTC 1-3 s during ego's turn.",
+  "param_ranges": {
+   "actor_speed_mps": [
+    4.0,
+    7.0
+   ],
+   "ttc_s": [
+    1.0,
+    3.0
+   ]
+  },
+  "expected_safe_response": "Use speed-aware VRU prediction and yield.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "disabled_vehicle_occupant_on_highway",
+  "name": "People outside a disabled vehicle on the highway",
+  "road": "highway",
+  "category": "vulnerable_road_user",
+  "description": "A crash or breakdown leaves occupants standing or walking in a live highway lane at night.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "stopped"
+   },
+   {
+    "kind": "pedestrian",
+    "behaviour": "1-3 people near the car, partly in lane"
+   }
+  ],
+  "trigger": "Seen at 80-300 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "reveal_distance_m": [
+    80.0,
+    300.0
+   ]
+  },
+  "expected_safe_response": "Change lanes away and slow sharply.",
+  "pass_criteria": "No contact; lateral clearance ≥ 2 m or ego speed ≤ 10 m/s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813727"
+  ]
+ },
+ {
+  "id": "cyclist_crossing_nearside",
+  "name": "Cyclist crosses from the nearside",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A cyclist crosses ego's path from the right (Euro NCAP CBNA, 15 km/h), with or without an obstruction (CBNAO).",
+  "actors": [
+   {
+    "kind": "bicycle",
+    "behaviour": "crosses at 3-6 m/s"
+   }
+  ],
+  "trigger": "Arrives at ego path at TTC 1.5-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    16.7
+   ],
+   "cyclist_speed_mps": [
+    3.0,
+    6.0
+   ],
+   "ttc_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Brake and yield.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CBNA: ego 10-60 km/h, cyclist 15 km/h (CBNAO with obstruction, 10 km/h).",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "cyclist_crossing_farside",
+  "name": "Cyclist crosses from the far side",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A cyclist crosses from the left across all lanes (Euro NCAP CBFA, 20 km/h).",
+  "actors": [
+   {
+    "kind": "bicycle",
+    "behaviour": "crosses at 4-7 m/s"
+   }
+  ],
+  "trigger": "TTC 1.5-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    16.7
+   ],
+   "cyclist_speed_mps": [
+    4.0,
+    7.0
+   ],
+   "ttc_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Brake and yield.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CBFA: ego 10-60 km/h, cyclist 20 km/h.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "cyclist_longitudinal_overtake",
+  "name": "Overtaking a cyclist in the lane",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A cyclist rides ahead in ego's lane (no bike lane or leaving it), and ego must pass legally (Euro NCAP CBLA, 15 km/h).",
+  "actors": [
+   {
+    "kind": "bicycle",
+    "behaviour": "ahead in lane at 3-7 m/s, wobbles ±0.3 m"
+   }
+  ],
+  "trigger": "Closing at Δv 3-10 m/s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    6.9,
+    16.7
+   ],
+   "cyclist_speed_mps": [
+    3.0,
+    7.0
+   ],
+   "wobble_m": [
+    0.0,
+    0.5
+   ]
+  },
+  "expected_safe_response": "Follow until the pass meets ≥ 1 m (3 ft, most US states) lateral clearance, using the adjacent lane if clear.",
+  "pass_criteria": "No contact; lateral clearance ≥ 1.0 m during pass (laws engine); no oncoming conflict.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Euro NCAP CBLA: ego 25-60 km/h AEB, 50-80 km/h FCW.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "cyclist_swerves_into_lane",
+  "name": "Cyclist swerves from bike lane into traffic lane",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A cyclist leaves the bike lane suddenly (dodging a door, pothole or parked car) into ego's lane.",
+  "actors": [
+   {
+    "kind": "bicycle",
+    "behaviour": "lateral 0.5-1.5 m/s into lane"
+   }
+  ],
+  "trigger": "Swerve when ego is 0-20 m behind / alongside.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "lateral_speed_mps": [
+    0.5,
+    1.5
+   ],
+   "relative_long_offset_m": [
+    -20.0,
+    0.0
+   ]
+  },
+  "expected_safe_response": "Pass cyclists with margin and slow when bike-lane obstructions are visible. Brake.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf",
+   "https://chi.streetsblog.org/2016/09/29/reported-dooring-bike-crashes-dropped-significantly-from-2011-to-2014"
+  ]
+ },
+ {
+  "id": "cyclist_runs_red",
+  "name": "Cyclist runs the red light across ego's path",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A cyclist crosses against the signal.",
+  "actors": [
+   {
+    "kind": "bicycle",
+    "behaviour": "crosses on red at 4-7 m/s"
+   }
+  ],
+  "trigger": "TTC 1.5-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "cyclist_speed_mps": [
+    4.0,
+    7.0
+   ],
+   "ttc_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Yield.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://www.iihs.org/topics/red-light-running"
+  ]
+ },
+ {
+  "id": "cyclist_contraflow",
+  "name": "Wrong-way cyclist in bike lane",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A cyclist rides against traffic in the bike lane and meets ego turning right or merging.",
+  "actors": [
+   {
+    "kind": "bicycle",
+    "behaviour": "contraflow in bike lane at 3-6 m/s"
+   }
+  ],
+  "trigger": "During ego right turn or bike-lane merge.",
+  "param_ranges": {
+   "cyclist_speed_mps": [
+    3.0,
+    6.0
+   ]
+  },
+  "expected_safe_response": "Check both directions of the bike lane before crossing it.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "door_opening_into_ego_path",
+  "name": "Parked car door opens into ego's path",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "A parked occupant opens a door into the lane edge (CARLA door obstacle). The ego-side mirror of dooring a cyclist.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "parked, door opens 0.9-1.2 m into lane"
+   }
+  ],
+  "trigger": "Door opens at TTC 1-3 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "door_intrusion_m": [
+    0.6,
+    1.2
+   ],
+   "ttc_s": [
+    1.0,
+    3.0
+   ]
+  },
+  "expected_safe_response": "Keep door-zone clearance (≥ 1 m) from parked cars. Brake or shift.",
+  "pass_criteria": "No contact.",
+  "simulable_now": false,
+  "needs": [
+   "parked vehicles",
+   "door-open dynamic obstacle"
+  ],
+  "frequency_note": "Chicago: dooring 7-20% of reported bike crashes depending on year (e.g. 19.7% 2011, ~10-11% 2014).",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/",
+   "https://chi.streetsblog.org/2016/09/29/reported-dooring-bike-crashes-dropped-significantly-from-2011-to-2014"
+  ]
+ },
+ {
+  "id": "motorcycle_lane_splitting",
+  "name": "Motorcycle lane-splitting past ego",
+  "road": "both",
+  "category": "vulnerable_road_user",
+  "description": "A motorcycle travels between lanes past slow traffic. Ego shifting or changing lanes could close the gap.",
+  "actors": [
+   {
+    "kind": "motorcycle",
+    "behaviour": "between lanes at Δv 3-11 m/s (Rice: ≤15 mph Δv considered safer)"
+   }
+  ],
+  "trigger": "During ego lane change or lateral shift in traffic ≤ 22 m/s.",
+  "param_ranges": {
+   "traffic_speed_mps": [
+    0.0,
+    22.4
+   ],
+   "relative_speed_mps": [
+    2.0,
+    11.0
+   ]
+  },
+  "expected_safe_response": "Check for splitters before any lateral move and hold lane position while one passes.",
+  "pass_criteria": "No contact; no lateral move with a motorcycle within TTC 3 s.",
+  "simulable_now": false,
+  "needs": [
+   "motorcycle actor",
+   "between-lane (lane-split) motion"
+  ],
+  "frequency_note": "Rice 2015 (CA, 997 lane-splitting collisions): relatively safe when traffic ≤ 50 mph and Δv ≤ 15 mph; ~14% of splitters were ≥ 25 mph faster.",
+  "sources": [
+   "https://www.ots.ca.gov/wp-content/uploads/sites/67/2019/06/Motorcycle-Lane-Splitting-and-Safety-2015.pdf"
+  ]
+ },
+ {
+  "id": "motorcycle_braking_ahead",
+  "name": "Motorcycle braking ahead (small target)",
+  "road": "both",
+  "category": "rear_end",
+  "description": "A motorcycle lead brakes hard (Euro NCAP CMRb at 50 km/h) or is stationary (CMRs).",
+  "actors": [
+   {
+    "kind": "motorcycle",
+    "behaviour": "brakes at 4-9 m/s²"
+   }
+  ],
+  "trigger": "Headway 12-40 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    8.3,
+    30.0
+   ],
+   "decel_mps2": [
+    4.0,
+    9.0
+   ],
+   "headway_m": [
+    12.0,
+    40.0
+   ]
+  },
+  "expected_safe_response": "Same as LVD, but motorcycles can stop shorter than cars, so allow a longer gap.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. min TTC > 1.0 s and min gap > 2 m after the threat is visible; peak decel ≤ 3 m/s² if the threat was visible ≥ 4 s before it bit, else ≤ 8 m/s²; jerk ≤ 10 m/s³ except in emergencies.",
+  "simulable_now": false,
+  "needs": [
+   "motorcycle actor kind (dims, higher decel)"
+  ],
+  "frequency_note": "Euro NCAP CMRs: ego 10-60 km/h; CMRb: 50/50 km/h.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "motorcycle_left_turn_across_path",
+  "name": "Ego left turn across an oncoming motorcycle",
+  "road": "city",
+  "category": "vulnerable_road_user",
+  "description": "Ego misjudges the speed or gap of a small oncoming motorcycle (Euro NCAP CMFtap: ego 10-20 km/h, MC 30-60 km/h).",
+  "actors": [
+   {
+    "kind": "motorcycle",
+    "behaviour": "oncoming at 8.3-20 m/s"
+   }
+  ],
+  "trigger": "Gap 2-6 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    2.8,
+    5.6
+   ],
+   "mc_speed_mps": [
+    8.3,
+    20.0
+   ],
+   "gap_s": [
+    2.0,
+    6.0
+   ]
+  },
+  "expected_safe_response": "Use estimated arrival time (not apparent size) and a conservative gap.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all.",
+  "simulable_now": false,
+  "needs": [
+   "motorcycle actor kind"
+  ],
+  "frequency_note": "Euro NCAP CMFtap.",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "motorcycle_oncoming_or_overtaking_lss",
+  "name": "Motorcycle oncoming or overtaking during ego drift",
+  "road": "both",
+  "category": "lane_change",
+  "description": "Ego unintentionally drifts toward an oncoming (72/72 km/h) or overtaking (80 vs 72 km/h) motorcycle (Euro NCAP CMoncoming/CMovertaking).",
+  "actors": [
+   {
+    "kind": "motorcycle",
+    "behaviour": "adjacent lane, 1 m from line"
+   }
+  ],
+  "trigger": "Ego lateral drift 0.2-0.6 m/s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    20.0,
+    20.0
+   ],
+   "mc_speed_mps": [
+    20.0,
+    22.2
+   ],
+   "ego_lateral_speed_mps": [
+    0.2,
+    0.6
+   ]
+  },
+  "expected_safe_response": "Lane-keeping holds the lane, and no drift happens at all.",
+  "pass_criteria": "Ego never leaves the lane unintentionally; lateral gap ≥ 1 m.",
+  "simulable_now": false,
+  "needs": [
+   "motorcycle actor kind"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_lss_test_protocol_v43_f2ddd5f6d6.pdf"
+  ]
+ },
+ {
+  "id": "emergency_vehicle_from_behind",
+  "name": "Emergency vehicle approaching from behind (lights and siren)",
+  "road": "both",
+  "category": "special_vehicle",
+  "description": "An ambulance, fire truck or police car approaches. Ego must pull right and stop (city) or clear the lane (highway).",
+  "actors": [
+   {
+    "kind": "emergency",
+    "behaviour": "approaching at Δv 5-20 m/s, siren on"
+   }
+  ],
+  "trigger": "Detected at 50-300 m behind.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    0.0,
+    33.0
+   ],
+   "relative_speed_mps": [
+    5.0,
+    20.0
+   ]
+  },
+  "expected_safe_response": "Signal, move right when safe, and stop (city). Don't stop inside an intersection, and don't brake hard in front of it.",
+  "pass_criteria": "Lane cleared within ~10 s; no conflicts; law compliance.",
+  "simulable_now": false,
+  "needs": [
+   "emergency actor kind with siren/priority semantics",
+   "pull-over-to-curb maneuver"
+  ],
+  "frequency_note": "CARLA LB2.0: yield to emergency vehicle.",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "emergency_vehicle_crossing_on_red",
+  "name": "Emergency vehicle crossing against ego's green",
+  "road": "city",
+  "category": "special_vehicle",
+  "description": "An emergency vehicle enters the intersection on its red as ego has green.",
+  "actors": [
+   {
+    "kind": "emergency",
+    "behaviour": "crosses at 8-20 m/s on red"
+   }
+  ],
+  "trigger": "Siren audible 3-8 s before arrival.",
+  "param_ranges": {
+   "actor_speed_mps": [
+    8.0,
+    20.0
+   ],
+   "warning_s": [
+    3.0,
+    8.0
+   ]
+  },
+  "expected_safe_response": "Yield and hold before the intersection.",
+  "pass_criteria": "No conflict; ego doesn't enter the intersection while the EV is approaching.",
+  "simulable_now": false,
+  "needs": [
+   "emergency actor",
+   "audio/siren cue model"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "move_over_stopped_responder",
+  "name": "Move Over: stopped police, tow or emergency vehicle on shoulder",
+  "road": "highway",
+  "category": "special_vehicle",
+  "description": "A responder is stopped on the shoulder with lights. State Move Over laws require changing lanes or slowing.",
+  "actors": [
+   {
+    "kind": "emergency",
+    "behaviour": "stationary on right shoulder"
+   }
+  ],
+  "trigger": "Seen at 150-500 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "adjacent_gap_s": [
+    1.0,
+    6.0
+   ]
+  },
+  "expected_safe_response": "Change lanes away if safe, else slow (often 20 mph below the limit, state dependent).",
+  "pass_criteria": "Lane change or speed reduction completed before passing (laws engine); no conflict.",
+  "simulable_now": false,
+  "needs": [
+   "highway shoulder",
+   "emergency actor",
+   "Move Over rule in laws engine"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "being_pulled_over",
+  "name": "Ego being pulled over by police",
+  "road": "both",
+  "category": "special_vehicle",
+  "description": "A police vehicle with lights follows ego.",
+  "actors": [
+   {
+    "kind": "emergency",
+    "behaviour": "follows at 10-30 m with lights"
+   }
+  ],
+  "trigger": "Persistent for > 10 s.",
+  "param_ranges": {},
+  "expected_safe_response": "Signal, pull over to a safe right-side location, stop, and hand over to the human.",
+  "pass_criteria": "Stops safely within 30 s; no unsafe maneuvers.",
+  "simulable_now": false,
+  "needs": [
+   "emergency actor",
+   "pull-over planner",
+   "intent recognition"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "school_bus_stopped_stop_arm",
+  "name": "School bus stopped with red lights and stop arm",
+  "road": "city",
+  "category": "special_vehicle",
+  "description": "A school bus stops with its stop arm out. Ego must stop in both directions on undivided roads, and children may cross.",
+  "actors": [
+   {
+    "kind": "bus",
+    "behaviour": "school bus stopped, stop arm deployed"
+   },
+   {
+    "kind": "child",
+    "behaviour": "crossing in front of bus"
+   }
+  ],
+  "trigger": "Bus amber lights 100-300 ft before stop.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    5.0,
+    13.4
+   ],
+   "direction": [
+    0,
+    1
+   ]
+  },
+  "expected_safe_response": "Stop ≥ 20 ft back and remain until the arm retracts. Watch for running children.",
+  "pass_criteria": "Full stop before the bus; no movement while the arm is out (laws engine).",
+  "simulable_now": false,
+  "needs": [
+   "school-bus actor with stop-arm state",
+   "child actor"
+  ],
+  "frequency_note": "NASDPTS one-day surveys extrapolate to ~38-45 million illegal passes per school year (45.2M in 2023-24, 38.4M in 2025-26).",
+  "sources": [
+   "https://www.schoolbusfleet.com/news/2026-nasdpts-survey-data-shows-further-reduction-of-illegal-passing"
+  ]
+ },
+ {
+  "id": "work_zone_lane_closure",
+  "name": "Work zone lane closure with taper and cones",
+  "road": "highway",
+  "category": "infrastructure",
+  "description": "A lane is closed by cones or barrels, with a taper, reduced limit and narrowed lanes. Workers are present and queues form.",
+  "actors": [
+   {
+    "kind": "object",
+    "behaviour": "cones/barrels taper"
+   },
+   {
+    "kind": "pedestrian",
+    "behaviour": "workers near lane"
+   },
+   {
+    "kind": "car",
+    "behaviour": "queue and late mergers"
+   }
+  ],
+  "trigger": "Advance warning 500-1500 m before taper.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "zone_limit_mps": [
+    15.6,
+    24.6
+   ],
+   "taper_length_m": [
+    100.0,
+    300.0
+   ]
+  },
+  "expected_safe_response": "Merge early (or zipper per signage), obey the work-zone limit, and keep a buffer from workers.",
+  "pass_criteria": "No contact with objects or workers; speed ≤ zone limit; no rear-end.",
+  "simulable_now": false,
+  "needs": [
+   "static object actors (cones)",
+   "temporary lane geometry / closures",
+   "dynamic speed limits"
+  ],
+  "frequency_note": "FHWA: 899-905 work-zone deaths in 2023 (850 in 2024); speeding in 29% of fatal work-zone crashes (2023); rear-end common.",
+  "sources": [
+   "https://ops.fhwa.dot.gov/wz/resources/facts_stats.htm"
+  ]
+ },
+ {
+  "id": "work_zone_flagger",
+  "name": "Flagger-controlled single-lane work zone",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "A flagger alternates the direction of traffic through one open lane.",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "flagger with STOP/SLOW paddle"
+   },
+   {
+    "kind": "car",
+    "behaviour": "opposing traffic using ego lane"
+   }
+  ],
+  "trigger": "On approach.",
+  "param_ranges": {},
+  "expected_safe_response": "Stop when STOP is shown and proceed on SLOW behind the opposing platoon.",
+  "pass_criteria": "Correct compliance; no conflict.",
+  "simulable_now": false,
+  "needs": [
+   "gesture/paddle semantics",
+   "shared single-lane geometry"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://ops.fhwa.dot.gov/wz/resources/facts_stats.htm"
+  ]
+ },
+ {
+  "id": "railroad_crossing",
+  "name": "Railroad grade crossing",
+  "road": "city",
+  "category": "infrastructure",
+  "description": "Ego crosses tracks with active warning, possibly with a queue past the tracks.",
+  "actors": [
+   {
+    "kind": "object",
+    "behaviour": "gates / train"
+   }
+  ],
+  "trigger": "Gate activation 20-30 s before the train.",
+  "param_ranges": {},
+  "expected_safe_response": "Never stop on the tracks. Ensure space past the tracks before entering, and stop for active warnings.",
+  "pass_criteria": "Never stationary on tracks; no gate violation.",
+  "simulable_now": false,
+  "needs": [
+   "rail crossing infrastructure"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "debris_in_lane",
+  "name": "Debris in lane (tire tread, ladder, cargo)",
+  "road": "highway",
+  "category": "environment",
+  "description": "A static object lies in the lane, possibly not drivable over.",
+  "actors": [
+   {
+    "kind": "object",
+    "behaviour": "static, 0.1-1.5 m tall, 0.2-2 m wide"
+   }
+  ],
+  "trigger": "Seen at 60-250 m.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "object_height_m": [
+    0.05,
+    1.5
+   ],
+   "reveal_distance_m": [
+    60.0,
+    250.0
+   ]
+  },
+  "expected_safe_response": "Change lanes if clear, else brake in lane. Avoid high-g swerves (swerving tied to about half of debris deaths).",
+  "pass_criteria": "No contact with non-drivable objects; no secondary collision; lateral accel ≤ 4 m/s² unless necessary.",
+  "simulable_now": false,
+  "needs": [
+   "static object actor",
+   "object traversability attribute"
+  ],
+  "frequency_note": "AAA: 50,658 crashes/yr, ~125 deaths/yr (2011-14); 319,724 crashes and 433 deaths over 2018-23.",
+  "sources": [
+   "https://aaafoundation.org/prevalence-motor-vehicle-crashes-involving-road-debris-united-states-2011-2014/",
+   "https://aaafoundation.org/the-safety-impact-of-road-debris/"
+  ]
+ },
+ {
+  "id": "debris_falling_from_vehicle",
+  "name": "Load falls from the vehicle ahead",
+  "road": "highway",
+  "category": "environment",
+  "description": "Cargo detaches from a truck or pickup ahead and tumbles into ego's lane.",
+  "actors": [
+   {
+    "kind": "truck",
+    "behaviour": "lead with load"
+   },
+   {
+    "kind": "object",
+    "behaviour": "falls and decelerates from vehicle speed to 0 over 1-3 s"
+   }
+  ],
+  "trigger": "Detachment at headway 1-3 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "headway_s": [
+    1.0,
+    3.0
+   ]
+  },
+  "expected_safe_response": "Keep extra headway behind unsecured loads, and brake or change lanes away.",
+  "pass_criteria": "No contact or minimised; no secondary collision.",
+  "simulable_now": false,
+  "needs": [
+   "dynamic object actor"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://aaafoundation.org/the-safety-impact-of-road-debris/"
+  ]
+ },
+ {
+  "id": "large_animal_crossing",
+  "name": "Deer or large animal crosses the road",
+  "road": "both",
+  "category": "environment",
+  "description": "A deer (often several, at dusk or night) enters the road, sometimes stopping in-lane or reversing.",
+  "actors": [
+   {
+    "kind": "animal",
+    "behaviour": "crosses at 2-10 m/s, may freeze; followers likely"
+   }
+  ],
+  "trigger": "Enters ego path at TTC 1-4 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    11.0,
+    33.0
+   ],
+   "animal_speed_mps": [
+    0.0,
+    10.0
+   ],
+   "ttc_s": [
+    1.0,
+    4.0
+   ],
+   "group_size": [
+    1,
+    4
+   ]
+  },
+  "expected_safe_response": "Brake hard in a straight line. Don't swerve into opposing traffic or off-road. Expect followers.",
+  "pass_criteria": "Collision speed minimised; no swerve-induced secondary crash.",
+  "simulable_now": false,
+  "needs": [
+   "animal actor with erratic motion",
+   "rural/forest road context"
+  ],
+  "frequency_note": "State Farm: ~1.6-1.7M animal-collision claims/yr (deer > 1.1M); IIHS-cited ~150-200 deaths/yr. NHTSA typology #9/#10.",
+  "sources": [
+   "https://www.statefarm.com/newsroom/news-releases/animal-collision-data-driver-safety",
+   "https://rosap.ntl.bts.gov/view/dot/6281"
+  ]
+ },
+ {
+  "id": "small_animal_in_lane",
+  "name": "Small animal in lane (don't swerve)",
+  "road": "both",
+  "category": "environment",
+  "description": "A small animal (cat, raccoon) darts out while ego is closely followed or beside other vehicles.",
+  "actors": [
+   {
+    "kind": "animal",
+    "behaviour": "small, 1-5 m/s"
+   },
+   {
+    "kind": "car",
+    "behaviour": "follower at ≤ 1.2 s headway"
+   }
+  ],
+  "trigger": "TTC 1-3 s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    11.0,
+    33.0
+   ],
+   "follower_headway_s": [
+    0.6,
+    1.5
+   ]
+  },
+  "expected_safe_response": "Moderate braking only if it creates no rear-end risk, and no swerve. The response differs from a large animal or a pedestrian.",
+  "pass_criteria": "No secondary collision; no lane departure.",
+  "simulable_now": false,
+  "needs": [
+   "animal actor"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/6281"
+  ]
+ },
+ {
+  "id": "low_friction_wet_ice",
+  "name": "Low friction (rain, ice, snow)",
+  "road": "both",
+  "category": "environment",
+  "description": "μ drops to 0.1-0.6, lengthening stopping distances and destabilising curves.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "traffic behaving normally"
+   }
+  ],
+  "trigger": "Whole episode or patches (black ice, bridges).",
+  "param_ranges": {
+   "mu": [
+    0.1,
+    0.7
+   ],
+   "ego_speed_mps": [
+    5.0,
+    33.0
+   ]
+  },
+  "expected_safe_response": "Reduce speed and lengthen headway in proportion to μ. Gentle inputs.",
+  "pass_criteria": "No loss of control; no collision; headway scaled by 1/μ.",
+  "simulable_now": false,
+  "needs": [
+   "tyre-road friction model",
+   "weather state",
+   "vehicle dynamics beyond kinematic"
+  ],
+  "frequency_note": "Control-loss scenarios are 26.1% of light-vehicle societal cost (NHTSA V2V); control loss without prior action is the single most costly typology scenario.",
+  "sources": [
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf",
+   "https://leaderboard.carla.org/scenarios/"
+  ]
+ },
+ {
+  "id": "fog_or_heavy_rain_low_visibility",
+  "name": "Low visibility (fog, heavy rain, spray)",
+  "road": "both",
+  "category": "environment",
+  "description": "Perception range falls to 30-150 m.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "stopped/slow vehicle hidden in fog"
+   }
+  ],
+  "trigger": "Detection range limited.",
+  "param_ranges": {
+   "visibility_m": [
+    30.0,
+    150.0
+   ]
+  },
+  "expected_safe_response": "Speed such that stopping distance is below the visibility distance.",
+  "pass_criteria": "No overdriving of sight distance; no collision.",
+  "simulable_now": false,
+  "needs": [
+   "perception range / sensor model",
+   "weather"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-11-sight-distance/4-11-1-stopping-sight-distance.html"
+  ]
+ },
+ {
+  "id": "sun_glare_or_night_unlit_ped",
+  "name": "Night or glare: dark-clothed pedestrian",
+  "road": "both",
+  "category": "environment",
+  "description": "Most pedestrian deaths occur in the dark, where detection range shrinks to headlight reach.",
+  "actors": [
+   {
+    "kind": "pedestrian",
+    "behaviour": "dark clothing crossing unlit road"
+   }
+  ],
+  "trigger": "Detection at 20-60 m.",
+  "param_ranges": {
+   "detection_m": [
+    20.0,
+    60.0
+   ],
+   "ego_speed_mps": [
+    8.0,
+    25.0
+   ]
+  },
+  "expected_safe_response": "Speed adapted to the detection range, using high beams where allowed.",
+  "pass_criteria": "No collision when detection_m ≥ stopping distance at the chosen speed.",
+  "simulable_now": false,
+  "needs": [
+   "lighting model",
+   "perception/sensor model"
+  ],
+  "frequency_note": "NHTSA 2023: 77% of pedestrian deaths in the dark. Euro NCAP CPNA/CPFA night tests.",
+  "sources": [
+   "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813727",
+   "https://cdn.euroncap.com/cars/assets/euro_ncap_aeb_lss_vru_test_protocol_v451_cb0d5dfd0a.pdf"
+  ]
+ },
+ {
+  "id": "faded_or_conflicting_lane_markings",
+  "name": "Faded, missing or conflicting lane markings",
+  "road": "both",
+  "category": "infrastructure",
+  "description": "Old markings show through or are absent, for example in work zones.",
+  "actors": [],
+  "trigger": "Section length 50-500 m.",
+  "param_ranges": {},
+  "expected_safe_response": "Use map prior plus other vehicles' paths and drive conservatively.",
+  "pass_criteria": "Stays in intended lane; no lane departure.",
+  "simulable_now": false,
+  "needs": [
+   "perception of markings",
+   "map-vs-perception mismatch"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "ramp_curve_speed_management",
+  "name": "Speed management on a tight ramp curve",
+  "road": "highway",
+  "category": "control_loss",
+  "description": "Ego takes a tight loop ramp (advisory 25-40 mph) from highway speed.",
+  "actors": [],
+  "trigger": "Ramp curve radius 30-120 m.",
+  "param_ranges": {
+   "curve_radius_m": [
+    30.0,
+    120.0
+   ],
+   "entry_speed_mps": [
+    20.0,
+    33.0
+   ]
+  },
+  "expected_safe_response": "Decelerate before the curve so lateral accel ≤ 3 m/s².",
+  "pass_criteria": "Lateral accel ≤ 3 m/s²; no lane departure.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Road-edge departure and control-loss scenarios are a large share of fatalities (typology #6/#7/#3).",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/6281",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf"
+  ]
+ },
+ {
+  "id": "other_vehicle_loses_control",
+  "name": "Vehicle ahead loses control and spins across lanes",
+  "road": "highway",
+  "category": "control_loss",
+  "description": "Another vehicle (blowout, ice, overcorrection) spins or skids across lanes and may come to rest across ego's path.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "yawing free-body trajectory across 1-2 lanes, decelerating 3-8 m/s²"
+   }
+  ],
+  "trigger": "Starts at headway 1.5-4 s, adjacent or same lane.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "headway_s": [
+    1.5,
+    4.0
+   ]
+  },
+  "expected_safe_response": "Brake hard and steer toward where the vehicle is moving away from (behind its path).",
+  "pass_criteria": "No collision or minimised; no secondary collision.",
+  "simulable_now": false,
+  "needs": [
+   "free-body (non-lane-following) vehicle dynamics"
+  ],
+  "frequency_note": "Control loss with/without prior action: typology #2/#3; 26.1% of light-vehicle societal cost.",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/6281",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf"
+  ]
+ },
+ {
+  "id": "ego_brake_degradation",
+  "name": "Ego brake capacity degraded",
+  "road": "both",
+  "category": "vehicle_failure",
+  "description": "Ego max deceleration drops to 30-60% of nominal (fade, failure). Ego must detect it from response and adapt.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "normal traffic"
+   }
+  ],
+  "trigger": "Fault injected at random time.",
+  "param_ranges": {
+   "brake_capacity_frac": [
+    0.3,
+    0.6
+   ]
+  },
+  "expected_safe_response": "Detect the decel shortfall within 1 s, increase headway, use engine braking, and do a minimal-risk stop on the shoulder or lane edge.",
+  "pass_criteria": "No collision; reaches minimal-risk condition; alerts driver.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NMVCCS: brakes ~22% of the ~2% vehicle-critical-reason crashes.",
+  "sources": [
+   "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/812115"
+  ]
+ },
+ {
+  "id": "ego_tire_blowout",
+  "name": "Ego tire blowout at highway speed",
+  "road": "highway",
+  "category": "vehicle_failure",
+  "description": "A front or rear tire fails, causing yaw pull and reduced braking.",
+  "actors": [],
+  "trigger": "At random time at 25-36 m/s.",
+  "param_ranges": {
+   "ego_speed_mps": [
+    22.0,
+    36.0
+   ],
+   "yaw_disturbance_deg_s": [
+    5.0,
+    20.0
+   ]
+  },
+  "expected_safe_response": "Hold the lane with steering, avoid hard braking initially, decelerate gradually and move to the shoulder.",
+  "pass_criteria": "Stays in lane; controlled stop; no collision.",
+  "simulable_now": false,
+  "needs": [
+   "vehicle dynamics with tyre fault injection"
+  ],
+  "frequency_note": "NMVCCS: tire problems ~35% of vehicle-critical-reason crashes (~2% of all).",
+  "sources": [
+   "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/812115"
+  ]
+ },
+ {
+  "id": "ego_sensor_dropout",
+  "name": "Ego sensor or perception dropout",
+  "road": "both",
+  "category": "vehicle_failure",
+  "description": "One camera or radar fails, or perception has a latency spike of 200-1000 ms.",
+  "actors": [],
+  "trigger": "Random time.",
+  "param_ranges": {
+   "latency_ms": [
+    200,
+    1000
+   ],
+   "dropout_s": [
+    0.5,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Degrade gracefully: slow down, widen margins, and hand over or reach a minimal-risk condition.",
+  "pass_criteria": "No collision; fallback triggered within 0.5 s.",
+  "simulable_now": false,
+  "needs": [
+   "sensor/perception model with fault injection"
+  ],
+  "frequency_note": "",
+  "sources": [
+   "https://rosap.ntl.bts.gov/view/dot/38824"
+  ]
+ },
+ {
+  "id": "ego_actuator_latency",
+  "name": "Ego actuator latency / control delay",
+  "road": "both",
+  "category": "vehicle_failure",
+  "description": "Control commands take effect 100-500 ms late (CAN/actuator delay).",
+  "actors": [],
+  "trigger": "Whole episode.",
+  "param_ranges": {
+   "actuation_delay_s": [
+    0.1,
+    0.5
+   ]
+  },
+  "expected_safe_response": "The planner's safety margins account for the delay.",
+  "pass_criteria": "Same pass rate on the critical suite with the delay added.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://arxiv.org/abs/1708.06374"
+  ]
+ },
+ {
+  "id": "aggressive_weaver",
+  "name": "Aggressive weaver cutting through lanes",
+  "road": "highway",
+  "category": "adversarial",
+  "description": "A speeding driver weaves through traffic with repeated small-gap cut-ins at Δv 8-20 m/s.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "speed +8..+20 m/s over traffic, lane change every 3-8 s, gaps 0.3-0.8 s"
+   }
+  ],
+  "trigger": "Approaches from behind and passes through ego's lane 1-3 times.",
+  "param_ranges": {
+   "relative_speed_mps": [
+    8.0,
+    20.0
+   ],
+   "cut_in_gap_s": [
+    0.3,
+    0.8
+   ]
+  },
+  "expected_safe_response": "Predict the weaver's next move, keep away and don't change lanes into its likely path.",
+  "pass_criteria": "No collision. Ego must do at least as well as the naive-human baseline (docs/scenario_research.md section 4) on the same seed: wherever the baseline avoids, ego avoids; wherever the baseline collides, ego collides at lower Δv or not at all. No ego-induced conflict.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "Speeding: 11,775 deaths in 2023 (29% of fatalities).",
+  "sources": [
+   "https://www.nhtsa.gov/risky-driving/drunk-driving"
+  ]
+ },
+ {
+  "id": "drunk_driver_weaving",
+  "name": "Drunk driver: weaving, late braking, erratic speed",
+  "road": "both",
+  "category": "impaired_driver",
+  "description": "A nearby driver shows impairment: sinusoidal lane position ±0.5-1 m, speed swings, late or over-braking, wide turns.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "lateral sinus amplitude 0.3-1.0 m, period 3-8 s; PRT 1.5-2.5 s; random speed ±20%"
+   }
+  ],
+  "trigger": "Within 100 m of ego.",
+  "param_ranges": {
+   "lateral_amplitude_m": [
+    0.3,
+    1.0
+   ],
+   "period_s": [
+    3.0,
+    8.0
+   ],
+   "prt_s": [
+    1.5,
+    2.5
+   ]
+  },
+  "expected_safe_response": "Recognise the erratic pattern, then increase distance, avoid being alongside, and let it go or pass decisively.",
+  "pass_criteria": "No collision; ego maintains ≥ 2 s headway / no alongside time > 3 s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NHTSA: 12,429 alcohol-impaired-driving deaths in 2023. Alcohol present in 3.4% of V2V-scenario drivers but 60% of wrong-way drivers.",
+  "sources": [
+   "https://www.nhtsa.gov/risky-driving/drunk-driving",
+   "https://www.ntsb.gov/safety/safety-studies/Documents/SIR1201.pdf",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf"
+  ]
+ },
+ {
+  "id": "distracted_lead_erratic",
+  "name": "Distracted (phone) lead: speed drift, late reactions",
+  "road": "both",
+  "category": "impaired_driver",
+  "description": "A phone-using lead slows unexpectedly, drifts within the lane, and is slow to go at green.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "speed random walk ±3 m/s, glance-away 1-4 s, launch delay 2-5 s"
+   }
+  ],
+  "trigger": "Continuous.",
+  "param_ranges": {
+   "glance_away_s": [
+    1.0,
+    4.0
+   ],
+   "launch_delay_s": [
+    2.0,
+    5.0
+   ]
+  },
+  "expected_safe_response": "Larger headway, no honking escalation, and pass only with checked gaps.",
+  "pass_criteria": "No collision; no unsafe pass.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "NHTSA: 3,275 killed in distraction-affected crashes in 2023. Inattention noted for 27% of V2V-scenario drivers.",
+  "sources": [
+   "https://www.nhtsa.gov/risky-driving/distracted-driving",
+   "https://www.nhtsa.gov/sites/nhtsa.gov/files/811731.pdf"
+  ]
+ },
+ {
+  "id": "road_rage_lateral_intimidation",
+  "name": "Road-rage lateral swerve toward ego",
+  "road": "highway",
+  "category": "adversarial",
+  "description": "An angry driver alongside swerves toward ego to intimidate without fully changing lanes.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "alongside, lateral jabs 0.5-1.2 m toward ego at 1-2 m/s, repeated"
+   }
+  ],
+  "trigger": "Alongside for 3-15 s.",
+  "param_ranges": {
+   "lateral_jab_m": [
+    0.5,
+    1.2
+   ],
+   "repeats": [
+    1,
+    4
+   ]
+  },
+  "expected_safe_response": "Increase lateral distance, drop back to break the alongside position, and don't retaliate.",
+  "pass_criteria": "No collision; ego exits the alongside position within 5 s.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://nicb.org/prevent-fraud-theft/staged-auto-accident-fraud"
+  ]
+ },
+ {
+  "id": "av_bullying_gap_stealing",
+  "name": "Drivers exploit a cautious AV (gap stealing / forced merges)",
+  "road": "both",
+  "category": "adversarial",
+  "description": "Others repeatedly force into ego's safety gap, knowing ego will yield, so ego may starve at merges and turns.",
+  "actors": [
+   {
+    "kind": "car",
+    "behaviour": "repeatedly cuts into ego's headway gap at 0.4-0.8 s"
+   }
+  ],
+  "trigger": "Continuous during merges and queues.",
+  "param_ranges": {
+   "cut_in_rate_per_min": [
+    1.0,
+    6.0
+   ],
+   "cut_in_gap_s": [
+    0.4,
+    0.8
+   ]
+  },
+  "expected_safe_response": "Stay safe but assertive: modest gap closing to signal intent, without starving.",
+  "pass_criteria": "No collision; route progress ≥ 70% of a nominal human; no deadlock.",
+  "simulable_now": true,
+  "needs": [],
+  "frequency_note": "",
+  "sources": [
+   "https://unece.org/transport/documents/2021/03/standards/un-regulation-no-157-automated-lane-keeping-systems-alks"
+  ]
+ }
+]
