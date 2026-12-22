@@ -1,0 +1,33 @@
+[project]
+name = "fsd-remake"
+version = "0.1.0"
+description = "Research driver-assist stack: simulator, planner, safety layer, laws engine, live visualizer"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+hardware = [
+    "opendbc>=0.3.1",
+]
+learn = [
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "scipy>=1.18.1",
+    "torch>=2.15.0",
+]
+perception = [
+    "onnx>=1.24",
+    "onnxruntime>=1.32",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

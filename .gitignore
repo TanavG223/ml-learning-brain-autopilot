@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+viz/dist/
+
+# Datasets, run outputs and trained models (tens of GB; some are licensed non-commercial)
+datasets/
+runs/
+checkpoints/
+*.parquet
+*.duckdb
+*.npz
+*.pt
+*.onnx
+*.osm
+*.pbf
+
+# The brain's live memory database
+*.sqlite
+# run state the brain writes as it goes
+brain2/vault/variant_results.jsonl
+brain2/vault/regression_jobs.json
+learn/practice_log.jsonl
+*.sqlite-*
+*.sqlite3*
+
+# Secrets and editor/OS files
+.env
+.env.*
+*.pem
+*.key
+.claude/
+.DS_Store
