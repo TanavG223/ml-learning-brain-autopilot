@@ -1,0 +1,132 @@
+{
+ "car": "generic sedan",
+ "note": "The simulator's car and the design rig (docs/hardware_cameras.md). Nominal numbers, not measured.",
+ "length": 4.6,
+ "width": 1.85,
+ "wheelbase": 2.7,
+ "steer_ratio": 15.3,
+ "cameras": {
+  "front": {
+   "mount": {
+    "x": 0.6,
+    "y": 0,
+    "z": 1.35
+   },
+   "aim": {
+    "yaw": 0,
+    "pitch": 0,
+    "roll": 0
+   },
+   "size": [
+    3840,
+    2160
+   ],
+   "hfov_deg": 120,
+   "lens": {
+    "model": "pinhole",
+    "fx": 1108.51,
+    "fy": 1108.51,
+    "cx": 1920.0,
+    "cy": 1080.0,
+    "dist": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "left": {
+   "mount": {
+    "x": 0.8,
+    "y": 0.95,
+    "z": 1.0
+   },
+   "aim": {
+    "yaw": 95,
+    "pitch": 0,
+    "roll": 0
+   },
+   "size": [
+    1920,
+    1536
+   ],
+   "hfov_deg": 190,
+   "lens": {
+    "model": "fisheye",
+    "fx": 578.99,
+    "fy": 578.99,
+    "cx": 960.0,
+    "cy": 768.0,
+    "k": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "right": {
+   "mount": {
+    "x": 0.8,
+    "y": -0.95,
+    "z": 1.0
+   },
+   "aim": {
+    "yaw": -95,
+    "pitch": 0,
+    "roll": 0
+   },
+   "size": [
+    1920,
+    1536
+   ],
+   "hfov_deg": 190,
+   "lens": {
+    "model": "fisheye",
+    "fx": 578.99,
+    "fy": 578.99,
+    "cx": 960.0,
+    "cy": 768.0,
+    "k": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "rear": {
+   "mount": {
+    "x": -2.3,
+    "y": 0,
+    "z": 1.0
+   },
+   "aim": {
+    "yaw": 180,
+    "pitch": 0,
+    "roll": 0
+   },
+   "size": [
+    2880,
+    1860
+   ],
+   "hfov_deg": 100,
+   "lens": {
+    "model": "pinhole",
+    "fx": 1208.3,
+    "fy": 1208.3,
+    "cx": 1440.0,
+    "cy": 930.0,
+    "dist": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

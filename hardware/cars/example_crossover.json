@@ -1,0 +1,132 @@
+{
+ "car": "example crossover with measured-style offsets",
+ "note": "EXAMPLE of what a filled-in calibration looks like: small aiming errors and lens distortion. Measure your own car (docs/shadow_mode.md); do not drive on these numbers.",
+ "length": 4.6,
+ "width": 1.86,
+ "wheelbase": 2.66,
+ "steer_ratio": 16.0,
+ "cameras": {
+  "front": {
+   "mount": {
+    "x": 0.55,
+    "y": 0,
+    "z": 1.42
+   },
+   "aim": {
+    "yaw": 0.6,
+    "pitch": 1.8,
+    "roll": -0.4
+   },
+   "size": [
+    3840,
+    2160
+   ],
+   "hfov_deg": 120,
+   "lens": {
+    "model": "pinhole",
+    "fx": 1108.51,
+    "fy": 1108.51,
+    "cx": 1920.0,
+    "cy": 1080.0,
+    "dist": [
+     -0.02,
+     0.004,
+     0.0003,
+     -0.0002,
+     0
+    ]
+   }
+  },
+  "left": {
+   "mount": {
+    "x": 0.8,
+    "y": 0.95,
+    "z": 1.0
+   },
+   "aim": {
+    "yaw": 93.2,
+    "pitch": 12.0,
+    "roll": 1.1
+   },
+   "size": [
+    1920,
+    1536
+   ],
+   "hfov_deg": 190,
+   "lens": {
+    "model": "fisheye",
+    "fx": 594.56,
+    "fy": 594.56,
+    "cx": 960.0,
+    "cy": 768.0,
+    "k": [
+     -0.012,
+     0.002,
+     -0.0004,
+     0
+    ]
+   }
+  },
+  "right": {
+   "mount": {
+    "x": 0.8,
+    "y": -0.95,
+    "z": 1.0
+   },
+   "aim": {
+    "yaw": -94.1,
+    "pitch": 11.5,
+    "roll": -0.8
+   },
+   "size": [
+    1920,
+    1536
+   ],
+   "hfov_deg": 190,
+   "lens": {
+    "model": "fisheye",
+    "fx": 594.56,
+    "fy": 594.56,
+    "cx": 960.0,
+    "cy": 768.0,
+    "k": [
+     -0.012,
+     0.002,
+     -0.0004,
+     0
+    ]
+   }
+  },
+  "rear": {
+   "mount": {
+    "x": -2.3,
+    "y": 0,
+    "z": 1.0
+   },
+   "aim": {
+    "yaw": 179.5,
+    "pitch": 9.0,
+    "roll": 0.3
+   },
+   "size": [
+    2880,
+    1860
+   ],
+   "hfov_deg": 100,
+   "lens": {
+    "model": "pinhole",
+    "fx": 1208.3,
+    "fy": 1208.3,
+    "cx": 1440.0,
+    "cy": 930.0,
+    "dist": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}
