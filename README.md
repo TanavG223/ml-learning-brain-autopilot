@@ -15,11 +15,12 @@ measured: ablations, confidence intervals, real crash data and read-only shadow 
 
 | | |
 |---|---|
-| Real NHTSA crashes replayed at recorded speeds (development set) | **0 of 2,573** crashed; a naive human baseline crashed in 340 |
-| Unseen, hazard-packed exam drives (the honest number) | about **29 crashes per 100 drives** |
+| Real NHTSA crashes replayed at recorded speeds (development set) | **0 of 2,573** crashed; a simple scripted baseline crashed in 340 |
+| 200 generated worlds on never-used seeds | crashed in **10**; the baseline crashed in 86 |
+| Unseen, hazard-packed exam drives (the hardest test) | about **29 crashes per 100 drives** |
 | What the learned motion forecaster is worth | **5.0 fewer crashes per 100 drives** (95% CI 0.8 to 10.8) |
 | Cost of seeing through pixels instead of exact positions | crash rate **1.0% → 12.2%** |
-| Pictures to driving command, Apple M5 Pro | **89 ms** p99 |
+| Pictures to driving command, Apple M5 Pro | **91 ms** p99 |
 | Shadow mode on recorded human driving | 39 scored minutes, 0 emergency calls, nothing sent to a car |
 
 ## What this project demonstrates
@@ -84,13 +85,28 @@ Raw reports are in [`docs/benchmarks/`](docs/benchmarks/).
 
 ### Safety batteries (development sets)
 
-| Battery | Planner crashes | Human baseline (`NaiveDriver`) |
+| Battery | Planner crashes | Simple baseline (`NaiveDriver`) |
 |---|---:|---:|
 | 98 hazard scenarios × 10 draws ([report](docs/benchmarks/hazard_scenarios.md)) | **1 / 980** | 375 / 980 |
 | 2,573 real NHTSA CISS crashes, replayed at recorded speeds ([report](docs/benchmarks/real_crashes.md)) | **0 / 2,573** | 340 / 2,573 |
 
 These are not held-out scores: fixes were made by looking at these scenarios. The one hazard-battery crash is a
 road-rage swerve that instant full braking does not avoid either.
+
+### Generated worlds ([report](docs/benchmarks/worlds.md))
+
+200 worlds from seeds no earlier run had used, each with its own roads, weather and traffic, up to 4 minutes each.
+
+| | Planner | Simple baseline (`NaiveDriver`) |
+|---|---:|---:|
+| Worlds with a crash (95% CI) | **10, 5.0% (2.7–9.0)** | 86, 43.0% (36.3–49.9) |
+| … caused by the driver itself | 2 | 73 |
+| Crashes per 100 km | 3.9 | 31.1 |
+| Missed turns | 9 | 49 |
+| Traffic-law violations | 14 | 613 |
+| Stood still over 75 s | 11 | 8 |
+
+There was no world where only the planner crashed. It does get stuck for long stretches more often than the baseline.
 
 ### What seeing through cameras costs ([report](docs/benchmarks/perception_compare.md))
 
@@ -120,19 +136,19 @@ Unseen drives with hazards composed at random (5 blocks × 24 drives, 1.5 minute
 A [forgetting test](docs/benchmarks/forgetting.md) (learn on city streets, then on motorways in bad weather, then go back)
 found no measurable forgetting, and no measurable gain from the learning either.
 
-### Latency
+### Latency ([report](docs/benchmarks/latency.md))
 
 Apple M5 Pro, ONNX on CPU with 4 threads, four pictures in memory to a command.
 
 | Stage (ms) | p50 | p95 | p99 |
 |---|---:|---:|---:|
-| Perception (ONNX) | 30.9 | 33.6 | 36.4 |
-| Tracking | 4.3 | 13.1 | 13.8 |
-| Planner | 11.1 | 36.3 | 47.2 |
-| Safety checks | 5.5 | 10.9 | 14.6 |
-| **Pictures → command** | **57.1** | **79.3** | **89.2** |
+| Perception (ONNX) | 32.8 | 38.1 | 39.7 |
+| Tracking | 4.3 | 13.8 | 15.7 |
+| Planner | 11.8 | 36.7 | 47.3 |
+| Safety checks | 5.6 | 12.0 | 15.6 |
+| **Pictures → command** | **60.7** | **83.2** | **90.7** |
 
-Planning and end-to-end fit their budgets; perception plus tracking (45 ms p99) does not fit a 30 fps camera (33 ms).
+Planning and end-to-end fit their budgets; perception plus tracking (54 ms p99) does not fit a 30 fps camera (33 ms).
 
 ### Shadow mode ([report](docs/benchmarks/shadow.md))
 

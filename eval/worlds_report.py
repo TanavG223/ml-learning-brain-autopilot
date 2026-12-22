@@ -1,4 +1,4 @@
-"""Sum up a random-world run of the overseer: our planner and the human baseline on the same worlds.
+"""Sum up a random-world run of the overseer: our planner and the simple baseline driver on the same worlds.
 
     python -m eval.oversee --worlds 200 --seed0 12000 --profile mix --baselines naive --out runs/worlds.jsonl
     python -m eval.worlds_report runs/worlds.jsonl --out docs/benchmarks/worlds.md
@@ -10,7 +10,7 @@ import json
 import math
 from pathlib import Path
 
-DRIVERS = (("planner", "Planner"), ("naive", "NaiveDriver (human baseline)"))
+DRIVERS = (("planner", "Planner"), ("naive", "NaiveDriver (simple baseline)"))
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -60,7 +60,7 @@ def report(by: dict) -> str:
 
     cats = sorted({first(r) for q in cols for r in q if crashed(r)})
     out = [
-        "# Random worlds: planner next to the human baseline",
+        "# Random worlds: planner next to a simple baseline",
         "",
         f"{n} generated worlds (seeds {seeds[0]}–{seeds[-1]}), each with its own roads, weather and traffic, "
         "driven for up to 4 minutes by both drivers. A drive ends early at a crash.",
