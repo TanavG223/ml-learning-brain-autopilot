@@ -1,0 +1,1674 @@
+[
+ {
+  "id": "rear_threat",
+  "date": "2026-12-16",
+  "confidence": 0.8,
+  "title": "A follower closing fast and not slowing is my problem too",
+  "body": "A truck rear-ended me because followers in my lane were exempt from the collision check ('their job to brake'). Now a follower whose closing speed needs > 4 m/s² of braking after a 0.8 s reaction (and that isn't braking) is a *rear threat*: I get out of its way early — but only if the lane I move into is clear (an earlier version swerved in front of car #189).",
+  "code": [
+   "planner/predict.py: rear_threat()",
+   "planner/ego.py: late rear-hit penalty"
+  ],
+  "families": [
+   "family:stress:highway:extreme",
+   "family:mayhem:highway:mayhem"
+  ],
+  "concepts": [
+   "rear_threat"
+  ]
+ },
+ {
+  "id": "close_mover_hold",
+  "date": "2026-12-16",
+  "confidence": 0.8,
+  "title": "Don't creep while something is moving right beside me",
+  "body": "I crept forward into a bus pulling out from a stop. Below 3 m/s, if a moving vehicle overlaps my padded footprint (+1 m ahead, +0.7 m wide) I hold the brake until it has gone.",
+  "code": [
+   "planner/ego.py: _close_mover()"
+  ],
+  "families": [
+   "family:scenario:bus_stopped_ped_emerges"
+  ],
+  "concepts": [
+   "wait_close_mover"
+  ]
+ },
+ {
+  "id": "swerve_away_drift",
+  "date": "2026-12-16",
+  "confidence": 0.7,
+  "title": "Swerve away from a car drifting into me — rank escapes by real geometry",
+  "body": "A drifting car sideswiped me although steering right avoided it. My padded safety margins made *every* option look like a hit at k=0, so no swerve was chosen. Escapes are now ranked with the raw (unpadded) margins, a swerve away from the same threat is allowed when it buys > 0.6 s, and a swerve that cuts in front of someone behind is rejected.",
+  "code": [
+   "planner/ego.py: _evasive()"
+  ],
+  "families": [
+   "family:scenario:sideswipe_drift"
+  ],
+  "concepts": [
+   "emergency_swerve",
+   "emergency_brake"
+  ]
+ },
+ {
+  "id": "post_collision_hold",
+  "date": "2026-12-16",
+  "confidence": 0.9,
+  "title": "After an impact: stop, and stay stopped while still in contact",
+  "body": "In mayhem traffic I kept creeping into the car I had just hit (counted as repeated at-fault contacts). After a collision I brake to a stop for 3 s, and keep holding while my bumper sensors still touch it.",
+  "code": [
+   "sim/session.py: post-collision hold"
+  ],
+  "families": [
+   "family:mayhem:highway:mayhem",
+   "family:mayhem:city:mayhem"
+  ],
+  "concepts": [
+   "post_collision"
+  ]
+ },
+ {
+  "id": "curve_cv",
+  "date": "2026-12-16",
+  "confidence": 0.8,
+  "title": "Cars on a curve follow the curve",
+  "body": "My constant-velocity guess for other cars was a straight line, so on curves cars 'drifted' into my lane in my head and I sped up to escape phantom conflicts (70 mph). The constant-velocity hypothesis now follows the road the car is on, with its observed sideways drift.",
+  "code": [
+   "planner/predict.py: cv hypothesis"
+  ],
+  "families": [
+   "family:stress:highway:extreme"
+  ],
+  "concepts": [
+   "slow_hazard"
+  ]
+ },
+ {
+  "id": "no_stacked_margins",
+  "date": "2026-12-16",
+  "confidence": 0.8,
+  "title": "One safety margin for a risky driver, not two stacked",
+  "body": "Risk padding and 'erratic' padding were added together, so a normal car next to a flagged one triggered phantom emergencies. Extra margin is now max(0.4·risk, 0.5 if erratic), capped at 0.5 m; 'erratic' is only set when it was within 1.4 m of me laterally.",
+  "code": [
+   "planner/ego.py: adaptive margins"
+  ],
+  "families": [
+   "family:chaos:highway:extreme:chaos"
+  ],
+  "concepts": [
+   "avoid_risky"
+  ]
+ },
+ {
+  "id": "visible_intent_only",
+  "date": "2026-12-16",
+  "confidence": 0.9,
+  "title": "I only know what I can see: blinkers, drift, creeping — never intentions",
+  "body": "Other drivers' plans are hidden from me. A blinker is a hint (some drivers never signal, some leave it on), drift and creeping are evidence. How much I trust a blinker is a *belief* I keep learning from watching traffic.",
+  "code": [
+   "sim/world.py: perceived_view",
+   "planner/predict.py: signal hypothesis"
+  ],
+  "families": [],
+  "concepts": [
+   "lane_change"
+  ],
+  "beliefs": [
+   "belief:blinker_then_lc:v0",
+   "belief:lc_signalled:v0"
+  ]
+ },
+ {
+  "id": "overtake_brake_checker",
+  "date": "2026-12-16",
+  "confidence": 0.8,
+  "title": "Don't sit behind a brake-checker — overtake it",
+  "body": "I kept following car #39 while it repeatedly braked for no reason. Hard brakes with open road ahead raise its risk and a 'may brake-check again' prediction; that makes the lane behind it expensive, so I change lanes and pass when it's safe.",
+  "code": [
+   "planner/agent_model.py",
+   "planner/predict.py: brakecheck hypothesis"
+  ],
+  "families": [
+   "family:stress:highway:extreme"
+  ],
+  "concepts": [
+   "overtake",
+   "avoid_risky"
+  ],
+  "beliefs": [
+   "belief:hardbrake_repeat:v0"
+  ]
+ },
+ {
+  "id": "wrong_way_lane_veto",
+  "date": "2026-12-16",
+  "confidence": 0.85,
+  "title": "Never move into the lane of a car coming at me head-on",
+  "body": "Wrong-way car on a city street: I moved out of its lane, then 3 s later moved BACK into it (the turn I needed was in that lane; the car was 100 m away, at the edge of my 5 s prediction horizon) and stopped in front of it. Two bugs: (1) a route preference could outweigh the wrong-way penalty; (2) the car was past the next junction, so its lane id was the *continuation* of my lane and never matched. Now: lanes are compared along their straight-on continuation, and moving into a lane with an oncoming car in it is vetoed outright. Result: wrong-way city 0/20 crashes (was 6/10 in torture).",
+  "code": [
+   "planner/ego.py: _in_lane_ahead(), wrong-way veto"
+  ],
+  "families": [
+   "family:scenario:wrong_way_city"
+  ],
+  "concepts": [
+   "emergency_brake",
+   "lane_change"
+  ]
+ },
+ {
+  "id": "no_escape_stop_early",
+  "date": "2026-12-16",
+  "confidence": 0.75,
+  "title": "Head-on threat and nowhere to go: stop as early as possible",
+  "body": "Wrong-way driver coming up my single-lane exit ramp: I saw it at 130-190 m but slowed comfortably (-2.5 m/s²), 'keeping rolling so I can steer away' — on a ramp there is nowhere to steer. When no other lane is free, every metre I don't drive is room for it to stop: I now brake hard immediately. Exit-ramp crashes 10/20 → 7/20; the remaining 7 crash even with an instant full stop (one lane, no shoulder).",
+  "code": [
+   "planner/ego.py: ww_escape"
+  ],
+  "families": [
+   "family:scenario:wrong_way_exit_ramp"
+  ],
+  "concepts": [
+   "emergency_brake"
+  ]
+ },
+ {
+  "id": "reversing_toward_me",
+  "date": "2026-12-16",
+  "confidence": 0.75,
+  "title": "Something in my lane moving toward me — even slowly — is a head-on threat",
+  "body": "A car ahead backed up into me at 0.6 m/s while I sat 4 m behind it for 5 s. It was too slow for my wrong-way detector (≥ 2 m/s) and not 'stopped' for my go-around logic. Slow movers toward me within 40 m now count: I keep my distance and go around it in a free lane. Car-reversing crashes 6/20 → 1/20.",
+  "code": [
+   "planner/ego.py: _wrong_way_in_path()"
+  ],
+  "families": [
+   "family:scenario:vehicle_backing_up"
+  ],
+  "concepts": [
+   "emergency_brake",
+   "lane_change"
+  ]
+ },
+ {
+  "id": "pass_crawling_highway_lead",
+  "date": "2026-12-16",
+  "confidence": 0.65,
+  "title": "On a highway, pass a car crawling to a stop — don't follow it down",
+  "body": "Mayhem highway (seed 33004): the car ahead in the fast lane braked from 42 mph to a stop. I followed it down to 14 mph for 10 s; a car came up behind me at 64 mph, I swerved right and so did it. Being slow in a fast lane is itself the danger. A lead crawling below ~45% of the limit with open road in front of it (not a jam) now counts as a blocked lane: I move over early, through the usual mirror / gap checks. Re-drive: no collision. CORRECTION (same day): my first version also let me pull out at walking pace from behind a slow car — 3 at-fault crashes in the highway stress test (pulling out at 2 mph into 55 mph traffic). Overridden: the rule only applies while I'm still at speed (> 60% of the limit). Highway extreme back to 0 crashes; seed 33004 still clean.",
+  "code": [
+   "planner/ego.py: _blocked_lead() highway crawl"
+  ],
+  "families": [
+   "family:mayhem:highway:mayhem"
+  ],
+  "concepts": [
+   "lane_change",
+   "rear_threat"
+  ]
+ },
+ {
+  "id": "emergency_shed_speed",
+  "date": "2026-12-16",
+  "confidence": 0.75,
+  "title": "In an emergency, shed speed — don't trust the prediction of an erratic thing",
+  "body": "Deer group (seed 7003): mid lane change, a deer ran across and turned back. My 'finish the lane change fast' escape picked whichever option pushed the predicted contact latest — first +1.5 m/s² (speeding up), then 0 m/s² (predicted to clear) — alternating with -8 braking every plan, so I averaged only -3.6 m/s² and hit it. Now: accelerating is only allowed if it fully clears; otherwise, among the escapes, I take the one that sheds the most speed — when an erratic agent is involved, my prediction of it is the least reliable thing I have. Re-drive: stops 1.7 m short.",
+  "code": [
+   "planner/ego.py: _evasive() finish-lane-change ranking"
+  ],
+  "families": [
+   "family:scenario:deer_group"
+  ],
+  "concepts": [
+   "emergency_brake",
+   "emergency_swerve"
+  ]
+ },
+ {
+  "id": "inlane_nudge_away",
+  "date": "2026-12-16",
+  "confidence": 0.7,
+  "title": "Someone jabbing at me from the side: edge away inside my lane, don't just brake",
+  "body": "Road rage (seeds 104/111/112): a car matching my speed alongside (1.7 m gap) jabbed 1.6 m into my lane over 0.6 s. Braking can't escape something that matches my speed, and every swerve option looked equally bad because my collision check ranked options by *when* the first contact happens — with the threat already alongside, all options 'hit' in the first 0.2 s (circle footprints are coarse side-by-side). Fix: when braking fails, I also try edging up to 0.8 m away inside my own lane and rank options by *how deep* the predicted overlap gets over the next 1.6 s. If a lane change fully clears it I still prefer that; otherwise the in-lane nudge (≥0.3 m more predicted separation than holding my line) beats braking in place or swerving into somebody else. Re-drive: all 3 seeds avoided (min gap 0.2–0.7 m); scenario battery 13 → 8 crashes / 980, the remaining 8 are ones where even perfect braking crashes.",
+  "code": [
+   "planner/ego.py: _evasive_nudge(), _clearance(), _nudge_fallback()",
+   "sim/agents.py: Vehicle.d_bias (in-lane offset)"
+  ],
+  "families": [
+   "family:scenario:road_rage_swerve"
+  ],
+  "concepts": [
+   "concept:emergency_swerve"
+  ]
+ },
+ {
+  "id": "lc_abort_when_lane_turns_hostile",
+  "date": "2026-12-16",
+  "confidence": 0.7,
+  "title": "Half-way into a lane change and it turns dangerous: steer back, don't freeze across the line",
+  "body": "Stress ladder L6 (highway, seed 65004): stuck behind a stalled car I pulled out at 2 mph into 50-mph traffic. At a crawl a lane change takes seconds, and when a car came up the target lane at 23 m/s my only options were 'continue the change' — and slowing for it paused the change, leaving my nose 1 m into its lane. Sideswiped (at fault). Now: while I'm still mostly in the lane I came from, 'abort and steer back' is a real option every plan; it is ranked below finishing unless finishing becomes risky, and after an abort I wait 3 s before trying again. Re-drive: aborted at t=19.0, the car passed 1.6 m away.",
+  "code": [
+   "planner/ego.py: 'abort' option + apply",
+   "sim/agents.py: Vehicle.abort_lane_change()"
+  ],
+  "families": [
+   "family:ladder"
+  ],
+  "concepts": [
+   "concept:lane_change"
+  ]
+ },
+ {
+  "id": "ped_behind_is_not_ahead",
+  "date": "2026-12-16",
+  "confidence": 0.75,
+  "title": "People behind my back bumper are not in my way",
+  "body": "Stress ladder L3 (metro): stopped in a junction, three pedestrians stood just behind my rear bumper. I predicted them walking into my back and — because pulling away from a stop only gains centimetres in 0.2 s — every option looked like an imminent hit, so I braked in place for 30+ s; the crosswalk rule also held me for people *behind* me. I only drive forward: a pedestrian behind me can't be hit by staying in my lane, and they are waiting for me to clear the crosswalk. Now pedestrians behind the rear bumper don't veto in-lane options, and the 'stopped on a crosswalk, hold still' rule ignores people behind me.",
+  "code": [
+   "planner/ego.py: ped_rear exemption; crosswalk hold rule"
+  ],
+  "families": [
+   "family:ladder"
+  ],
+  "concepts": [
+   "concept:yield_ped"
+  ]
+ },
+ {
+  "id": "sim_peds_dont_walk_into_cars",
+  "date": "2026-12-16",
+  "confidence": 0.9,
+  "title": "Sim fix: pedestrians don't walk into stopped cars — they step around",
+  "body": "Stress ladder L3 counted 4 'rear-ended by a pedestrian' crashes: sim pedestrians walked straight through a stopped car. That was the simulator, not driving. Pedestrians now stop when a stationary vehicle body is in their next step and, after 1 s, detour round its nearer end (max 3 detours). Classified (a) sim realism, not a brain lesson.",
+  "code": [
+   "sim/world.py: _ped_blocked(), _ped_detour()"
+  ],
+  "families": [
+   "family:ladder"
+  ],
+  "concepts": []
+ },
+ {
+  "id": "nosing_into_lane",
+  "date": "2026-12-16",
+  "confidence": 0.7,
+  "title": "A car angled into my lane is telling me what it'll do — even with the wrong blinker on",
+  "body": "Stress ladder L8 (metro): a car stopped in the next lane started creeping out, nose turned ~7° into my lane, with its RIGHT blinker on while moving LEFT. I kept accelerating past at 17 mph with a 2 m gap and only reacted 1 s before contact (at fault). The body angle is the honest signal: now any slow car beside/ahead whose heading points into my lane (measured against my lane's direction at that spot, so bends don't count) gets passed at a speed I can stop from (3 m/s if it's moving, 5 m/s if still). Re-drive: slows at t=6.5, closest 0.3 m, no contact. City/metro traffic: no false slow-downs in 12 min.",
+  "code": [
+   "planner/ego.py: _nosing_in()"
+  ],
+  "families": [
+   "family:ladder"
+  ],
+  "concepts": [
+   "concept:slow_hazard"
+  ]
+ },
+ {
+  "id": "you_go_then_i_go",
+  "date": "2026-12-16",
+  "confidence": 0.7,
+  "title": "Never freeze in a live lane: offer the gap, then go — slowly",
+  "body": "2-hour torture (10 freezes): I sat stopped in live lanes for 10–74 s because of what someone *might* do — e.g. on a highway, a stalled car nosed toward my lane kept 'colliding with me in 4.6 s' in prediction for 37 s; elsewhere a pedestrian at the kerb. A car stopped for nothing gets rear-ended. Now: (1) if someone I'm stopped for stays still for 4 s after I give them the gap, I plan on what they ARE doing (standing still, real body size, no growing bubble) and creep past at ≤2.5 m/s — the moment they move, all their 'might' hypotheses come back; (2) a progress urge grows the longer I'm stopped with no hard reason, so a safe gentle move-off beats soft 'a bit close' costs. Highway re-drive: crept past the whole line of stalled cars and rejoined traffic.",
+  "code": [
+   "planner/ego.py: _waiting_on / GAP_OFFER_S, progress urge",
+   "eval/audit.py: freeze detector (category f)"
+  ],
+  "families": [
+   "family:stress"
+  ],
+  "concepts": [
+   "concept:wait_close_mover"
+  ]
+ },
+ {
+  "id": "permissive_left_and_yellow",
+  "date": "2026-12-16",
+  "confidence": 0.65,
+  "title": "Left on a flashing yellow arrow: pull into the middle, wait for a gap, finish on yellow/red; go on yellow if I'll make it",
+  "body": "User feedback: go on yellow when you can make it, and on permissive lefts enter the intersection to wait. Lights now have flashing-yellow-arrow phases (left turns may go on the through green, yielding). I pull in to just short of the oncoming lanes, wait for a gap (oncoming ETA > my clearing time + 2.5 s), never stop across the oncoming lanes (even for a crosswalk beyond them), and once in the box I finish the turn when the light changes. On yellow I go if I'll be past the line ≥0.5 s before red and it isn't an easy gentle stop.",
+  "code": [
+   "planner/ego.py: _left_wait(), yellow rule",
+   "sim/roadmap.py: FY phase",
+   "sim/world.py: left_conflicts(), oncoming_eta()"
+  ],
+  "families": [],
+  "concepts": [
+   "concept:yield",
+   "concept:red_light"
+  ]
+ },
+ {
+  "id": "no_lane_pingpong",
+  "date": "2026-12-16",
+  "confidence": 0.75,
+  "title": "Faster lane is fine — ping-pong is not",
+  "body": "User saw 'random' lane changes: most were Tour mode's demo requests (now off by default). Mine: I moved right for a 'faster lane' then had to move straight back left 3 s later for the route. Faster-lane changes stay (user: that's fine), but not within 8 s of the last change and not out of the lane the route needs in the next 300 m. Metro mayhem: 7 → 1 lane changes in 5 min; highway passing unchanged.",
+  "code": [
+   "planner/ego.py: discretionary lane-change gate",
+   "sim/session.py: tour_lc"
+  ],
+  "families": [],
+  "concepts": [
+   "concept:lane_change"
+  ]
+ },
+ {
+  "id": "calm_lane_gate_not_escape_gate",
+  "date": "2026-12-16",
+  "confidence": 0.85,
+  "title": "A 'no ping-pong' rule must never block an escape",
+  "body": "The safety battery jumped 8 -> 32 crashes out of 980 after the ping-pong lane-change rule. It blocked escape lane changes ('staying in this lane for the route ahead') when a car was reversing at us, a wrong-way car came down the lane, or a jogger/pedestrian was in it. So the car braked to a stop and got hit. Fix: the rule only applies when our lane is calm. If anything threatening our lane is a ped, bike, animal, debris, a stopped object or a vehicle moving against us, lane changes are escapes, not preference. Replays: all 6 sampled regressions are avoided again. Corrects [[lesson:no_lane_pingpong]].",
+  "code": [
+   "planner/ego.py: lc_calm in the discretionary lane-change gate"
+  ],
+  "families": [
+   "wrong_way_city",
+   "vehicle_backing_up",
+   "jogger_in_lane",
+   "ped_along_road"
+  ],
+  "concepts": [
+   "concept:lane_change",
+   "concept:evasion"
+  ]
+ },
+ {
+  "id": "standoff_turner_goes",
+  "title": "Flashing-yellow standoff: the turner goes",
+  "body": "Mayhem city: an NPC turning left on a flashing yellow arrow stopped mid-intersection to yield to us, and we had stopped for it — both waited forever. The sim's oncoming-arrival check now ignores a car that has stood still >2 s (it's yielding, not coming). On our side, once we've given the gap and they still haven't moved, we squeeze past at walking pace, edged up to 0.8 m inside our lane, only if that creep is clear of every prediction.",
+  "code": [
+   "sim/world.py: oncoming_eta",
+   "planner/ego.py: _squeeze"
+  ],
+  "families": [
+   "mayhem"
+  ],
+  "concepts": [
+   "concept:intersection",
+   "concept:gap_offer"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "never_squeeze_a_person",
+  "title": "Never brush past a person",
+  "body": "A chaos pedestrian froze in our lane mid-intersection. Squeezing past with ~0.3 m was possible but wrong: around people/bikes the squeeze needs ≥1 m clearance, otherwise we wait. The freeze detector also now measures 'in our way' along the curved path we'll drive, not straight ahead.",
+  "code": [
+   "planner/ego.py: _squeeze min_clr",
+   "eval/audit.py: _check_freeze"
+  ],
+  "families": [
+   "osm_chaos"
+  ],
+  "concepts": [
+   "concept:pedestrian",
+   "concept:gap_offer"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "low_speed_lateral_physics",
+  "title": "No sliding sideways at a crawl",
+  "body": "Ladder L9 highway: after an emergency in-lane nudge, drifting back to centre at 1.4 m/s swung our nose 36° in one frame into a wreck beside us. Sim bug: in-lane lateral speed is now capped at 0.25·v (~14° max). Brain: hold the nudge while something stopped sits within 0.8 m of where we'd return.",
+  "code": [
+   "sim/agents.py: step_lateral",
+   "planner/ego.py: _beside_blocks_return"
+  ],
+  "families": [
+   "ladder"
+  ],
+  "concepts": [
+   "concept:evasion",
+   "concept:sim_fidelity"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "keep_the_standstill_gap",
+  "title": "Stop well back from a wreck so you can drive around it",
+  "body": "Ladder L6 highway: a crashed chaos car half in our lane. We crept at 0.8 m/s right up to 1 m behind it (the 'can I still stop?' check only enforced the 6 m standstill gap for plans ending at zero speed), then couldn't steer out: 68 s stuck and then sideswiped. Fixes: a crawl may not eat the standstill gap; free-moving wrecks count as blockers; highway pull-out room 9→5.5 m (we stop ~6 m back, so 9 made moving over impossible). Now: stops 7 m back, pulls out after ~5 s, back to 65 mph.",
+  "code": [
+   "planner/ego.py: stop-afterwards check",
+   "planner/ego.py: _blocked_lead",
+   "planner/ego.py: _lc_gap_check"
+  ],
+  "families": [
+   "ladder"
+  ],
+  "concepts": [
+   "concept:lane_change",
+   "concept:freeze"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "slow_pullout_watch_target_lane",
+  "title": "Pulling out slowly on a highway: the car in the target lane is a threat, not a follower",
+  "body": "L9 climb7 183004: crawling out around a stalled car, a car in the target lane behind us was treated as 'our follower' (rear exemption) and clipped us. Fix: during a lane change only cars directly behind (|lat|<1.2) are exempt; a slow pull-out needs ≥4 s of clear lane at lane speed.",
+  "code": [
+   "planner/ego.py: rear mask during lane change",
+   "planner/ego.py: _lc_gap_check slow pull-out"
+  ],
+  "families": [
+   "ladder"
+  ],
+  "concepts": [
+   "concept:lane_change"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "grip_is_inferred_not_told",
+  "title": "Grip is inferred from cameras + tyres, never told",
+  "body": "Weather (rain/fog/snow/storm/changing, puddles/ice/fog banks) changes physics, but the brain only sees camera scene cues (wet/snow look, how far it detects things, image noise) and its own tyres (slip while braking/accelerating, ABS/traction-control intervention). A Kalman estimator fuses them into grip it can count on (mean − 1 sd), braking limit and visibility; every profile limit scales continuously from that. Cue→grip beliefs are learned from experience after each campaign (grip_beliefs.json). Bug found: actuator lag (asked −8, getting −4 a moment later) was misread as ABS → dry-road grip estimate dropped to 0.88; now only a real ABS/TC flag counts.",
+  "code": [
+   "planner/conditions.py",
+   "sim/weather.py",
+   "sim/sensors.py: scene_cues"
+  ],
+  "families": [
+   "weather"
+  ],
+  "concepts": [
+   "concept:weather"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.85
+ },
+ {
+  "id": "see_the_small_things_in_fog",
+  "title": "In fog, drive so you can stop for the smallest thing you'd see",
+  "body": "Dense-fog battery: 107/980 failures (debris 10/10 at fault). Causes: (1) visibility estimate smoothed too slowly (6 s to notice a fog bank) → now drops fast, recovers slow (log space); (2) no cost for being above the visibility speed, so a gentle −0.8 m/s² won → now strong penalty, brakes firmly; (3) the speed law used the fog line, not how far out debris/people are picked up (≈half of it) → measured from first sightings of small objects; (4) a static obstacle (debris) didn't count as a blocker to pull out around; (5) noise margins grew with distance, not flat. Result: 107 → 44 (remaining mostly wrong-way/other-at-fault), clear battery unchanged at 9.",
+  "code": [
+   "planner/conditions.py: v_visibility, note_detections",
+   "planner/ego.py: visibility overspeed cost, margin by distance, _blocked_lead debris"
+  ],
+  "families": [
+   "weather",
+   "scenario"
+  ],
+  "concepts": [
+   "concept:weather",
+   "concept:freeze"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "hysteresis_on_noisy_frames",
+  "title": "Don't let one noisy frame flip a committed manoeuvre",
+  "body": "Creeping past a stopped obstacle in fog, the clearance check flickered around its threshold (noisy positions) → stop-start dithering. Once committed, keep going with half the clearance margin while it stays collision-free.",
+  "code": [
+   "planner/ego.py: _squeeze"
+  ],
+  "families": [
+   "weather"
+  ],
+  "concepts": [
+   "concept:freeze"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.7
+ },
+ {
+  "id": "crawling_stop_dont_swerve",
+  "title": "Crawling and something noses in ahead: stop, don't swerve",
+  "body": "Weather campaign 12 (highway rush/tbone in fog/rain): crawling at 3–4 m/s past a stopped lane, a stopped car just ahead in that lane nosed into ours. The brain edged/swerved (once toward a 21 m/s car in the other lane) instead of stopping — at 4 m/s a stop takes under a car-length. Now below 5.5 m/s with the danger ahead/beside-ahead it stops. Also: a *faster* car merging in from a rear quarter is let in (ease off), not raced for the gap.",
+  "code": [
+   "planner/ego.py: _evasive low-speed",
+   "planner/ego.py: threat_behind"
+  ],
+  "families": [
+   "weather",
+   "rush",
+   "tbone"
+  ],
+  "concepts": [
+   "concept:lane_change"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "no_crab_walking",
+  "title": "A car can't slide sideways faster than it rolls forward",
+  "body": "Ladder L5 (rain): 'complete the lane change fast' at 1.7 m/s moved the car sideways at ~4.8 m/s (70° off the lane) — sim flagged a teleport and a crash followed. Lane-change sideways speed is now capped at 0.5·v in the sim and the brain plans with the same physics (_lc_tau).",
+  "code": [
+   "sim/agents.py: step_lateral",
+   "planner/ego.py: _lc_tau"
+  ],
+  "families": [
+   "ladder",
+   "weather"
+  ],
+  "concepts": [
+   "concept:lane_change"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.85
+ },
+ {
+  "id": "ice_is_a_patch",
+  "title": "One icy spot isn't an icy road",
+  "body": "ABS firing on a 4–14 m black-ice patch used to drag the whole-road grip belief to ~0.15 for ~30 s (planning with 1.2 m/s² of brakes on 0.4-grip snow). Now: a reading far below the road's usual grip is a *patch* — respected immediately, fading within ~3 s of leaving it — and only nudges the road belief.",
+  "code": [
+   "planner/conditions.py: mu_here"
+  ],
+  "families": [
+   "weather"
+  ],
+  "concepts": [
+   "concept:weather"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.75
+ },
+ {
+  "id": "learn_beliefs_robustly",
+  "title": "Learn what a road looks like it grips — robustly",
+  "body": "First grip-learning pass pulled 'dry' from 0.97 to 0.88±0.19 (rejected): single slip readings are noisy, early-drive frames are mislabelled, fog days look dry but are damp. Now: per-drive medians, spread between drives (MAD), only after the look has been stable 5 s, and a separate 'damp' look for hazy roads.",
+  "code": [
+   "planner/conditions.py: save_beliefs",
+   "sim/sensors.py: scene_cues"
+  ],
+  "families": [
+   "weather"
+  ],
+  "concepts": [
+   "concept:weather"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.75
+ },
+ {
+  "id": "commit_to_one_side",
+  "title": "Pick a side and stick to it",
+  "body": "Campaign 13, SF heavy rain: a darting pedestrian; the brain alternated brake / edge right / brake / edge left and got hit in the middle. Edging away now keeps the side it started on unless the other is clearly (≥0.3 m) better. Open: waiting stopped in-lane for a wrong-way car 100 m away (Manhattan) — should pull to the curb instead.",
+  "code": [
+   "planner/ego.py: _evasive_nudge"
+  ],
+  "families": [
+   "weather",
+   "osm"
+  ],
+  "concepts": [
+   "concept:freeze"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.7
+ },
+ {
+  "id": "grade_separation_levels",
+  "title": "Bridges and the roads under them never meet",
+  "body": "Charlotte: OSM bridge/layer tags were lost when way chains merged, so streets on overpasses 'crossed' I-277 in 2D: phantom crossings, gridlock, crosswalk peds drawn on the freeway. Lanes now carry a grade level (layer/bridge/tunnel); collisions, the corridor, camera perception and the audit ignore pairs on different levels; chains never merge across a level change. The renderer gives every road a height profile (7 m per level, ramps at 5 % freeway / 7 % street, clearance-checked so nothing rises into a deck above).",
+  "code": [
+   "sim/maps/osm.py: _elevate, merge_chains",
+   "sim/world.py: levels_apart, z_of"
+  ],
+  "families": [
+   "osm",
+   "realworld"
+  ],
+  "concepts": [
+   "concept:sim_bug"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "bubble_spawn_clearance",
+  "title": "Never spawn traffic on top of someone",
+  "body": "Whole-city traffic bubble spawned a truck on a bus and cars on pedestrians inside junctions. Spawns now need positional clearance from every vehicle, actor and pedestrian and stay away from lane ends.",
+  "code": [
+   "sim/world.py: _spot_free, _bubble_pick"
+  ],
+  "families": [
+   "osm"
+  ],
+  "concepts": [
+   "concept:sim_bug"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.8
+ },
+ {
+  "id": "join_real_traffic_in_a_gap",
+  "title": "Join recorded traffic in a real gap",
+  "body": "NGSIM replay: placing the ego stopped at the entry got it rear-ended by recorded cars that cannot react. The ego now joins where there is a real time gap (6 s/4 s/3 s ladder) and recorded cars turn reactive (IDM on their recorded path) once disturbed.",
+  "code": [
+   "sim/real_traffic.py: place_ego, pre"
+  ],
+  "families": [
+   "realworld"
+  ],
+  "concepts": [
+   "concept:sim_bug"
+  ],
+  "date": "2026-12-16",
+  "confidence": 0.75
+ },
+ {
+  "id": "route_lane_early_and_make_the_gap",
+  "date": "2026-12-18",
+  "confidence": 0.8,
+  "title": "Get into the lane the route needs blocks ahead, signal, and make the gap — don't discover it on the last block",
+  "body": "Charlotte rush hour: I sat behind slow traffic, rolled past my turn in the wrong lane and was rerouted the long way round (owner caught it live, twice). Four causes, all mine. (1) I only 'wanted' the turn lane on the very last block — where half the lanes have under 30 m of dashed line left and the queue for the turn already stands; the router even planned lane changes on blocks with no dashed line at all. (2) I never signalled before moving, so nobody could let me in. (3) In rain I demanded ~100 m of empty lane behind me (a rule that let the car ahead brake as if the road were dry), so I never moved over; and overtakes pulled me away from my exit side with no time to come back. (4) Crawling in a jam on a highway-class road I refused to consider a lane change at all (a rule meant for pulling out slowly into fast traffic), although the next lane was crawling too. Now: the router prices a lane change by the room left for it and tells me the lane I will need (lane_need) — I move over as soon as the lane beside me is one change nearer the destination, with urgency from the time it takes against the road left and the tail of any queue standing in that lane; I signal while looking for the gap; my own speed is chosen to come level with a gap (ease off to drop in behind, or pull ahead within the limit — rolling slowly near the last chance, never parking in a live lane); gap acceptance tightens from full following distance toward reaction-time gaps only as the last chance approaches (the predicted-path check keeps the last word); I don't leave the side an exit is coming up on when there would be no time to get back; and in a jam the next lane's speed is what I can see of it. Turn-prep exam (rush-hour starts in the wrong lane a few blocks before a turn, clear + rain; 48 starts I tuned on and 48 I never looked at): missed turns 19 -> 3 of 96 (unseen set 7 -> 2), no collisions, hard braking on the unseen set 197 s -> 28 s. The 3 left are all places where the only stretch to change in is ~50 m long beside fast, dense traffic (the map chops lanes into short segments joined by connectors with no lane changes) — matching speed to a gap before that stretch begins is still to do.",
+  "code": [
+   "nav/router.py: lc_cost, early_lane_change, lane_need",
+   "planner/ego.py: _lane_urgency, _seek_gap, _gap_need, back_urg, ego.blinker",
+   "sim/world.py: _signal_courtesy",
+   "eval/turn_prep.py",
+   "tests/test_route_lanes.py"
+  ],
+  "families": [
+   "family:route"
+  ],
+  "concepts": [
+   "concept:lane_change",
+   "concept:route_following",
+   "concept:visible_intent"
+  ]
+ },
+ {
+  "id": "standing_car_is_not_an_emergency",
+  "date": "2026-12-18",
+  "confidence": 0.8,
+  "title": "Standing still, someone walking past the bonnet is not an emergency",
+  "body": "Charlotte rush hour, stopped at a red light: every person who cut the corner past my door or crossed half a metre ahead of the bumper made every option 'collide' with their predicted path — staying put included — so I declared EMERGENCY BRAKING at 0 mph, again and again (55 s of a 10-minute drive, 123 s in one exam case). A standing car cannot brake any harder and has nothing to flee from. Now: when I am stopped, the option I pick keeps me stopped, and what it 'hits' is someone on foot or on a bike, I simply hold the brake and say so ('Holding still — pedestrian passing close by' / 'Stopped at red light'); a vehicle coming at me is still an emergency. Also: once stopped within a pace of a stop line I stay stopped instead of inching up to it in little hops. Same two tours afterwards: clear-weather average 6.5 -> 9.9 mph, time below walking pace 317 s -> 213 s, zero pedestrian 'emergencies' at standstill, no collisions; crash battery unchanged.",
+  "code": [
+   "planner/ego.py: plan (_standing_by), _explain"
+  ],
+  "families": [
+   "family:pedestrian"
+  ],
+  "concepts": [
+   "concept:pedestrians",
+   "concept:false_emergency",
+   "concept:never_stuck"
+  ]
+ },
+ {
+  "id": "scripted_drivers_have_brakes",
+  "date": "2026-12-18",
+  "confidence": 0.8,
+  "title": "A scripted car must not drive through a car that has been standing in front of it",
+  "body": "Scenario 'parked car pulls out': I braked, passed the slow car, moved back to my route lane and stopped at a red light — and 20 s later the scripted car, which holds a constant speed and has no brakes, rolled into my back at 6 mph (counted as my crash: 2 of 8). The script is the hazard a scripted driver creates (pulling out blind, cutting in, tailgating); it is not blindness to a car waiting at a light in plain view. The sim now makes any scripted car/truck/bus stop behind a vehicle that has stood ahead of it, in its path and facing its way, for 3 s, and move off again when the way clears; anything quicker than that (cut-ins, hard braking, close following) is untouched. Scenario back to 0 of 8; the 98-scenario battery otherwise unchanged.",
+  "code": [
+   "sim/world.py: _actor_standing_ahead",
+   "tests/test_scripted_drivers.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:scripted_actor"
+  ]
+ },
+ {
+  "id": "moving_over_arrives_nose_first",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "A vehicle that has begun to move over gets there sooner than its first drift says — nose first",
+  "body": "I predicted a lane changer by stretching its first sideways drift out in a straight line. A real one steers: the front goes first and the sideways speed builds, so its nose is across my path well before that line says. I now predict two ways of moving over (a quick one and a steady one) and put the nose ahead of the body's middle. Checked on a grid of a slow car pulling out in front of me from behind a standing vehicle: no contact anywhere even when the other driver never looks again (closest 0.56 m); with a driver who does look again, at least 1.73 m and I never brake harder than 1.6 m/s2.",
+  "code": [
+   "planner/predict.py: _lateral_profile, _nose_first"
+  ],
+  "families": [
+   "family:scenario:sideswipe_drift"
+  ],
+  "concepts": [
+   "concept:lane_change",
+   "concept:visible_intent"
+  ]
+ },
+ {
+  "id": "a_stop_that_ends_in_contact_is_no_refuge",
+  "date": "2026-12-19",
+  "confidence": 0.75,
+  "title": "A stop that still ends in contact is no refuge",
+  "body": "Scenario 'waved on, then they drive down': a car at the side started off straight at me. Every option 'collided' on my padded safety bodies, so I picked the hardest brake — and stopped across its bonnet, where it hit me standing still (1 of 10 draws). Holding my speed would have cleared it. In an emergency I now also measure each stay-in-lane option on the real, unpadded bodies: if the one I picked really gets hit and another touches nothing, I take the one with most room and stay with it for a second instead of flip-flopping. Second half of the same lesson: I was slowing for any car angled at my lane, including one aimed at where my tail already was; I only slow for a nose that can still come out ahead of my front bumper. Result: that scenario 1/10 -> 0/10 (the hardest draw is a 5 cm miss — I do not pretend that is comfortable), braking for people stepping out unchanged, the other 95 scenarios identical in crashes, closest gap and hardest braking.",
+  "code": [
+   "planner/ego.py: plan (emergency branch), _real_room, _nosing_in",
+   "safety/checks.py: body_gap",
+   "tests/test_emergency_choice.py"
+  ],
+  "families": [
+   "family:scenario:wave_on_drive_down"
+  ],
+  "concepts": [
+   "emergency_brake",
+   "concept:evasion",
+   "concept:false_emergency"
+  ]
+ },
+ {
+  "id": "sim_bodies_steer_by_the_front",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "Sim fix: cars and buses change lane the way bodies do — front first, tail following",
+  "body": "Sim cars slid sideways as rigid boxes, so nobody ever saw a nose swing out ahead of the car, and a bus could 'change lane' at walking pace with no swing at all. Lane changes are now steered: the front axle leads, the rear follows, the body yaws (a bus about half as much as a car and it takes half as long again), and what the cameras see is that real motion. Consequences fixed with it: the room a driver needs to pull out from behind a standing vehicle depends on its wheelbase; a vehicle has left its old lane when its tail has, not its middle; a bus no longer pokes its nose over the centre line at the end of the move.",
+  "code": [
+   "sim/agents.py: side_speed, _follow_front, update_pose",
+   "sim/world.py: _room_to_pull_out, _leaving_lane_limit",
+   "tests/test_sim_stage.py",
+   "tests/test_traffic_rules.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_fidelity",
+   "concept:lane_change"
+  ]
+ },
+ {
+  "id": "deciding_is_not_going",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "Sim fix: a driver who decided to pull out looks again until the car is actually over the line",
+  "body": "A sim driver checked the next lane once, decided to go, and then spent a second or two turning into it without looking — into a car that had come alongside meanwhile. Real drivers keep looking until their front corner is over the line, and give it up if someone is there. The sim does that now (and the tests show the same driver in the way when the second look is switched off). It also means I cannot count on that second look: my own prediction has to be safe without it.",
+  "code": [
+   "sim/world.py: _lc_look_again",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_fidelity",
+   "concept:lane_change"
+  ]
+ },
+ {
+  "id": "a_swerve_away_is_not_a_lane_change_into_someone",
+  "date": "2026-12-19",
+  "confidence": 0.7,
+  "title": "Fault rule: swerving away from a threat is not 'changing lane into' the car that hits me",
+  "body": "The crash classifier blamed me for 'changing lane into' a vehicle whenever I was moving sideways at impact — also when I was moving away from the one that hit me. It now asks whether my sideways motion was towards the other vehicle. This is bookkeeping, not driving: it only decides whose crash it is, and it must not be used to explain crashes away.",
+  "code": [
+   "sim/world.py: classify_ego_collision"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:evasion"
+  ]
+ },
+ {
+  "id": "shown_motion_must_be_the_real_motion",
+  "date": "2026-12-19",
+  "confidence": 0.85,
+  "title": "What the cameras hand me must be the body's real motion — and I only found my own bug by tracing one crash",
+  "body": "A cyclist swerve 'crash' looked like a prediction problem. Traced step by step, the sideways speed I was being shown for bikes was double the truth (2.18 m/s of error): my own mistake, made when I rebuilt lane-change motion for long vehicles and added the new term for every vehicle. A test now compares the sideways speed seen with the measured motion of the body for a car, a bus and a bike (worst error under 0.12 m/s) and fails on the old code. The habit to keep: when a count moves, replay the case and read the numbers the brain was given before touching the brain.",
+  "code": [
+   "sim/world.py: _observe_vehicle",
+   "tests/test_observation.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:visible_intent"
+  ]
+ },
+ {
+  "id": "scripted_road_users_are_not_zombies",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "Scripted riders and followers must behave like people who can see",
+  "body": "Three exam 'crashes' were scripted road users riding into me from behind although I had been in front of them, in plain view, for many seconds: a cyclist with no rule at all for a car stopping ahead of it, a 3-second clock that only started once I was already standing, and a 'human' follower who braked on a one-second-old gap without counting its own travel since. Fixed in the sim, not in the brain: riders stop for a standing vehicle like any driver, the clock counts time in view, and the follower knows how far it has moved (its late reaction to what the car ahead does stays — that is the hazard). Crash battery, 980 draws: 9 -> 5. The five left are a wrong-way driver on a one-lane ramp (4) and a person stepping in at 0.6 s — cases where even a perfect brake at the first sight still hits; they stay open, I do not count them as solved.",
+  "code": [
+   "sim/world.py: _actor_standing_ahead",
+   "sim/scenarios_ext.py: _Human",
+   "tests/test_scripted_drivers.py"
+  ],
+  "families": [
+   "family:sim",
+   "family:scenario:wrong_way_exit_ramp"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:scripted_actor"
+  ]
+ },
+ {
+  "id": "the_watcher_asks_why_it_stopped",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "The watcher asks 'why is it standing there?' itself — it does not take my word for it",
+  "body": "The owner kept catching me stopped in the road for no reason; the watcher did not, because it only reported what I said I was doing. It now judges every stop from the world alone: a light that is not green at my line, someone or something ahead, traffic I must give way to, a stop sign. Standing 8 s with none of those (or far short of a red light with an empty road up to it), waiting 25 s for a gap, or creeping 20 s along an open road is reported as odd_stop / odd_crawl together with what I claimed. Six watched drives on the designed city after that: none.",
+  "code": [
+   "eval/overseer.py: _stand_reason, _check_ego_pace",
+   "tests/test_overseer.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:never_stuck",
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "people_wait_for_a_bus_that_only_paused",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "Sim fix: nobody steps off under a bus that has only paused half-way round the corner",
+  "body": "Designed city, rush hour, rain: a bus held up in a left turn dropped to walking pace on an unsignalled crossing. Someone at the kerb took 'slow' for 'standing', stepped off beside it and started round its tail — and the tail swung over them as it pulled away (found by the watcher, 205 m from me; nothing to do with my driving). People now tell standing from pausing: a vehicle counts as standing once it has been at rest 1.5 s; while any body on the crossing is still rolling or has only just stopped they wait at the kerb; they do not start round something that is not standing; and if what they are walking round starts to move they drop that plan and step back from its side. Rebuilt by hand on the same corner: old rules, contact 5.6 s in; new rules, they wait, the tail passes 0.45 m from them at the kerb, and they are across 15 s after the start. Walking round a bus that had stood and then starts: 0.06 m -> 0.38 m. People do not step back for me — how much room I leave them stays my job. Six watched drives on the designed city afterwards (normal / rush hour / highway merge, clear and rain): no contact between anybody, no gridlock.",
+  "code": [
+   "sim/world.py: _ped_crosswalk_safe, _has_stood, _ped_keep_clear, _ped_blocked, _step_peds",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim",
+   "family:pedestrian"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:pedestrians",
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "lift_early_for_the_bend",
+  "date": "2026-12-19",
+  "confidence": 0.85,
+  "title": "Lift early for a bend — my normal way of driving on must fit the speed I set for the turn",
+  "body": "Designed city, rush hour: a left turn on a flashing yellow arrow, nothing coming — and I stood at the line for 25 s (the owner's 'why is it stopped in the middle of the road'). My ordinary 'follow' option only noticed a bend's speed once it was over it and then eased off too gently, so pulling away into the turn it ran about 10 % over the speed I had set for that bend myself, and my own check threw the option out. Measured on 45 turn shapes and entry speeds of the designed city: 33 were thrown out that way (worst 1.8 m/s2 of sideways pull over the limit). I had been getting round corners on the cruder fixed-throttle options, and where those lost to standing still by a hair, I stood. Now the follow option looks along the next 2.5 s of road and eases off as much as its slowest point asks, early and gently: 0 of 45 over (worst 0.21 inside the 0.5 allowed). The same drive: through the turn without stopping, and a proper wait in the middle of the junction at the next flashing arrow when traffic really was coming. Crash battery after it: still 5 of 980, the same five no-escape cases; only the eight turning scenarios moved at all (closest gaps within 0.2 m of before; one motorcycle-across-my-left-turn draw now brakes at 8 m/s2 where it braked at 5 — no contact, but I note it).",
+  "code": [
+   "planner/ego.py: _rollout (follow), _make_option (vcurve)",
+   "tests/test_pulling_away.py"
+  ],
+  "families": [
+   "family:route"
+  ],
+  "concepts": [
+   "concept:never_stuck",
+   "concept:intersection"
+  ]
+ },
+ {
+  "id": "standing_on_an_open_road_is_a_stall",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "Standing with nothing to wait for is a stall — whatever words I have for it",
+  "body": "I only counted myself as 'stalled' (which is what makes a gentle move-off win over small it-is-a-bit-close costs) when the sentence I showed began with certain words. Standing at that turn the sentence was 'Slowing: too fast for curve' — the reason my faster options were refused, not a reason to stand — so the clock never started. Now it is the state that counts: standing, no line or light or sign to wait at on the path I chose, nobody within 15 m ahead. The watcher had the mirror image of the same fault: it accepted the stop because two people were '2 m ahead' — on the pavement, waiting for their own light. For the watcher somebody on foot is a reason to stand only when they are in the road, walking towards my path, or right in front of the bumper.",
+  "code": [
+   "planner/ego.py: plan (stalled / open_road)",
+   "eval/overseer.py: _stand_reason",
+   "tests/test_pulling_away.py",
+   "tests/test_overseer.py"
+  ],
+  "families": [
+   "family:pedestrian"
+  ],
+  "concepts": [
+   "concept:never_stuck",
+   "concept:false_emergency"
+  ]
+ },
+ {
+  "id": "people_join_and_leave_out_of_sight",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "Sim fix: people and cars join and leave the scene where no camera can see it",
+  "body": "On the whole-city maps traffic only lives in a bubble around me. People were being created and removed inside camera range — a pedestrian popping into existence at a corner I was looking at is a fault of the stage, and it teaches me nothing true. Nobody is created or removed within 115 m of me now; someone whose walk ends in view walks on and leaves out of sight. The watcher reports any pop-in / pop-out it sees.",
+  "code": [
+   "sim/world.py: STAGE_M, _step_peds",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_fidelity",
+   "concept:pedestrians"
+  ]
+ },
+ {
+  "id": "kerb_gives_the_bus_its_corner",
+  "date": "2026-12-19",
+  "confidence": 0.75,
+  "title": "Sim fix: someone at the kerb steps back for a bus that has to round their corner",
+  "body": "A truck and a pedestrian stood each other off for 82 s on the designed city: the truck's body had to sweep the corner where the person was waiting for their light, the truck would not drive over them and the person would not move. People on the pavement now step back from the path of a turning bus or truck and come back when it has gone by; someone in the road it still waits for. A long vehicle also takes a turn it fits when the road gives it the choice, and none starts out in a lane it could only leave over a kerb.",
+  "code": [
+   "sim/world.py: _ask_room, _gives_room, _long_fits, _in_sweep",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim",
+   "family:pedestrian"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:never_stuck"
+  ]
+ },
+ {
+  "id": "a_city_i_can_check_myself",
+  "date": "2026-12-19",
+  "confidence": 0.7,
+  "title": "A designed city makes every fault attributable",
+  "body": "On the imported Charlotte map a strange stop or a strange crash could be the map (a broken junction, a lane that ends in a kerb), the traffic, or me — and the owner was the one finding out which. 'Queen City' is a city I laid out myself with the hard parts on purpose: stacked interchanges, ramps, one-way grids, bridges, crossings with and without lights, people, bikes, buses. Because its geometry is known to be sound, what goes wrong there is the traffic rules of the sim or my driving, and each can be rebuilt by hand in a test. Rules for those tests: switch the traffic bubble off (or hand-placed traffic is cleaned away), and prove every new rule with a control run in which the old behaviour fails.",
+  "code": [
+   "sim/maps/queen_city.py",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "the_paint_is_not_its_box",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "A crosswalk is the paint on the road, not the box drawn round it",
+  "body": "On Charlotte (rush hour, clear, seed 9200, t=105 s) I broke the crosswalk rule: I drove over a slanted crossing while someone on it, who had turned round, was walking back towards my path. I had been judging 'am I on the crossing yet' against the upright box round its outline; at a slanted crossing that box starts about 5 m before the paint, so I believed I was already on it and had to clear it. I now test against the real outline, edge by edge. Checked with a slanted crossing built by hand: I stop before the paint for someone walking into my way, drive on in the control that uses the box, and am not held by someone walking away. The same drive, replayed, has no crosswalk violation.",
+  "code": [
+   "planner/ego.py: _index_crosswalks, _cw_edges, _make_option",
+   "tests/test_pulling_away.py"
+  ],
+  "families": [
+   "family:pedestrian",
+   "osm"
+  ],
+  "concepts": [
+   "concept:yield_ped",
+   "concept:pedestrians",
+   "concept:intersection"
+  ]
+ },
+ {
+  "id": "a_crawl_is_not_a_stop",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "A crawl is not a stop at a stop sign",
+  "body": "Replaying that same Charlotte drive showed a second fault 10 s earlier: 'rolled through the stop sign (Innovate Lane)'. Creeping up behind a queue my slowest speed near the line was 0.17 m/s, and I counted anything under 0.2 m/s as having stopped. The law monitor asks for under 0.1 m/s. I now count a stop only below 0.05 m/s within 4 m of the line. A unit test holds me at a crawl and checks that it is not taken for the stop.",
+  "code": [
+   "planner/ego.py: _sign_wait",
+   "laws/engine.py: STOP_SIGN_WINDOW_M",
+   "tests/test_pulling_away.py"
+  ],
+  "families": [
+   "osm"
+  ],
+  "concepts": [
+   "concept:intersection",
+   "concept:yield"
+  ]
+ },
+ {
+  "id": "the_watcher_asks_who_is_really_in_the_way",
+  "date": "2026-12-19",
+  "confidence": 0.7,
+  "title": "Watcher: people on the pavement and traffic going the other way are no reason to stand in the road",
+  "body": "My watcher let a 25-second stop at a flashing yellow arrow pass because 'a person was 2 m ahead' — two people waiting on the pavement. It now accepts a person as a reason only if they are in the road, walking towards my path, or within my width plus 0.8 m; and a vehicle on another heading only at a junction or when its line actually crosses my path within 30 m. This makes the watcher stricter with me, never more lenient.",
+  "code": [
+   "eval/overseer.py: _stand_reason",
+   "tests/test_overseer.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:never_stuck",
+   "concept:freeze"
+  ]
+ },
+ {
+  "id": "lanes_keep_their_order_where_roads_join",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "Map fix: where roads merge or fork the lanes keep their left-to-right order",
+  "body": "Other cars kept running into each other on the imported Charlotte map at freeway merges. Cause: the importer wired every lane to the 'nearest' lane of the road it joins, measured between lane ends that lie up to 100 m apart on converging roads — a ramp on the right was wired to the left lane of the freeway, straight across the other three. I counted them: 94 such needless crossings of straight-through paths on Charlotte (69 on freeways), 0 on the city I designed. Merging and forking roads are now ordered left to right across their approach and wired in that order, lanes sharing only at the seam between two roads. Charlotte: 94 -> 3 (the three left are lane ends that overlap at the gore, not wrong order). The designed city came out byte-for-byte identical, so its results stand.",
+  "code": [
+   "sim/maps/osm.py: _keep_order, _lane_links",
+   "tests/test_osm.py"
+  ],
+  "families": [
+   "osm",
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "geometry_no_one_can_drive",
+  "date": "2026-12-19",
+  "confidence": 0.75,
+  "title": "Map fix: count the geometry nobody can drive, then fix its cause in the importer",
+  "body": "After the lane-order fix Charlotte still had 2 collisions between other cars and 9 jams in four 3-minute drives. Each traced to geometry no driver could use, so I measured the whole map instead of fixing spots: 20 places where a lane runs nose-to-nose along another (the two halves of a divided road drawn closer together than they are wide), 34 turn paths with a hairpin under 3 m radius (a 'left' between two roads meeting in a narrow V), 48 street corners under 6 m radius (a truck's tail swings into the oncoming lane). Three general rules in the importer: overlapping carriageways are moved apart also when they face each other; a hooked turn path is dropped where its lane has another way out and the lane it leads to another way in; corners inside a street are eased until the inside lane is an 8 m curve. Counts after: 20 -> 7, 34 hooked paths removed, 48 -> 1. Charlotte sweep (seed 9200, rush hour and merge, clear and rain, 3 min each): 0 crashes; one long wait at a stop sign on a two-way main road with no gap at all (traffic density, not a deadlock). The designed city has none of the three and is unchanged byte for byte.",
+  "code": [
+   "sim/maps/osm.py: _separate, _hooked, _ease, _connect",
+   "tests/test_osm.py"
+  ],
+  "families": [
+   "osm",
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "pulling_out_behind_what_may_stop",
+  "date": "2026-12-19",
+  "confidence": 0.75,
+  "title": "Sim fix: nobody pulls out from close behind crawling traffic that may stop",
+  "body": "One Charlotte jam was a sim driver, not the map: a car pulled out 5 m behind a bus at walking pace, the bus stopped behind a left-turner, and the car stood for over a minute with its nose 0.6 m from the corner of the bus, half in each lane, blocking both. A car cannot steer on from a standstill, nor back. I rebuilt it by hand on the designed city: 2 of 5 set-ups wedged for 40 s and more. Sim drivers now pull out only with room to finish if the one ahead stops firmly (3 m/s^2); at road speed that asks nothing extra. After: 0 s wedged in all five, and with road to spare the car still pulls out and goes by.",
+  "code": [
+   "sim/world.py: _room_to_pull_out, PULL_OUT_LEAD_B",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_fidelity",
+   "concept:lane_change",
+   "concept:never_stuck"
+  ]
+ },
+ {
+  "id": "drive_by_the_one_that_asks_more",
+  "date": "2026-12-19",
+  "confidence": 0.8,
+  "title": "Sim fix: half-way through a lane change a driver watches whichever vehicle asks more of it",
+  "body": "A designed-city sweep that had been clean twice showed a pile-up between other cars (merge, rain, seed 9105): a truck moved over towards a car broken down 52 m ahead in that lane and kept 16 m/s, because half-way through a lane change the sim took 'what is ahead' to be the nearer of two vehicles — the car keeping pace in the lane it was leaving. It braked at 20 m on a wet road and hit at 12.5 m/s; two more ran into the wreck. The bug had always been there. Now the driver goes by the one that asks for more braking, and no driver chooses a lane where more than 2.5 m/s^2 of braking (less in the wet) is needed at once. Hand-built test on a wet road: the truck stops with room; with the old rule it drives into the breakdown.",
+  "code": [
+   "sim/world.py: _asks_more, _npc_lead, _lc_brake_ok",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim",
+   "weather"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:lane_change",
+   "concept:weather"
+  ]
+ },
+ {
+  "id": "a_clean_sweep_is_a_sample",
+  "date": "2026-12-19",
+  "confidence": 0.7,
+  "title": "A clean sweep is a sample, not a proof — when my driving changes, so does the traffic I meet",
+  "body": "The same six designed-city drives were clean, then showed three collisions between other cars, with no change to the rule that caused them. What changed was me: after the bend and stall fixes I covered up to three times the distance in the merge drives, so I met a different stretch of freeway and a broken-down car I had never reached. A fixed set of seeds only shows the situations my current driving leads to. After changes I also run seeds I have never used. Designed city, seeds 9100 and held-out 9300 (normal, rush hour, merge; clear and rain; 4 min each): nothing flagged. Safety battery: 5 of 980, the same five the oracle brake also crashes.",
+  "code": [
+   "eval/oversee.py",
+   "eval/scenarios.py"
+  ],
+  "families": [
+   "family:sim",
+   "family:stress"
+  ],
+  "concepts": [
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "standing_still_is_evidence",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "People standing at a corner on my green are waiting, not about to step off — I watch, then plan on what they are doing",
+  "body": "Designed city, rush hour, seed 9302: turning right on a green light, I stopped 9 s short of the turn for four people standing at the corner. They were waiting for the other light, at the end of a crossing that was open to them too. Then I crept through as the light went red, and my tail was still on their crossing when they got WALK: four crosswalk-law flags. Three things kept me there: (1) my prediction kept a 'steps off now' hypothesis for each of them, (2) the safety bubble round each person kept growing with time even though they had not moved, and (3) a 'keep 2.3 m away' comfort cost scored standing still above walking pace past them. Now I count from the first frame I see someone standing at an open crossing. After a whole gap offer (4 s) without them using it, I drop the step-off hypothesis for that crossing, stop growing their bubble, and leave them out of the comfort cost. I still keep a speed at which I can stop if one of them moves, and the moment anyone moves, all of it comes back. Hand-built test: past the corner at walking pace on green, no stop, round in under 15 s (the old way stood there over 3 s). If one of them steps off 12 m or 3 m before I reach the line, I still give way, with no contact and no violation. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "planner/ego.py: _not_crossing_here, _declined, _poised, _is_settled, _settled",
+   "tests/test_waiting_at_the_corner.py"
+  ],
+  "families": [
+   "family:pedestrian",
+   "osm"
+  ],
+  "concepts": [
+   "concept:yield_ped",
+   "concept:pedestrians",
+   "concept:never_stuck",
+   "concept:freeze"
+  ]
+ },
+ {
+  "id": "give_way_where_the_paths_meet",
+  "date": "2026-12-21",
+  "confidence": 0.75,
+  "title": "Sim fix: on a long slip road a driver gives way where it meets the main road, not at a line 40 m back",
+  "body": "Sim drivers on a slip road under a yield sign stood at the line until there was a gap at the far end of the slip road, 40 m away. In slow traffic that gap never came. Now the giving way is done where the paths meet. A gap is taken only if the next driver on the main road could fall in behind without braking harder than 2 m/s^2. Hand-built on Charlotte: in a crawling stream the car leaves the line at once and joins with no contact; the old rule never leaves the line. In 5–12 m/s traffic it joins in 23–29 s, and the hardest braking it causes is -1.4 to -3.6 m/s^2.",
+  "code": [
+   "sim/world.py: give_way, GIVE_WAY_AT_LINE_M, cross_eta(join), _falls_in, _time_to",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim",
+   "osm"
+  ],
+  "concepts": [
+   "concept:sim_fidelity",
+   "concept:yield",
+   "concept:merge"
+  ]
+ },
+ {
+  "id": "lanes_on_one_strip",
+  "date": "2026-12-21",
+  "confidence": 0.75,
+  "title": "Map fix: a turn path must not lie on top of another approach lane",
+  "body": "The slip-road crash first looked like a driving fault, but it was the map: on Charlotte, 22 turn paths ran on top of another road's approach lane for 3 m or more, so cars waiting there touched at a standstill. The importer now checks this right after building the connections. It moves the start of the turn back along its own road (up to 25 m from the road's end) and rebuilds only the cheap early stages. Charlotte: 22 -> 17 (5 road ends set back 8–21 m); the rest are stub lanes too short to move. The designed city has none.",
+  "code": [
+   "sim/maps/osm.py: _on_one_strip, _SetBack, STRIP_KEEP, build_osm",
+   "tests/test_osm.py"
+  ],
+  "families": [
+   "osm",
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "look_where_paths_close_up",
+  "date": "2026-12-21",
+  "confidence": 0.7,
+  "title": "Sim fix: drivers sort out a merge where the lanes close up, and look as far ahead as they would really see",
+  "body": "Two Charlotte crashes between other cars. (1) A ramp car and a main-lane car reached a 68 m taper side by side, because each looked for the other only near where the two paths end. The look-ahead is now measured to where the paths close up. (2) A car came off a turn at 10 m/s into a bus standing beyond the two short road pieces its route covered. Routes now cover the distance the driver looks ahead. Both have hand-built tests with controls.",
+  "code": [
+   "sim/world.py: _merge_leader, _merge_close, _ensure_route(ahead)",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim",
+   "osm"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:merge"
+  ]
+ },
+ {
+  "id": "not_beside_a_turning_truck",
+  "date": "2026-12-21",
+  "confidence": 0.75,
+  "title": "Sim fix: a car does not draw level with a truck going round the other lane of a double turn",
+  "body": "Designed city, rush hour in the rain, seed 9303: a car caught up a truck in a double left and stopped 40 cm from its flank. The truck's body lies on the chord between its axles and cuts in towards the inside lane the further round it goes. The car could not move on without its tail swinging into the truck, and the truck could not move on without sweeping over the car. They stood there for the rest of the run, and six queues behind them were reported as a deadlock. Letting the car 'edge past' was wrong: measured, its body would really touch. Now a car or bike in a double turn keeps behind the tail of a bus or truck in the other lane. Hand-built test: the old rule comes within 6 cm, the new one keeps 1.3 m, and both get round in the same time. The 9303 drive is now clean. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: _twin_turns, _behind_long_turner, _npc_lead",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:never_stuck",
+   "concept:intersection"
+  ]
+ },
+ {
+  "id": "a_long_crossing_has_two_ends",
+  "date": "2026-12-21",
+  "confidence": 0.75,
+  "title": "Sim fix: someone at the end of a long crossing does not step off in front of a bus reaching their end",
+  "body": "Charlotte, merge/clear 9202: a bus at 13 m/s hit a person on an unmarked crossing 15.5 m long. Simulated people judged 'is a vehicle driving over the crossing' sideways from the crossing's middle. The bus lane met the crossing 5 m from its middle, near the person's end, so the bus counted as passing beside it, and the person stepped off when it was 8 m away. The check now measures the whole length of the crossing. A unit test with that geometry fails on the old code and passes now. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: _ped_crosswalk_safe",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:pedestrian",
+   "family:sim",
+   "osm"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:pedestrians"
+  ]
+ },
+ {
+  "id": "settled_only_at_the_kerb",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "Only people at the kerb can count as 'just waiting': someone standing still in my lane is never settled",
+  "body": "Right after I learned to stop treating people waiting at a corner as about to cross, the safety battery went from 5 to 6 crashes out of 980. The new crash was jaywalker_group seed 102: two people stood still in my lane, I treated them as waiting, and I drove into one (the oracle brake avoids it). Standing still is evidence only where standing still is normal. Now the 'settled' rule is used only for someone who is off every drive lane and turn path. A hand-built test has a control: without the restriction, the car hits them. Battery back to 5/980, all five ones the oracle brake also crashes. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "planner/ego.py: _in_roadway, _is_settled",
+   "tests/test_waiting_at_the_corner.py"
+  ],
+  "families": [
+   "family:pedestrian"
+  ],
+  "concepts": [
+   "concept:yield_ped",
+   "concept:pedestrians",
+   "concept:safety"
+  ]
+ },
+ {
+  "id": "turning_truck_sweeps_its_side",
+  "date": "2026-12-21",
+  "confidence": 0.75,
+  "title": "Sim fix: a turning truck watches its whole body, not just its bumper — and the car in the way backs up a little",
+  "body": "Charlotte, rush hour in the rain, 9201: a truck going round a corner swept its side over a truck whose nose stuck into the corner. It only looked ahead of its own bumper. Now a long vehicle on a turn looks for anything standing in the area its body will sweep, and stops short of it. That stop alone just made a stand-off: the truck waits for the car, the car waits for the truck. So a driver standing in a turning bus's or truck's sweep, being waited for, backs up slowly (at most 3 m, only if nobody is close behind) until the sweep clears. Hand-built tests with controls for both. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: _sweep_hit, _standing_in_sweep, _backs_for, BACK_V, BACK_MAX",
+   "sim/agents.py: held_id, backed",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim",
+   "osm"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:never_stuck",
+   "concept:intersection"
+  ]
+ },
+ {
+  "id": "standing_at_its_line_is_not_held_up",
+  "date": "2026-12-21",
+  "confidence": 0.75,
+  "title": "Sim fix: someone with right of way standing at their own line is about to go; someone pulling away picks up speed",
+  "body": "Charlotte, 9201/9202: two trucks waited for the same gap. Sim drivers treated anyone standing still for over 4 s as 'held up, not coming', so the truck at the stop sign pulled out in front of the one with right of way. Rule 1: someone standing at their own line, not waiting for me, is about to go. That rule alone produced an 8-car deadlock (Charlotte rush hour, 9200). When the priority car began to roll at under 1 m/s, the others took it for 12 s away and all went together. Rule 2: an arrival time allows for picking up speed (1.2 m/s^2 to the speed limit), never more than at a constant speed. Same drive afterwards: clean. Tests with controls for both. Only the sim's drivers know routes; the brain still judges from what it sees. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: cross_eta, ETA_ACC, _eta_picking_up",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim",
+   "osm"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:yield",
+   "concept:intersection",
+   "concept:never_stuck"
+  ]
+ },
+ {
+  "id": "spawn_room_by_length",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "Sim fix: nobody is created inside a bus",
+  "body": "Designed city, rush hour, 9102: a bus was created 11 m from another bus's middle, overlapping it, and the overseer reported a collision. The free-spot check kept 11 m whatever stood there. It now keeps half the other vehicle's length, plus half the longest new vehicle, plus 2.5 m. Re-run of 9102: clean. Unit test: next to a bus at 12 m the spot is not free; next to a car it is. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: _spot_free",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "edge_away_when_the_body_clears",
+  "date": "2026-12-21",
+  "confidence": 0.7,
+  "title": "Sim fix: a car 20 cm from a standing truck edges away if its own body, driven on, really clears it",
+  "body": "Designed city, rush hour, 9102: a car turning right and a truck turning left stopped 20 cm apart at one corner. The car kept its usual 35 cm room and stood; the truck could not move without sweeping over the car; both stood for good. Measured pose by pose along the car's own path, its body cleared the truck with 0.1–0.2 m to spare. A sim driver now edges on at up to 2.5 m/s past a vehicle that has stood still for over 1 s, if that exact check passes (with 0.1 m to spare). Where the body would touch (the double-turn case), it still stays put. Hand-built test: both get round with no contact; the control stands there for good. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: _clears, SQUEEZE_V, _npc_lead",
+   "sim/agents.py: squeeze_t",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:never_stuck"
+  ]
+ },
+ {
+  "id": "look_even_on_walk",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "Sim fix: people look before stepping off, even on WALK",
+  "body": "Charlotte, merge in the rain, 9203: a truck went on the yellow at 11 m/s. The light turned red, WALK came on 0.8 s later for the crossing it was heading for, and the person waiting there stepped off with it 5 m away. Simulated people on a signalled crossing stepped off the moment WALK came on, without looking. Now, on WALK, they still wait while something is driving over the crossing or too close to stop for them (the same look as at an unmarked crossing, with the most patient threshold). Hand-built test at that junction: they wait for the truck and go at once with nobody coming; the control (no look) steps off into it. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: gate_cw (signal), _ped_crosswalk_safe",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:pedestrian",
+   "family:sim",
+   "osm"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:pedestrians"
+  ]
+ },
+ {
+  "id": "who_is_in_the_junction_goes_first",
+  "date": "2026-12-21",
+  "confidence": 0.75,
+  "title": "Sim fix: once you are inside the junction, whoever stands at their line is waiting for you",
+  "body": "Charlotte, merge, 9202: a car half-way along a 49 m slip road under a stop sign, and a car at the line of the yield-controlled turn it crosses, each waited for the other for over a minute. The rule that someone standing at their own line is about to go (standing_at_its_line_is_not_held_up) was applied even by a driver already on its turn path. Now it applies only to drivers still at or before their own line. That car now gets through in 69 s instead of 136 s, and the merge-run deadlocks went from 5 to 0. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: cross_eta"
+  ],
+  "families": [
+   "family:sim",
+   "osm"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:yield",
+   "concept:never_stuck"
+  ]
+ },
+ {
+  "id": "never_into_a_lane_that_leaves_the_route",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "A lane change I merely like never takes me into a lane that splits off before I could get back",
+  "body": "Designed city, merge in the rain, 9305: on the interstate a car ahead braked hard. Away from it, then 'keep right except to pass', I moved right into an exit-only lane 100 m before the split, could not get back, and was carried off the route (a missed turn). The route check for discretionary lane changes was skipped when the car ahead was erratic, or when it counted as 'blocking' (on the freeway anything slowed below 45 % of the limit did, still at 12 m/s). Now no lane change I merely like goes into a lane the route would need me out of sooner than I could manage (urgency > 0.6). Only something standing in my lane, or the driver's request, moves me there; a slow car I follow. Hand-built test on that stretch: I stay in the route lane behind a car holding 11 m/s on a 29 m/s road; the control (not judging how soon I would need to be back) moves into the exit lane. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "planner/ego.py: back_urg check in the candidate loop",
+   "tests/test_route_lane_keep.py"
+  ],
+  "families": [
+   "family:highway",
+   "osm"
+  ],
+  "concepts": [
+   "concept:route",
+   "concept:lane_change",
+   "concept:missed_turn"
+  ]
+ },
+ {
+  "id": "room_behind_a_new_car",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "Sim fix: nobody appears just in front of a car coming up fast",
+  "body": "Designed city, merge in the rain, 9305: a car appeared at 13 m/s on a freeway lane 17 m in front of one doing 28 m/s, and they collided. The spawner looked at the room ahead of a new vehicle, not behind. Now a vehicle only appears where whoever is coming up behind it, in that lane or the lanes leading into it, can fall in behind braking at most 2.5 m/s^2. Unit test: not in front of a car 25 m back at 28 m/s; fine in front of one at the same speed. Re-run of 9305: clean. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: _room_behind, SPAWN_BRAKE"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:sim_fidelity"
+  ]
+ },
+ {
+  "id": "everyone_backs_up_a_little",
+  "date": "2026-12-21",
+  "confidence": 0.75,
+  "title": "Sim fix: when the car in a bus's swing backs up, the car close behind it backs up too",
+  "body": "Designed city, merge, 9304: a bus pulled out from a stop sign to turn left; a car on the main street, slowing to turn right into the same corner, stopped with its nose where the bus's body had to pass. Backing up (turning_truck_sweeps_its_side) got it 1.1 m, then stopped: another car stood 1.8 m behind it. Three queues stood for a minute and more (a deadlock cycle). Now a driver who cannot back up because of someone close behind asks them, and they back up too if they have room. Hand-built test: everyone gets round with no contact; the control (nobody asked) stays stuck. A 'stop short of a bus's swing' rule was tried as well; it made no measurable difference to these scenes, so it was dropped to save the compute. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "sim/world.py: _backs_for, _back_step, _back_asks",
+   "tests/test_sim_stage.py"
+  ],
+  "families": [
+   "family:sim"
+  ],
+  "concepts": [
+   "concept:sim_bug",
+   "concept:never_stuck"
+  ]
+ },
+ {
+  "id": "say_what_you_wait_for",
+  "date": "2026-12-21",
+  "confidence": 0.7,
+  "title": "When I hold at a stop sign or for oncoming traffic, I say so — not 'Pulling away'",
+  "body": "Designed city 9103 and Charlotte 9201, rush hour in the rain: the watcher reported me frozen for 12.6 s. I was correctly waiting at a stop sign / for a gap in oncoming traffic before a left turn, but the plan was 'edge up to the waiting point and hold', and the label fell through to 'Pulling away'. Now it reads 'Waiting: <what for>'. Only the words changed: the stall clock runs exactly as before. The same two drives went exactly the same distance, without the false freeze. Verified 2026-12-21: 402 tests pass; safety battery 5/980, all five ones the oracle brake also crashes; designed-city sweeps (seeds 9100 and held-out 9300, normal/rush hour/merge, clear/rain, 4 min each) flag nothing; Charlotte sweep (9200, rush hour/merge, clear/rain, 3 min) has 0 crashes.",
+  "code": [
+   "planner/ego.py: _explain, _edge_hold_t"
+  ],
+  "families": [
+   "family:explain"
+  ],
+  "concepts": [
+   "concept:explain",
+   "concept:never_stuck"
+  ]
+ },
+ {
+  "id": "real_crash_replay",
+  "date": "2026-12-21",
+  "confidence": 0.85,
+  "title": "Replaying 2573 real US crashes (NHTSA CISS) from the cars' own recorders",
+  "body": "eval/real_crashes.py maps each CISS crash's critical event to one of our scenarios and sets our speed, the other vehicle's speed and braking, and the moment the threat showed from the event data recorders. The naive human driver crashes in 583 of them. The brain went from 9 crashes to 2, and both remaining ones (an oncoming car over the centre line, 27360 and 30581) also crash for the oracle driver. Run: uv run python -m eval.real_crashes run --per 10000 -j 5. Verified 2026-12-21: 408 tests pass; battery 6/980 (all oracle-also-crash); real replay 2/2573.",
+  "code": [
+   "eval/real_crashes.py",
+   "eval/real_crash_cases.json",
+   "tests/test_real_crash_cases.py"
+  ],
+  "families": [
+   "family:real_data"
+  ],
+  "concepts": [
+   "concept:safety",
+   "concept:real_crashes"
+  ]
+ },
+ {
+  "id": "seeing_it_is_an_animal",
+  "date": "2026-12-21",
+  "confidence": 0.85,
+  "title": "The brain must be able to see that something is an animal: the deer rules never fired because the tag was dropped",
+  "body": "The rules for animals (brake, don't hop lanes) never ran on the interstate deer cases: the animal tag was passed for people but dropped for scripted road users, so the deer looked like a fast pedestrian. What something looks like is fair for a camera to know (not where it will go). With the tag kept, 6 real deer crashes at 25-31 m/s turned into misses. Test control: hide the tag and 28260 is hit again. Verified 2026-12-21: 408 tests pass; battery 6/980 (all oracle-also-crash); real replay 2/2573.",
+  "code": [
+   "sim/world.py: _observe_actor, SEEN_FLAGS",
+   "tests/test_real_crash_cases.py"
+  ],
+  "families": [
+   "family:animal",
+   "family:real_data"
+  ],
+  "concepts": [
+   "concept:blind_brain",
+   "concept:animals"
+  ]
+ },
+ {
+  "id": "deer_brake_in_lane",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "With a moving animal ahead: no lane change, brake in the lane, only edge away inside it",
+  "body": "CISS 28260: the moment a deer showed 53 m ahead at 28 m/s, the brain started a 'faster lane' change left, the deer went left too, and it flip-flopped between brake, hold and accelerate. Now: no lane change starts while a moving animal is within stopping reach ahead; in an emergency the brain prefers the hardest braking option when someone on foot, on a bike or an animal is ahead; and for an animal it may edge away inside its own lane but not swerve across. I also tried allowing swerves the prediction calls fully clear: the real deer then ran into the 'clear' lane in 5 of 6 cases. Cost: the battery's deer_group seed 104 (a herd from one side) now ends with a deer walking into the side of the nearly stopped car at about 1 m/s. The oracle also crashes there. Verified 2026-12-21: 408 tests pass; battery 6/980 (all oracle-also-crash); real replay 2/2573.",
+  "code": [
+   "planner/ego.py: beast_ahead, VRU brakers, _evasive(clear_only)"
+  ],
+  "families": [
+   "family:animal"
+  ],
+  "concepts": [
+   "concept:emergency",
+   "concept:animals",
+   "concept:lane_change"
+  ]
+ },
+ {
+  "id": "own_steering_yaw",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "An in-lane nudge turns the car: model your own yaw or the tail swings into what you pass",
+  "body": "CISS 31226: a car stopped half in our lane at 35 m/s. We got past it with 0.4 m to spare, then a last 'nudge away' yawed the car 14 degrees and swung its rear quarter into it. The brain modelled the nudge as a pure sideways slide. Now _nudge_d follows the car's own steering limits (sideways at most 0.25 times v, settling over about 0.15 s) and turns the body with it. Test control: without the yaw it hits. Verified 2026-12-21: 408 tests pass; battery 6/980 (all oracle-also-crash); real replay 2/2573.",
+  "code": [
+   "planner/ego.py: _nudge_d, _evasive_nudge",
+   "tests/test_real_crash_cases.py"
+  ],
+  "families": [
+   "family:highway"
+  ],
+  "concepts": [
+   "concept:emergency",
+   "concept:vehicle_model"
+  ]
+ },
+ {
+  "id": "brain_sim_split",
+  "date": "2026-12-21",
+  "confidence": 0.9,
+  "title": "The brain and the simulation share no code: sensor frames in, driving commands out",
+  "body": "The brain (brain/, planner/, nav/, safety/, learn predictor, brain2 beliefs) imports nothing from the simulation (sim/, harness/, server/, eval/, laws/) and the simulation imports nothing from the brain. They are joined only by plain JSON: a hello with the map, then per tick a sensor frame (what the 4 cameras see, the lamps in view, the car's own state). The answer is a plan and driving commands. harness/link.py runs the brain in process or as its own program (python -m brain.service, FSD_BRAIN=process, the live demo's mode). The brain keeps its own copy of the map (brain/hdmap.py) and its own world model (brain/world.py). tests/test_separation.py checks imports both ways, that no project module is loaded by both programs, and that the separate-process brain drives exactly like the in-process one. After the split all 6 tick fingerprints, all 1966 battery runs and 412 tests came out unchanged. Tests that set a scene up in the sim must send the brain a frame of it (tests/brainview.py) instead of handing it sim objects.",
+  "code": [
+   "brain/driver.py",
+   "brain/service.py",
+   "brain/world.py",
+   "sim/bus.py",
+   "harness/link.py",
+   "harness/session.py",
+   "tests/test_separation.py",
+   "tests/brainview.py"
+  ],
+  "families": [
+   "family:architecture"
+  ],
+  "concepts": [
+   "concept:blind_brain",
+   "concept:separation"
+  ]
+ },
+ {
+  "id": "live_loop_never_ends",
+  "date": "2026-12-21",
+  "confidence": 0.85,
+  "title": "The live drive never ends: a failure or a stuck car restarts the drive, and the reason is written down",
+  "body": "server/app.py: if a sim step or the brain fails (for example the brain process dies), or the car makes no progress (15 m) for 300 s of sim time, the incident goes to runs/live_incidents.log and a fresh drive starts on the same map, traffic and weather with a new seed and the tour on. If it fails more than 3 times in 2 minutes it waits 10 s between tries. The first start retries every 10 s. Checked by killing the brain process mid-drive and pinning the car still: both recovered, and no old brain processes were left behind.",
+  "code": [
+   "server/app.py: _restart_drive, _check_progress, _log_incident"
+  ],
+  "families": [
+   "family:architecture"
+  ],
+  "concepts": [
+   "concept:live_demo"
+  ]
+ },
+ {
+  "id": "drive_better_not_mimic",
+  "date": "2026-12-21",
+  "confidence": 0.95,
+  "title": "The brain's goal is to drive like a good human with better instincts, not to copy the traffic around it",
+  "body": "Guiding principle (user, 2026-12-21). The brain learns to drive and think like an attentive human driver, with faster reactions (re-plans every 0.1 s, no 1-1.5 s perception-reaction delay) and constant attention, and drives normally, efficiently and safely. Real human data (Argoverse 2, NGSIM, TGSIM) is used to predict other road users and to give the simulation's own cars realistic behaviour (sim side). It is never a target for our car to copy: no speeding with the flow (target speed comes from the posted limit and sight distance only), no tailgating (fixed good-driver headways), no rolling stops, no late braking. Judge it on safety, efficiency, smoothness and legality, never on how much it resembles the traffic. Evidence of the benefit: on 2573 real crashes the naive human-reaction driver crashes 583 times, the brain about 2.",
+  "code": [
+   "planner/ego.py: PROFILES, v_des",
+   "learn/predictor.py",
+   "sim/calibration.py"
+  ],
+  "families": [
+   "family:architecture"
+  ],
+  "concepts": [
+   "concept:principles"
+  ]
+ },
+ {
+  "id": "swerve_needs_speed",
+  "date": "2026-12-21",
+  "confidence": 0.85,
+  "title": "Braking stalls a swerve: a car only moves sideways while it rolls forward",
+  "body": "CISS 27360 and 30581 (oncoming car drifting over the centre line, the last 2 real crashes the brain had). The brain started a swerve into the right lane, then braked flat out half-way across and stood on the line in front of the drifting car. Three faults. (1) Its model of its own lane change left out the cap on sideways speed (half the forward speed), so braking looked as if it still finished the move. (2) The fast-finish step re-timed the lane change every plan, restarting the S-curve from zero sideways speed each time, so the car never got across. (3) With every option a 'hit' on the padded circle bodies, the tie-break picked the hardest braking. Now: _cand_d follows the real steering limits; a move already quick enough is kept as it is; and if stopping half-way still ends in contact on the real bodies (_real_room) while rolling on keeps 0.3 m or more of room, it rolls on with the least speed that does. Both crashes are avoided. Counterfactual check: holding speed passed the drifting car with 3.1 m between the centre lines.",
+  "code": [
+   "planner/ego.py: _cand_d, _evasive (finish branch)"
+  ],
+  "families": [
+   "family:head_on",
+   "family:real_data"
+  ],
+  "concepts": [
+   "concept:emergency",
+   "concept:vehicle_model"
+  ]
+ },
+ {
+  "id": "own_body_turns_with_sideways_motion",
+  "date": "2026-12-21",
+  "confidence": 0.85,
+  "title": "Our body points the way it moves: at a crawl a sideways move turns the nose a long way",
+  "body": "Ladder L9 (chaos highway, seed 68004): creeping out at 1-1.5 m/s into a lane of 25 m/s traffic, our front corner was clipped by a car the plan had passing clear. At 1.4 m/s forward and 0.6 m/s sideways the car points 23 degrees off the lane, so the front corner is in the next lane well before the middle is. The brain drew its own body pointing straight down the lane. Now every candidate's heading includes our own yaw (atan of sideways over forward speed, the same rule the car moves by), measured along the option's own offset so a lane change is counted from the new lane. Replay: 0.6 m clear, no near-miss.",
+  "code": [
+   "planner/ego.py: _own_yaw"
+  ],
+  "families": [
+   "family:highway",
+   "family:lane_change"
+  ],
+  "concepts": [
+   "concept:vehicle_model",
+   "concept:lane_change"
+  ]
+ },
+ {
+  "id": "least_overlap_beats_stalling_on_the_line",
+  "date": "2026-12-21",
+  "confidence": 0.8,
+  "title": "When every escape overlaps the worst-case prediction, take the one that overlaps least rather than stop on the line",
+  "body": "With our own yaw modelled, the tail of a car swerving right swings left, so against a car drifting over the centre line (CISS 27864, 2402441) every way of finishing the swerve overlapped its worst-case drift a little, and the brain braked flat out and stood on the line, which is certain contact. Now, if stopping half-way still ends in contact on the real bodies, it takes the option with clearly the least overlap (0.5 m better than stopping, or 0.3 m clear), at the least speed among near-equals. All 4 real head-on crossover cases avoided; real-crash replay 0/2573.",
+  "code": [
+   "planner/ego.py: _evasive finish branch"
+  ],
+  "families": [
+   "family:head_on",
+   "family:real_data"
+  ],
+  "concepts": [
+   "concept:emergency"
+  ]
+ },
+ {
+  "id": "route_counts_chained_lane_changes",
+  "date": "2026-12-21",
+  "confidence": 0.9,
+  "title": "The router must see a run of lane changes: two lanes from the turn, the next lane over looks no better",
+  "body": "Queen City, snow, seed 9701: the route needed two changes to the right. From the far lane, the lane beside us also still needed a change, so a one-step comparison said 'no change wanted' until one lane away, and the referee's copy of the same code counted a ~1 km jump as a missed turn. Route.cost and wanted_lane_change now count several changes in a row one way (_over). This is fixed in the brain's router (nav/router.py) and, separately, in the referee's (sim/nav.py). Test: tests/test_route_lanes.py three-lane block. Replay: in the route lane about 300 m early, 0 missed.",
+  "code": [
+   "nav/router.py: _over",
+   "sim/nav.py: _over",
+   "tests/test_route_lanes.py"
+  ],
+  "families": [
+   "family:routing"
+  ],
+  "concepts": [
+   "concept:missed_turn",
+   "concept:lane_change"
+  ]
+ },
+ {
+  "id": "open_snow_merge_match_speed",
+  "date": "2026-12-21",
+  "confidence": 0.6,
+  "title": "Open: in snow rush hour a needed lane change is turned down for 100+ m - match the lane's speed or drop back first",
+  "body": "Queen City merge/snow seed 9704: our car was at about 6 m/s (its own lead was slowing) while the target lane moved at 8.4 m/s. On grip 0.27 the car behind needs about 25 m to shed that difference, and the gap gave 20 m, so the refusal is physically right. What a skilled driver does is match the lane's speed before moving over, or slow down to slot in behind a car. Gap seeking did not manage either before the room ran out. Do NOT fix by shrinking the gap.",
+  "code": [
+   "planner/ego.py: _gap_need, _seek_gap"
+  ],
+  "families": [
+   "family:routing",
+   "family:weather"
+  ],
+  "concepts": [
+   "concept:missed_turn",
+   "concept:open"
+  ]
+ }
+]
