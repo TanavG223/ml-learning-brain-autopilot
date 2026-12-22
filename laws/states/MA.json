@@ -1,0 +1,250 @@
+{
+  "state": "MA",
+  "name": "Massachusetts",
+  "code_name": "Massachusetts General Laws c. 89/90",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "M.G.L. c.89 §8",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section8"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "M.G.L. c.89 §8",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section8"
+    },
+    {
+      "field": "yellow",
+      "cite": "720 CMR 9.06(10)(c)",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/720-CMR-9-06"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "M.G.L. c.90 §17",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section17"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "MGL c.90 s.17",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section17"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "M.G.L. c.90 §17",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section17"
+    },
+    {
+      "field": "following_distance",
+      "cite": "720 CMR 9.06(7)",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/720-CMR-9-06"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "M.G.L. c.89 §11",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section11"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "M.G.L. c.90 §14; c.89 §2",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section14"
+    },
+    {
+      "field": "move_over",
+      "cite": "M.G.L. c.89 §7C",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section7C"
+    },
+    {
+      "field": "school_bus",
+      "cite": "M.G.L. c.90 §14",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section14"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "M.G.L. c.90 §13B(a),(d)",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section13B"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "M.G.L. c.90 §13B(a)",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section13B"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "M.G.L. c.89 §4B; §4",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section4B"
+    },
+    {
+      "field": "headlights",
+      "cite": "M.G.L. c.85 §15",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter85/Section15"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "M.G.L. c.89 §11",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section11"
+    },
+    {
+      "field": "general",
+      "cite": "M.G.L. c.89 §8",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section8"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Cities/towns and MassDOT may prohibit by rule and sign at any intersection; many signals are signed \"No Turn on Red\" (Wikipedia claims ~90%, unverified)"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "May turn left on red only from a one-way street onto another one-way street, after stopping, yielding to pedestrians/traffic; unless prohibited by sign."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "restrictive",
+    "notes": "While yellow is lit, waiting drivers shall not proceed and an approaching driver shall stop at the stop line unless so close that a stop cannot be made in safety (restrictive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 30,
+    "business_district": 30,
+    "rural_undivided_highway": 40,
+    "interstate_rural": 65,
+    "interstate_urban": 65,
+    "school_zone": 20,
+    "notes": "Prima facie unreasonable if over: 30 mph inside a thickly settled or business district (for 1/8 mile); 40 mph on other ways outside thickly settled/business district; 50 mph on a divided highway outside thickly settled/business district (1/4 mile); 20 mph in a school zone; 15 mph near a hawker/peddler vehicle with flashing amber. Posted limits (c.90 §18) override. Construction-zone fines doubled. | IIHS max posted limits. c.90 s.17: 30 in thickly settled/business district (presumption over 1/8 mile); 40 elsewhere outside (1/4 mile); school zone 20 where established by city/town under c.85 s.2. 'Reasonable and proper' basic rule. | note: Statutory 'prima facie' rather than absolute limits. | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "pedestrian on vehicle's half of traveled way, or within 10 ft of it from opposite half; applies to marked crosswalks only",
+    "unmarked_crosswalks_exist": false,
+    "notes": "\"yield the right of way, slowing down or stopping if need be\". Applies to crosswalks MARKED per DOH standards only. Verified."
+  },
+  "bicycle_passing": {
+    "min_ft": 4,
+    "may_cross_double_yellow_to_pass": true,
+    "notes": "only when safe and obeying speed limit (c.89 §2)"
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance"
+    ],
+    "slow_down_mph_below_limit": "change to a non-adjacent lane if safe, otherwise slow to a reasonable/safe speed (no mph figure)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "opposite-direction traffic on a divided highway (term 'divided highway' not defined in section)"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "required",
+    "left_lane_camping_ticketable": true,
+    "notes": "Interpretation: failing to use right lane when available is a violation of §4B; enforcement of left-lane use is discretionary."
+  },
+  "u_turn": {
+    "rule": null
+  },
+  "headlights": {
+    "wipers_on_rule": true,
+    "notes": null
+  },
+  "quirks": [
+    "Rotary: vehicle entering a rotary yields to vehicles already in it (c.89 §8).",
+    "Left on red only one-way to one-way; RTOR allowed unless a sign prohibits (many cities post no-turn-on-red).",
+    "Do not enter an intersection you cannot clear; 'a green light is no defense' (c.89 §9, fine up to $150).",
+    "Prima-facie (not absolute) speed limits, and posted limits under c.90 §18 override; 'thickly settled' is statutory (c.90 §1).",
+    "Vulnerable-user passing: 4 ft and may cross centerline; no right turn across a just-passed cyclist (c.90 §14).",
+    "Crosswalk yield duty only for MARKED crosswalks.",
+    "Following distance is regulatory (720 CMR 9.06(7)).",
+    "Not verified: U-turn rule, c.89 §4C, c.90 §18 local limits."
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "medium",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "headlights": "high"
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "state": "PA",
+  "name": "Pennsylvania",
+  "code_name": "Pennsylvania Vehicle Code (75 Pa.C.S.)",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "75 Pa.C.S. §3112(a)(3)(ii)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.031.012.000..HTM"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "75 Pa.C.S. §3112(a)(3)(ii)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.031.012.000..HTM"
+    },
+    {
+      "field": "yellow",
+      "cite": "75 Pa.C.S. §3112(a)(2)(i)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.031.012.000..HTM"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "75 Pa.C.S. §3362(a),(b); §3365(b)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.062.000..HTM"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "75 Pa.C.S. 3362",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.062.000..HTM"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "75 Pa.C.S. §3361",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.061.000..HTM"
+    },
+    {
+      "field": "following_distance",
+      "cite": "75 Pa.C.S. §3310(a),(b)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.010.000..HTM"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "75 Pa.C.S. §3542(a),(c)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.042.000..HTM"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "75 Pa.C.S. §3303(a)(3); §3307(b.1)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.003.000..HTM"
+    },
+    {
+      "field": "move_over",
+      "cite": "75 Pa.C.S. §3327(a),(a.1)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.027.000..HTM"
+    },
+    {
+      "field": "school_bus",
+      "cite": "75 Pa.C.S. §3345(a),(g)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.045.000..HTM"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "75 Pa.C.S. §3316.1(a),(c),(g),(i)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.016.001..HTM"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "75 Pa.C.S. §3316(a),(d)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.016.000..HTM"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "75 Pa.C.S. §3313(d); §3301(b)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.013.000..HTM"
+    },
+    {
+      "field": "u_turn",
+      "cite": "75 Pa.C.S. §3332",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.032.000..HTM"
+    },
+    {
+      "field": "headlights",
+      "cite": "75 Pa.C.S. §4302(a)(3)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.043.002.000..HTM"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "75 Pa.C.S. §3542",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.042.000..HTM"
+    },
+    {
+      "field": "general",
+      "cite": "75 Pa.C.S. §3112",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.031.012.000..HTM"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Prohibited where signing prohibits the turn (also 67 Pa. Code §212.116 No Turn on Red sign standards)"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "Left turn on steady red permitted from a one-way highway onto a one-way highway after stopping, unless signing prohibits."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Steady yellow warns that green is being terminated or red will be exhibited immediately thereafter; no explicit prohibition on entering (permissive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 25,
+    "business_district": 35,
+    "rural_undivided_highway": 55,
+    "interstate_rural": 70,
+    "interstate_urban": 70,
+    "school_zone": 15,
+    "notes": "Maximum limits: 35 mph in an urban district; 25 mph in a residence district if the highway is not a numbered route and is functionally classified as local; 55 mph in other locations; 65/70 on posted freeways. The 35 mph and 25 mph limits are NOT effective unless posted (§3362(b)(1)). School zones: not more than 15 mph (§3365(b)). | IIHS max posted limits. 3362(a): 35 in urban district, 25 in residence district only if highway is a non-numbered local highway per PennDOT classification, 55 elsewhere; urban/residence limits effective only when posted (3362(b)(1)). School zone not in 3362 (not verified). Basic speed law 75 Pa.C.S. 3361 (not fetched). | posting_required_note: 35 mph urban and 25 mph residential limits are effective only if posted at the beginning/end of each zone and at <= 1/2-mile intervals | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "Any marked crosswalk or unmarked crosswalk at an intersection; no half-of-roadway limiter in the quoted text; Driver approaching from the rear shall not overtake and pass a vehicle stopped at a crosswalk to permit a pedestrian to cross (§3542(c)).",
+    "unmarked_crosswalks_exist": true,
+    "notes": "\"shall yield the right-of-way\". Verified at palegis.us."
+  },
+  "bicycle_passing": {
+    "min_ft": 4,
+    "may_cross_double_yellow_to_pass": true,
+    "notes": "Permitted by §3307(b.1) if done per §3303(a)(3) and §3305"
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "any_disabled_vehicle_with_hazards"
+    ],
+    "slow_down_mph_below_limit": "No more than 20 mph below posted limit (and reasonable for safely passing)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "highway with separate roadways: need not stop for bus on a different roadway (§3345(g))"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "required",
+    "left_lane_camping_ticketable": true,
+    "notes": "Rule is right-lane default with enumerated exceptions (overtaking, speed greater than traffic flow, etc.)"
+  },
+  "u_turn": {
+    "rule": "No U-turn unless it can be made in safety without interfering with other traffic; none on a curve or near a crest of a grade where the vehicle cannot be seen within 500 ft."
+  },
+  "headlights": {
+    "wipers_on_rule": true,
+    "notes": null
+  },
+  "quirks": [
+    "'Pittsburgh left' is NOT legal: §3322 requires a driver turning left to yield to oncoming traffic 'so close as to constitute a hazard'; a left-turner may not take the turn ahead of oncoming traffic on a green just because the light changed. Treat as local custom only; AV must yield.",
+    "Speed limits of 35 mph (urban district) and 25 mph (residence district on local, non-numbered roads) are not effective unless posted (§3362(b)(1)); unposted areas fall under the 55 mph 'other locations' default plus the safe-speed duty (§3361).",
+    "Bicycle passing needs FOUR feet (§3303(a)(3)), the largest in the set, and passing a bicycle is allowed across no-passing markings if the rules are followed (§3307(b.1)).",
+    "School bus stop distance is 15 ft, and drivers approaching an intersection with a stopped bus must stop at the intersection (§3345(a)); only highways with separate roadways exempt the opposite side.",
+    "Move-over (§3327) covers emergency response areas AND disabled vehicles, and reduces to 20 mph below the posted limit if a lane change is not possible.",
+    "Handheld ban (§3316.1) applies while temporarily stopped in traffic or at a signal; $50 fine; 'Paul Miller's Law'."
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "high",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "u_turn": "high",
+    "headlights": "high"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "state": "MI",
+  "name": "Michigan",
+  "code_name": "Michigan Vehicle Code (MCL 257)",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "MCL 257.612(1)(c)(ii)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-612"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "MCL 257.612(1)(c)(ii)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-612"
+    },
+    {
+      "field": "yellow",
+      "cite": "MCL 257.612(1)(b)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-612"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "MCL 257.627(2),(9),(10),(6); 257.627a",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-627"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "MCL 257.627",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-627"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "MCL 257.627(1)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-627"
+    },
+    {
+      "field": "following_distance",
+      "cite": "MCL 257.643(1)-(2)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-643"
+    },
+    {
+      "field": "crosswalk",
+      "cite": null,
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "MCL 257.636(2),(3)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-636"
+    },
+    {
+      "field": "move_over",
+      "cite": "MCL 257.653a(1)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-653a"
+    },
+    {
+      "field": "school_bus",
+      "cite": "MCL 257.682(1),(2)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-682"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "MCL 257.602b(1),(3)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-602b"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "MCL 257.602b(2)(a),(3)(d)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-602b"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MCL 257.634(2),(3); 257.642(1)(b)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-634"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "MCL 257.612",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-612"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Prohibited by sign/signal/marking/other device (MCL 257.612(1)(c)(ii), (5))"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "After stopping, may turn left from a 1-way OR 2-way street into a 1-way roadway carrying traffic in the direction of the turn, unless prohibited by sign; yield to pedestrians/bicyclists and traffic. So Michigan allows two-way to one-way (verified). Also allowed from a two-way onto a one-way street."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "restrictive",
+    "notes": "Steady yellow: traffic shall stop before the crosswalk/limit line, but if stop cannot be made in safety may proceed cautiously through the intersection (restrictive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 25,
+    "business_district": 25,
+    "rural_undivided_highway": 55,
+    "interstate_rural": 70,
+    "interstate_urban": 70,
+    "school_zone": null,
+    "notes": "Statutory defaults 25 mph in business districts, public parks, residential subdivisions (interconnected, no through highways), zoned-residential local streets, and segments with 60+ access points per 1/2 mi (scaling to 45 mph at 30-39 points); 15 mph in mobile home parks; general limit 55 mph on trunk line and county highways (and gravel county roads) not otherwise fixed; 45 mph in work zones with lane closure. School zone: may be reduced up to 20 mph below normal, not below 25 mph, during session +-30 min. | IIHS max posted limits; trucks 65 on rural interstates; 75 on specified segments. 257.627(2): 25 business district, residential subdivisions and local residential streets, public parks; 15 mobile home parks; (9) 55 general limit on trunk line/county highways, gravel roads 55; freeway default max 70. School zone (257.627a) not verified. Basic speed law 257.627(1). | school_zone: 25 m | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute)"
+  },
+  "crosswalk": {
+    "yield_or_stop": null,
+    "lane_rule": null,
+    "unmarked_crosswalks_exist": null,
+    "notes": "No statewide Vehicle Code crosswalk-yield section found; the duty comes from the Michigan Uniform Traffic Code (R 28.1702) as adopted locally."
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": true,
+    "notes": "only if safe; applies to no-passing zones (257.640)"
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance"
+    ],
+    "slow_down_mph_below_limit": "10 mph below posted limit"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "raised intervening space / physical barrier / dividing section; center two-way left-turn lane is not a raised separation"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "required",
+    "left_lane_camping_ticketable": null,
+    "notes": "No explicit left-lane-camping offence found; 257.634(2) requires right lane on 2-lane-per-direction non-freeways."
+  },
+  "u_turn": {
+    "rule": null
+  },
+  "headlights": {
+    "wipers_on_rule": false,
+    "notes": "Wiper-trigger bills introduced but none confirmed enacted"
+  },
+  "quirks": [
+    "'Michigan left' / median U-turn crossovers (MDOT): left turns from main road are replaced by a U-turn crossover past the intersection, and left turns from side streets are right-turn-then-U-turn; design/signage governed, not a Vehicle Code rule. Not statutorily verified.",
+    "Left on red allowed from two-way to one-way (unlike GA/MA/AZ).",
+    "Yellow is restrictive: must stop if safely able.",
+    "Default 'general speed limit' 55 mph on unposted trunk line/county highways; 25 mph in business districts and residential subdivisions.",
+    "Move-over requires 10 mph below posted limit.",
+    "School bus divided exception needs RAISED separation; two-way left-turn lanes do not qualify.",
+    "Not verified: unsignalized crosswalk stop/yield statute, U-turn rule."
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "low",
+    "bicycle_passing": "high",
+    "move_over": "medium",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "headlights": "low"
+  }
+}

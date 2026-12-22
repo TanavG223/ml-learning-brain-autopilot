@@ -1,0 +1,262 @@
+{
+  "state": "TX",
+  "name": "Texas",
+  "code_name": "Texas Transportation Code",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "Tex. Transp. Code §544.007(d)(1),(f)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.544.htm#544.007"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Tex. Transp. Code §544.007(d)(2)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.544.htm#544.007"
+    },
+    {
+      "field": "yellow",
+      "cite": "Tex. Transp. Code §544.007(e)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.544.htm#544.007"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "Tex. Transp. Code §545.352(b); §545.353",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.352"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "Transp. Code 545.352",
+      "url": "https://texas.public.law/statutes/tex._transp._code_section_545.352"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "Transp. Code 545.356",
+      "url": "https://texas.public.law/statutes/tex._transp._code_section_545.356"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "Transp. Code 545.351",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "Tex. Transp. Code §545.351(a),(b),(c)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.351"
+    },
+    {
+      "field": "following_distance",
+      "cite": "Tex. Transp. Code §545.062(a),(b)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.062"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "Tex. Transp. Code §552.003(a),(c)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.552.htm#552.003"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "Tex. Transp. Code §545.053(a)(1); §545.054",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.053"
+    },
+    {
+      "field": "move_over",
+      "cite": "Tex. Transp. Code §545.157(a),(b)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.157"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Tex. Transp. Code §545.066(a),(b),(f)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.066"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "Tex. Transp. Code §545.425(b),(c)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.425"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "Tex. Transp. Code §545.4251(b),(c)",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.4251"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "Tex. Transp. Code §545.051(b); §544.011",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.051"
+    },
+    {
+      "field": "u_turn",
+      "cite": "Tex. Transp. Code §545.102; §545.103",
+      "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.102"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "Tex. Transp. Code §552.003",
+      "url": "https://texas.public.law/statutes/tex._transp._code_section_552.003"
+    },
+    {
+      "field": "general",
+      "cite": "Tex. Transp. Code §544.007",
+      "url": "https://texas.public.law/statutes/tex._transp._code_section_544.007"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Local authorities may prohibit by posted sign (§544.007(f))",
+      "Texas Transportation Commission, municipalities, and counties may prohibit by posting notice at the intersection"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "Left turn on steady red allowed only when both intersecting streets are one-way and a left turn is permissible, after stopping and yielding; local authority may prohibit by sign."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Steady yellow only warns that the green movement is being terminated or red is to be given; no statutory prohibition on entering (permissive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 30,
+    "business_district": 30,
+    "rural_undivided_highway": 70,
+    "interstate_rural": 75,
+    "interstate_urban": 75,
+    "school_zone": null,
+    "notes": "Prima facie limits (unless posted otherwise): 30 mph in an urban district on a street (15 mph in alley); 70 mph on state/US-numbered highways outside an urban district (including FM/RM roads); 60 mph on other highways outside an urban district. Commission may post up to 75 (85 on qualifying roads). School-zone limits are not set in the sections read (set by local authority/posting). | IIHS max posted limits; 80/85 on specified rural interstate segments. Urban district 30 (alley 15); outside urban district 70 on state/US numbered highways incl. FM roads, 60 on other highways; 15 on beaches. School zone limits set locally (no statewide default); not verified from 545.357. Basic speed rule 545.351. Cities may lower to no less than 25 on local two-lane roads, max 75 (545.356). | rural_undivided_note: 70 on state/US numbered highways outside urban district; 60 on non-numbered highways outside | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "assured clear distance — able to stop safely without collision"
+  },
+  "crosswalk": {
+    "yield_or_stop": "stop",
+    "lane_rule": "Pedestrian on the half of the roadway on which the vehicle is traveling, or approaching from the opposite half so closely as to be in danger; Operator approaching from the rear of a vehicle stopped at a crosswalk to let a pedestrian cross may not pass the stopped vehicle (§552.003(c)).",
+    "unmarked_crosswalks_exist": null,
+    "notes": "Current text: \"shall stop and yield the right-of-way\" (2013 compilations list yield; statute since amended). Applies when no signal in operation."
+  },
+  "bicycle_passing": {
+    "min_ft": null,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": "Not verified: §545.055 no-passing zone text read only to its first subsection."
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "tow",
+      "maintenance",
+      "utility",
+      "solid_waste"
+    ],
+    "slow_down_mph_below_limit": "20 mph below posted limit if posted >= 25; 5 mph if posted < 25"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "separate roadways (not merely a left-turn lane): need not stop for bus on different roadway; controlled-access highway loading-zone exception also in §545.066(b)(2)"
+  },
+  "handheld_phone_ban": false,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": true,
+    "notes": "Enforceable generally via §545.051(b); 'Left Lane for Passing Only' signs authorized by §544.011 (sign text prescribed). Whether a sign is required for citation is not verified."
+  },
+  "u_turn": {
+    "rule": "No statewide general U-turn prohibition besides: may not turn to reverse direction when approaching a curve or crest of grade where the vehicle is not visible within 500 ft; any turn must be made safely (§545.103). Local signs/ordinances govern other places."
+  },
+  "headlights": {
+    "wipers_on_rule": false,
+    "notes": "Trans. Code 547.302 uses visibility only"
+  },
+  "quirks": [
+    "Move-over (§545.157) numeric reduction: 20 mph below posted limit (posted >= 25) or 5 mph (posted < 25), or vacate lane when 2+ lanes; applies to tow trucks, utility, maintenance and solid-waste vehicles as well as emergency vehicles.",
+    "'Left Lane for Passing Only' signs are authorized by §544.011; slower-than-traffic vehicles must keep right under §545.051(b).",
+    "Unsignaled crosswalks require STOP and yield (§552.003), stricter than CA/NY/OH 'yield' wording.",
+    "Default 70 mph on numbered highways outside urban districts; 60 on other rural roads; urban district 30; posted limits up to 75, and 85 on qualifying highways.",
+    "No statewide handheld ban and no statewide numeric bicycle passing distance found; texting ban is statewide and preempts local texting rules; individual cities may have local handheld bans (not verified).",
+    "Right turn on red allowed unless posted; school-zone speed limits are posted rather than fixed by statute in the sections read.",
+    "Handheld phone ban only in: school crossing zones and school/passenger buses with minors (statewide); texting banned everywhere"
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "high",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "u_turn": "high",
+    "headlights": "medium"
+  }
+}

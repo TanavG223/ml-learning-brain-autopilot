@@ -1,0 +1,204 @@
+{
+  "state": "OR",
+  "name": "Oregon",
+  "code_name": "Oregon Revised Statutes, ch. 811",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "ORS §811.360(1)",
+      "url": "https://oregon.public.law/statutes/ors_811.360"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "ORS §811.360(1)",
+      "url": "https://oregon.public.law/statutes/ors_811.360"
+    },
+    {
+      "field": "yellow",
+      "cite": null,
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "ORS §811.028(1)",
+      "url": "https://oregon.public.law/statutes/ors_811.028"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "ORS §811.065",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "move_over",
+      "cite": "ORS 811.147",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": null,
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "ORS 811.315",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "ORS 811.260",
+      "url": "https://oregon.public.law/statutes/ors_811.260"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Prohibited where a sign prohibits"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "ORS 811.360(1)(b): may make a right or left turn into a one-way street in the direction of traffic (two-way to one-way allowed). Also allowed from a two-way onto a one-way street."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "restrictive",
+    "notes": "Soft restrictive (\"stop unless unsafe\"): Verified: ORS 811.260 - driver facing steady yellow shall stop at the stop line unless unable to stop safely, then may proceed cautiously."
+  },
+  "default_speed_limits_mph": {
+    "residential": null,
+    "business_district": null,
+    "rural_undivided_highway": null,
+    "interstate_rural": 65,
+    "interstate_urban": 55,
+    "school_zone": null,
+    "notes": "IIHS max posted limits only; 70 on specified segments; trucks 55; statutory defaults not verified. | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (UVC §11-310 wording; state section not read)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "stop",
+    "lane_rule": "Pedestrian in the driver's lane, an adjacent lane, the lane being turned into (and adjacent/6 ft rules when turning)",
+    "unmarked_crosswalks_exist": true,
+    "notes": "\"stop and remain stopped\". Unmarked crosswalk defined in ORS 801.220 (per secondary chart)."
+  },
+  "bicycle_passing": {
+    "min_ft": null,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": "'Safe distance' = enough to prevent contact if cyclist fell into lane; applies when speed under 35 mph"
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance",
+      "utility",
+      "any_disabled_vehicle_with_hazards"
+    ],
+    "slow_down_mph_below_limit": "5 mph below posted limit if unable to move over (AAA summary)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "Common rule: opposite-direction traffic on a divided highway need not stop; traffic behind the bus and (undivided) approaching must. State statute not individually verified."
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": null
+  },
+  "u_turn": {
+    "rule": null
+  },
+  "headlights": {
+    "wipers_on_rule": null,
+    "notes": null
+  },
+  "quirks": [
+    "Cyclists may treat stop signs and flashing reds as yield (ORS 811.260, 2020). (medium confidence)"
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "medium",
+    "yellow": "medium",
+    "default_speed_limits_mph": "medium",
+    "basic_speed_law": "low",
+    "following_distance": "low",
+    "crosswalk": "high",
+    "bicycle_passing": "medium",
+    "move_over": "medium",
+    "school_bus": "low",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "medium",
+    "headlights": "low"
+  }
+}

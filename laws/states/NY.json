@@ -1,0 +1,262 @@
+{
+  "state": "NY",
+  "name": "New York",
+  "code_name": "New York Vehicle and Traffic Law",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "VTL §1111(d)(2)(a)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1111"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "VTL §1111(d)(2)(b)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1111"
+    },
+    {
+      "field": "yellow",
+      "cite": "VTL §1111(b)(1)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1111"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "VTL §1180(b); §1620(a); §1643; §1642(a); NYC Traffic Rules 34 RCNY §4-06 (text not verified)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1180"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "VTL 1180",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1180"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "VTL 1642 / NYC 25 mph",
+      "url": "https://nysenate.gov/legislation/laws/VAT/1642"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "VTL §1180(a)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1180"
+    },
+    {
+      "field": "following_distance",
+      "cite": "VTL §1129(a),(b)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1129"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "VTL §1151(a),(c)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1151"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "VTL §1122-a",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1122-a"
+    },
+    {
+      "field": "move_over",
+      "cite": "VTL §1144-a(a),(b); §1180(e)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1144-a"
+    },
+    {
+      "field": "school_bus",
+      "cite": "VTL §1174(a)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1174"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "VTL §1225-c",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1225-c"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "VTL §1225-d(1)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1225-d"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "VTL §1120(b); §1128(a)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1120"
+    },
+    {
+      "field": "u_turn",
+      "cite": "VTL §1161",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/1161"
+    },
+    {
+      "field": "headlights",
+      "cite": "VTL §375(2)(a)",
+      "url": "https://www.nysenate.gov/legislation/laws/VAT/375"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "N.Y. VTL §1151",
+      "url": "https://newyork.public.law/laws/n.y._vehicle_and_traffic_law_section_1151"
+    },
+    {
+      "field": "general",
+      "cite": "N.Y. VTL §1111",
+      "url": "https://newyork.public.law/laws/n.y._vehicle_and_traffic_law_section_1111"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "New York City (any city of 1,000,000+): no right turn on red unless a sign permits it — the statewide permission in VTL §1111(d)(2) excludes such cities (NYC has not adopted a local law allowing it).",
+      "Prohibited where a sign prohibits the turn; never on a steady red arrow (VTL §1111(d)(3))."
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "Left turn on steady red permitted only from a one-way roadway onto a one-way roadway, after stopping, yielding to pedestrians and other traffic, unless a sign prohibits. Same 1M+ city exception as right on red."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Traffic facing a steady circular yellow 'may enter the intersection' but is warned the green is ending or red is imminent (explicitly permissive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": null,
+    "business_district": null,
+    "rural_undivided_highway": 55,
+    "interstate_rural": 65,
+    "interstate_urban": 65,
+    "school_zone": null,
+    "notes": "No statewide residential/business tier: unposted limit is 55 mph everywhere (VTL §1180(b)). NYC default 25 mph (NYC local law under VTL §1642; 34 RCNY §4-06 not read). Statewide statutory maximum is 55 mph on any road where no other limit is established (§1180(b)). Cities/villages may set limits by local law, not below 30 mph (§1643); NYC may set lower (not below 20 mph, §1642(a)). School-zone limits are set by posted signs and enforced during times on the sign or while beacons flash (§1180(c)); state minimum for school limits 15 mph. NYC default is 25 mph unless posted (NYC DOT/2014 law; the RCNY rule text itself was not fetched). No statewide statutory 25/30 mph residential default was found in the statute text. | IIHS max posted limits. State maximum 55 everywhere unless otherwise established (VTL 1180(b)); no urban/residential statutory tier. NYC default 25 mph by local law 2014 under VTL 1642 (NYC dot.gov, secondary). School zone: posted limit enforced under 1180(c); no statewide "
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "Pedestrian crossing within a crosswalk on the roadway upon which the vehicle is traveling; Driver approaching from the rear may not overtake and pass a vehicle stopped at a marked or unmarked intersection crosswalk to let a pedestrian cross (§1151(c)).",
+    "unmarked_crosswalks_exist": true,
+    "notes": "\"yield the right of way, slowing down or stopping if need be\". Verified. Unmarked crosswalks at intersections referenced in (c)."
+  },
+  "bicycle_passing": {
+    "min_ft": null,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": "No bicycle exception in VTL §1126 text read; not verified as permitted."
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance",
+      "utility"
+    ],
+    "slow_down_mph_below_limit": "change to a non-adjacent lane if safe, otherwise slow to a reasonable/safe speed (no mph figure)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": true,
+    "notes": "No divided-highway exception found in §1174(a) as read; NYS DMV manual not checked"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": true,
+    "notes": "Ticketable under §1120(b) only when impeding by traveling below normal speed outside the right lane"
+  },
+  "u_turn": {
+    "rule": "No U-turn on a curve or near crest of grade where not visible within 500 ft, and no U-turn within a school zone (posted S1-1 sign). Other U-turns governed by local rules and signs (NYC generally prohibits unless allowed; not verified)."
+  },
+  "headlights": {
+    "wipers_on_rule": true,
+    "notes": null
+  },
+  "quirks": [
+    "NYC (population >= 1M): the statewide right-on-red permission in VTL §1111(d)(2) does not apply, so assume NO turn on red in NYC unless a posted sign explicitly permits it; outside NYC right on red is legal unless signed against.",
+    "NYC default speed limit is 25 mph unless otherwise posted (NYC DOT; 2014 law). The state statutory limit with no posted limit is 55 mph (§1180(b)); cities/villages cannot set below 30 mph, NYC may go lower (§1642(a), minimum 20 mph except special traffic-calming cases).",
+    "No statewide 3-ft bicycle passing distance: only 'safe distance' (§1122-a). A conservative AV policy should still use >= 3 ft.",
+    "School bus statute §1174(a) as read has no divided-highway exception; stop for stopped buses with red lights from both directions.",
+    "U-turns are prohibited in school zones (§1161(b)).",
+    "Hand-held phone (§1225-c) and all portable electronic device use (§1225-d) banned for the driver.",
+    "New York City: default speed 25 mph unless posted; no right on red unless signed."
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "medium",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "u_turn": "high",
+    "headlights": "high"
+  }
+}

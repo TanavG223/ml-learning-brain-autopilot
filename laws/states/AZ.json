@@ -1,0 +1,246 @@
+{
+  "state": "AZ",
+  "name": "Arizona",
+  "code_name": "Arizona Revised Statutes Title 28",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "A.R.S. §28-645(A)(3)(b)",
+      "url": "https://www.azleg.gov/ars/28/00645.htm"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "A.R.S. §28-645(A)(3)(c)",
+      "url": "https://www.azleg.gov/ars/28/00645.htm"
+    },
+    {
+      "field": "yellow",
+      "cite": "A.R.S. §28-645(A)(2)(a)",
+      "url": "https://www.azleg.gov/ars/28/00645.htm"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "A.R.S. §28-701(B); §28-703",
+      "url": "https://www.azleg.gov/ars/28/00701.htm"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "ARS 28-701",
+      "url": "https://www.azleg.gov/ars/28/00701.htm"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "A.R.S. §28-701(A)",
+      "url": "https://www.azleg.gov/ars/28/00701.htm"
+    },
+    {
+      "field": "following_distance",
+      "cite": "A.R.S. §28-730(A)",
+      "url": "https://www.azleg.gov/ars/28/00730.htm"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "A.R.S. §28-792(A),(B)",
+      "url": "https://www.azleg.gov/ars/28/00792.htm"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "A.R.S. §28-735",
+      "url": "https://www.azleg.gov/ars/28/00735.htm"
+    },
+    {
+      "field": "move_over",
+      "cite": "A.R.S. §28-775(E),(F)",
+      "url": "https://www.azleg.gov/ars/28/00775.htm"
+    },
+    {
+      "field": "school_bus",
+      "cite": "A.R.S. §28-857(A),(E),(F)",
+      "url": "https://www.azleg.gov/ars/28/00857.htm"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "A.R.S. §28-914(A)(1),(D)",
+      "url": "https://www.azleg.gov/ars/28/00914.htm"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "A.R.S. §28-914(A)(2)",
+      "url": "https://www.azleg.gov/ars/28/00914.htm"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "A.R.S. §28-721(B)",
+      "url": "https://www.azleg.gov/ars/28/00721.htm"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "A.R.S. §28-792",
+      "url": "https://www.azleg.gov/ars/28/00792.htm"
+    },
+    {
+      "field": "general",
+      "cite": "A.R.S. §28-645",
+      "url": "https://www.azleg.gov/ars/28/00645.htm"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Right turn may be prohibited by an erected sign",
+      "Left turn may be prohibited by an erected sign"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "Driver on a one-way street intersecting a one-way street where traffic moves left may stop and then turn left on red, yielding; unless sign prohibits."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Steady yellow warns the green is ending and a red follows when traffic shall not enter the intersection (statute does not mandate stopping; permissive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 25,
+    "business_district": 25,
+    "rural_undivided_highway": 65,
+    "interstate_rural": 75,
+    "interstate_urban": 65,
+    "school_zone": 15,
+    "notes": "Prima facie limits: 25 mph in a business or residential district; 15 mph approaching a school crossing; 65 mph elsewhere. Local authorities may alter by engineering study (up to 65 in business/residence districts; school-adjacent streets). | IIHS max posted limits; trucks 65. 28-701(B): 25 business/residential district; 65 other locations; 15 approaching a school crossing (school_zone=15 reflects that, not a general school-zone statute). Basic rule 28-701(A). | school_zone_note: 15 mph 'approaching a school crossing' prima facie; actual school zone limits are locally posted | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "vehicle's half of the roadway, or opposite half if pedestrian approaching so closely as to be in danger",
+    "unmarked_crosswalks_exist": true,
+    "notes": "\"yield the right-of-way, slowing down or stopping if need be\". Verified on azleg.gov."
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": null
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance",
+      "any_disabled_vehicle_with_hazards"
+    ],
+    "slow_down_mph_below_limit": "change to a non-adjacent lane if safe, otherwise slow to a reasonable/safe speed (no mph figure)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "separate roadways only; two-way center turn lane NOT a separate roadway (28-857(F))"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": null,
+    "notes": "Rule keyed to 'less than normal speed of traffic'; no separate left-lane-only offence read."
+  },
+  "u_turn": {
+    "rule": null
+  },
+  "headlights": {
+    "wipers_on_rule": false,
+    "notes": null
+  },
+  "quirks": [
+    "Left on red only one-way to one-way.",
+    "Inoperative signal: treat as stop-controlled (28-645(C) text begins 'shall bring the vehicle to a com[plete stop]' - truncated in read).",
+    "Prima facie default of 25 mph in business/residential districts (cities commonly post 25-35).",
+    "Pedestrian crosswalk duty is yield (halves-of-roadway), not stop.",
+    "Handheld ban took effect 2021 (§28-914 rewrite); some cities had earlier local bans preempted by state.",
+    "Not verified: school-zone mph statutory number, U-turn rule, double-yellow bicycle passing, headlights/wipers.",
+    "Motorcycle lane filtering legal between stopped vehicles at <= 15 mph on roads with limits <= 45 mph (A.R.S. §28-903(C), 2022). (medium confidence)"
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "medium",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "headlights": "low"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "state": "OH",
+  "name": "Ohio",
+  "code_name": "Ohio Revised Code ch. 4511",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "ORC §4511.13(C)(1)(b),(C)(4)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.13"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "ORC §4511.13(C)(1)(b)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.13"
+    },
+    {
+      "field": "yellow",
+      "cite": "ORC §4511.13(B)(1)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.13"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "ORC §4511.21(B)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.21"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "ORC 4511.21",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.21"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "ORC §4511.21(A)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.21"
+    },
+    {
+      "field": "following_distance",
+      "cite": "ORC §4511.34(A)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.34"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "ORC §4511.46(A),(D)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.46"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "ORC §4511.27(A)(1)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.27"
+    },
+    {
+      "field": "move_over",
+      "cite": "ORC §4511.213(A)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.213"
+    },
+    {
+      "field": "school_bus",
+      "cite": "ORC §4511.75(A),(C)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.75"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "ORC §4511.204(A),(B)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.204"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "ORC §4511.204(A); §4511.205",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.204"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "ORC §4511.25(B)(1),(B)(2)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.25"
+    },
+    {
+      "field": "u_turn",
+      "cite": "ORC §4511.13(A)(1)(a),(E)(1); §4511.37",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.13"
+    },
+    {
+      "field": "headlights",
+      "cite": "ORC §4513.03(A)(1)-(3)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4513.03"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "Ohio R.C. §4511.46",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.46"
+    },
+    {
+      "field": "general",
+      "cite": "Ohio R.C. §4511.13",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.13"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Local authorities may prohibit by ordinance with posted signs (§4511.13(C)(4))",
+      "No turn when a traffic control device prohibits turn on red or when a steady red ARROW is displayed"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "After stopping, may turn left from a one-way street into a one-way street on steady circular red unless prohibited; subject to stop-sign rules."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Steady circular yellow warns that the green movement is being terminated or that a steady red will be exhibited immediately thereafter, when traffic shall not enter the intersection; does not itself prohibit entering on yellow (permissive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 25,
+    "business_district": 25,
+    "rural_undivided_highway": 55,
+    "interstate_rural": 70,
+    "interstate_urban": 65,
+    "school_zone": 20,
+    "notes": "Prima facie: 20 mph in school zones during recess/arrival/dismissal when 20 mph signs are erected; 25 mph in all other portions of a municipal corporation (except state routes/through highways outside business districts, 35 mph, and certain 50 mph routes); 55 mph on highways outside municipalities; 60/65/70 on rural divided highways, expressways and freeways; 15 mph in alleys. | IIHS max posted limits. 4511.21(B)(2): 25 in municipal areas outside business districts (excl. state routes/through highways: 35); (B)(3) 35 state routes within municipalities; (B)(5) 55 outside municipalities; (B)(10) 60 on two-lane state routes outside municipalities; (B)(1)(a) school zone 20 during recess/arrival/dismissal; (B)(7) alleys 15. No statutory business-district number in text. Basic rule 4511.21(A). | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute); trucks/combination vehicles 300 ft outside cities (see cite)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "Pedestrian on the half of the roadway on which the vehicle is traveling, or approaching from the opposite half so closely as to be in danger; Driver approaching from rear shall not overtake and pass a vehicle stopped at a marked or unmarked intersection crosswalk to let a pedestrian cross (§4511.46(D)).",
+    "unmarked_crosswalks_exist": null,
+    "notes": "\"yield ... slowing down or stopping if need be\" (or if required by §4511.132). Verified current text."
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": "No bicycle exception found in ORC §4511.31 text read; not verified. 3 ft is 'considered a safe distance' rather than a stated hard minimum."
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "maintenance",
+      "solid_waste",
+      "tow"
+    ],
+    "slow_down_mph_below_limit": "change to a non-adjacent lane if safe, otherwise slow to a reasonable/safe speed (no mph figure)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "highway divided into four or more traffic lanes: opposite-direction traffic need not stop (§4511.75(C)); overtaking traffic must always stop"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": true,
+    "notes": "Minor misdemeanor; no fixed 'left lane for passing only' statute found"
+  },
+  "u_turn": {
+    "rule": "Current §4511.13 expressly permits a u-turn movement on a circular green (and flashing yellow) unless modified by a lane-use sign, turn-prohibition sign, lane marking, roadway design, or other device, yielding to pedestrians and vehicles in the intersection and (for left/u-turns) to oncoming vehicles that are an immediate hazard. §4511.37(A): no turning around on a curve or near a crest where the "
+  },
+  "headlights": {
+    "wipers_on_rule": true,
+    "notes": null
+  },
+  "quirks": [
+    "Ohio now (§4511.13(A)(1)(a), effective June 30, 2025) explicitly permits U-turns on a circular green unless prohibited, with yield duties to pedestrians, vehicles in the intersection, and oncoming traffic (HB 54).",
+    "Handheld phone ban (§4511.204) forbids holding or supporting a device with any part of the body; speakerphone, single touch/swipe, and near-ear calls are carved out; under-18 license holders may not use any device (§4511.205).",
+    "School bus: stop 10 ft away (§4511.75(A)); exception for oncoming traffic only on highways divided into four or more traffic lanes (§4511.75(C)).",
+    "Move-over (§4511.213) includes waste collection and PUCO inspection vehicles; no numeric speed drop.",
+    "Bicycle passing: 3 ft or greater is 'considered a safe passing distance' (§4511.27(A)(1)); no bicycle exception to no-passing zones was found.",
+    "Headlights with wipers (§4513.03(A)(3)) is statutory, but officers cannot stop solely for that violation.",
+    "Speed: 25 mph is the municipal default (state routes within municipalities outside business districts 35), 55 outside municipalities; two-lane state routes may be set to 60 by the director."
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "high",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "u_turn": "high",
+    "headlights": "high"
+  }
+}

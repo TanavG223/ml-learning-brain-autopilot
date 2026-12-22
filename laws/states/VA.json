@@ -1,0 +1,203 @@
+{
+  "state": "VA",
+  "name": "Virginia",
+  "code_name": "Code of Virginia, Title 46.2",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "Va. Code §46.2-835",
+      "url": "https://law.lis.virginia.gov/vacode/46.2-835/"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Va. Code §46.2-835",
+      "url": "https://law.lis.virginia.gov/vacode/46.2-835/"
+    },
+    {
+      "field": "yellow",
+      "cite": null,
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "Va. Code §46.2-924(A)",
+      "url": "https://law.lis.virginia.gov/vacode/46.2-924/"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "Va. Code §§46.2-839, 46.2-905",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "move_over",
+      "cite": "Va. Code §46.2-861.1",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": null,
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "Va. Code §46.2-804(1), §46.2-842.1",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "Va. Code §46.2-833",
+      "url": "https://law.lis.virginia.gov/vacode/46.2-833/"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "No turn on red arrow unless a traffic control device permits (Va. Code §46.2-835)",
+      "Prohibited where a traffic control device prohibits turns on red"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": null,
+    "notes": "§46.2-835 covers right turns only; left-on-red not confirmed from statute (Wikipedia does not list VA among prohibitors)."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "restrictive",
+    "notes": "Soft restrictive (\"stop unless unsafe\"): Verified 2026 text (Va. Code §46.2-833): traffic not already in the intersection shall stop if not reasonably safe to continue; traffic already in shall continue until cleared."
+  },
+  "default_speed_limits_mph": {
+    "residential": null,
+    "business_district": null,
+    "rural_undivided_highway": null,
+    "interstate_rural": 70,
+    "interstate_urban": 70,
+    "school_zone": null,
+    "notes": "IIHS max posted limits only; statutory defaults not verified. | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (UVC §11-310 wording; state section not read)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "stop",
+    "lane_rule": "Pedestrian within the driver's lane or within an adjacent lane and approaching; clearly marked crosswalks, regular pedestrian crossings, and intersections with speed limit <=35 mph",
+    "unmarked_crosswalks_exist": true,
+    "notes": "\"shall stop\" (changed from yield by 2023 legislation). Verified current text."
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": "Must change lanes if lane too narrow to pass at 3 ft"
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance",
+      "utility",
+      "any_disabled_vehicle_with_hazards"
+    ],
+    "slow_down_mph_below_limit": "reduce to a safe speed (and move over a lane if safe)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "Common rule: opposite-direction traffic on a divided highway need not stop; traffic behind the bus and (undivided) approaching must. State statute not individually verified."
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": true
+  },
+  "u_turn": {
+    "rule": null
+  },
+  "headlights": {
+    "wipers_on_rule": true,
+    "notes": null
+  },
+  "quirks": [],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "low",
+    "yellow": "medium",
+    "default_speed_limits_mph": "medium",
+    "basic_speed_law": "low",
+    "following_distance": "low",
+    "crosswalk": "high",
+    "bicycle_passing": "medium",
+    "move_over": "medium",
+    "school_bus": "low",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "medium",
+    "headlights": "high"
+  }
+}

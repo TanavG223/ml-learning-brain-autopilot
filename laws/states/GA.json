@@ -1,0 +1,247 @@
+{
+  "state": "GA",
+  "name": "Georgia",
+  "code_name": "O.C.G.A. Title 40",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "O.C.G.A. §40-6-21(a)(3)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-21/"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "O.C.G.A. §40-6-21(a)(3)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-21/"
+    },
+    {
+      "field": "yellow",
+      "cite": "O.C.G.A. §40-6-21(a)(2)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-21/"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "O.C.G.A. §40-6-181(b)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-181/"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "OCGA 40-6-181",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-181/"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "O.C.G.A. §40-6-180",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-180/"
+    },
+    {
+      "field": "following_distance",
+      "cite": "O.C.G.A. §40-6-49(a)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-49/"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "O.C.G.A. §40-6-91(a),(d)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-91/"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "O.C.G.A. §40-6-56",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-56/"
+    },
+    {
+      "field": "move_over",
+      "cite": "O.C.G.A. §40-6-16(b),(c)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-16/"
+    },
+    {
+      "field": "school_bus",
+      "cite": "O.C.G.A. §40-6-163",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-163/"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "O.C.G.A. §40-6-241(c)(1)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-241/"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "O.C.G.A. §40-6-241(c)(2)-(4)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-241/"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "O.C.G.A. §40-6-40(b); §40-6-184(c),(d)",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-184/"
+    },
+    {
+      "field": "u_turn",
+      "cite": "O.C.G.A. §40-6-121",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-121/"
+    },
+    {
+      "field": "headlights",
+      "cite": "O.C.G.A. §40-8-20",
+      "url": "https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-8-20/"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Right turn on steady red ARROW prohibited (O.C.G.A. §40-6-21(a)(3)(F) per Wikipedia)",
+      "Prohibited where sign posted",
+      "Cities (e.g., Atlanta) have local restrictions"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "Left turn on red allowed only from the left-hand lane of a one-way street onto a one-way street where traffic moves to the driver's left; stop, yield to pedestrians/traffic; not where a sign prohibits."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Steady yellow warns that the related green movement is being terminated (permissive - statute text read does not require stopping, only warning). Red-light entry prohibited."
+  },
+  "default_speed_limits_mph": {
+    "residential": 30,
+    "business_district": null,
+    "rural_undivided_highway": 55,
+    "interstate_rural": 70,
+    "interstate_urban": 70,
+    "school_zone": null,
+    "notes": "30 mph in any urban or residential district unless signed; 35 on unpaved county road; 55 'other locations' (rural); 65 on signed divided non-access-controlled state highways; 70 on signed interstates. No separate business-district default found. School-zone limit is locally posted (no statutory number verified). | IIHS max posted limits. 40-6-181(b): 30 in urban or residential district unless signed; 35 unpaved county road; 55 any other location (maxima). School zone limits set by local/DOT, no statewide number found. Basic law 40-6-180 (secondary source). | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "stop",
+    "lane_rule": "all traffic lanes carrying traffic in one direction of travel; no passing a vehicle stopped for a pedestrian",
+    "unmarked_crosswalks_exist": null,
+    "notes": "\"shall stop and remain stopped\". Text from 2013 PBIC/America Walks compilation of state yielding laws (may be amended since); not re-fetched from the current code"
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": "Speed-reduction wording came from an LLM summary of the FindLaw page; verify against official text before encoding."
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance",
+      "utility"
+    ],
+    "slow_down_mph_below_limit": "change to a non-adjacent lane if safe, otherwise slow to a reasonable/safe speed (no mph figure)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "separate roadways divided by grass median, unpaved area or physical barrier (a painted/continuous turn lane is not a separation)"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": true,
+    "notes": null
+  },
+  "u_turn": {
+    "rule": "No U-turn upon any curve, near the crest of a grade where not visible to approaching traffic, where it cannot be made safely without interfering with traffic, or where prohibited by posted sign."
+  },
+  "headlights": {
+    "wipers_on_rule": false,
+    "notes": "Headlights required during rain/smoke/fog (rain-triggered), not tied to wiper use."
+  },
+  "quirks": [
+    "Left on red only from LEFT lane of one-way onto one-way (not two-way to one-way).",
+    "Crosswalk duty is STOP (not yield) and spans all lanes in the driver's direction, stricter than half-roadway rules.",
+    "Hands-free law applies at red lights; holding a phone is illegal even when stopped in traffic.",
+    "Divided-highway school-bus exemption requires a physical separation (grass/unpaved/barrier).",
+    "Work-zone limits (§40-6-188) need posted signage for citations.",
+    "Not verified: school-zone mph (set locally, commonly 25), business-district default, U-turn at signals."
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "medium",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "u_turn": "high",
+    "headlights": "medium"
+  }
+}

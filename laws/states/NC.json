@@ -1,0 +1,250 @@
+{
+  "state": "NC",
+  "name": "North Carolina",
+  "code_name": "N.C. General Statutes ch. 20",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "N.C.G.S. §20-158(b)(2)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-158.html"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "N.C.G.S. §20-158(b)(2)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-158.html"
+    },
+    {
+      "field": "yellow",
+      "cite": "N.C.G.S. §20-158(b)(2a),(b)(6)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-158.html"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "N.C.G.S. §20-141(b),(d),(e1); §20-141.1",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-141.html"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "G.S. 20-141",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-141.html"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "N.C.G.S. §20-141(a),(h)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-141.html"
+    },
+    {
+      "field": "following_distance",
+      "cite": "N.C.G.S. §20-152",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-152.html"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "N.C.G.S. §20-173(a)-(c)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-173.html"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "N.C.G.S. §20-149(a); §20-150(e)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-150.html"
+    },
+    {
+      "field": "move_over",
+      "cite": "N.C.G.S. §20-157(f)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-157.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "N.C.G.S. §20-217(a),(c)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-217.html"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "N.C.G.S. §20-137.4; §20-137.4A",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-137.4.html"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "N.C.G.S. §20-137.4A",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-137.4A.html"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "N.C.G.S. §20-146(b),(e),(f)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-146.html"
+    },
+    {
+      "field": "headlights",
+      "cite": "N.C.G.S. §20-129(a)(4)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-129.html"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "N.C.G.S. §20-173",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-173.html"
+    },
+    {
+      "field": "general",
+      "cite": "N.C.G.S. §20-158",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-158.html"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Prohibited where an appropriate sign prohibits"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": false,
+    "notes": "N.C.G.S. §20-158(b)(2) authorizes only right turns on steady red; no left-on-red provision."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Steady yellow warns that the green is being terminated or red is immediately forthcoming; statute does not require stopping (permissive). Dark/malfunctioning signal = all-way stop."
+  },
+  "default_speed_limits_mph": {
+    "residential": 35,
+    "business_district": 35,
+    "rural_undivided_highway": 55,
+    "interstate_rural": 70,
+    "interstate_urban": 70,
+    "school_zone": null,
+    "notes": "35 mph inside municipal limits for all vehicles; 55 mph outside municipal limits; interstate up to 70 if set by NCDOT. School-zone limits set locally by ordinance, no lower than 20 mph, enforced only on school days with signage; school property limits can be lower. | IIHS max posted limits. 20-141(b): 35 inside municipal limits, 55 outside (school buses excepted); no residential/business tier. School property limits lower by local ordinance 20-141(e1); no statewide number. Basic rule 20-141(a). | school_zone: locally posted, >=20 mph floor (§20-141.1) | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "no half-of-roadway limitation in text; duty applies to pedestrian crossing the roadway in crosswalk",
+    "unmarked_crosswalks_exist": true,
+    "notes": "\"yield the right-of-way, slowing down or stopping if need be\". Verified."
+  },
+  "bicycle_passing": {
+    "min_ft": 2,
+    "may_cross_double_yellow_to_pass": true,
+    "notes": "General overtaking clearance 2 ft (§20-149(a)); passing a bicycle across a no-passing line requires >= 4 ft or moving completely into the left lane (§20-150(e))."
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance",
+      "utility"
+    ],
+    "slow_down_mph_below_limit": "change to a non-adjacent lane if safe, otherwise slow to a reasonable/safe speed (no mph figure)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "two roadways separated by intervening space incl. center turn lane on roads with 4+ lanes, or barrier"
+  },
+  "handheld_phone_ban": false,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": true,
+    "notes": "(e) enforceable only where signs are posted"
+  },
+  "u_turn": {
+    "rule": null
+  },
+  "headlights": {
+    "wipers_on_rule": true,
+    "notes": null
+  },
+  "quirks": [
+    "RTOR statute now explicitly requires a complete stop and yield to approaching/preparing pedestrians (§20-158(b)(2)b.2).",
+    "No statutory left-on-red.",
+    "Dark signal = all-way stop (§20-158(b)(6)).",
+    "Bicycles may be passed across a solid/double center line with 4 ft or full lane change (§20-150(e)).",
+    "School bus: opposite-direction traffic need not stop on 4+ lane roads with center turn lane.",
+    "Move-over has no mph-reduction number.",
+    "Speed limit 35 mph default inside municipal limits regardless of residential/business."
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "medium",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "headlights": "high"
+  }
+}

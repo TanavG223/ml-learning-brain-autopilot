@@ -1,0 +1,189 @@
+{
+  "state": "SD",
+  "name": "South Dakota",
+  "code_name": "South Dakota Codified Laws, Title 32",
+  "sources": [
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": null,
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "yellow",
+      "cite": null,
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "SDCL §32-27-1",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "SDCL §32-26-26.1",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "move_over",
+      "cite": "S.D. Codified Laws §32-31-6.1",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": null,
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "SDCL §32-26-1",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": []
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": false,
+    "notes": "Wikipedia lists SD as prohibiting left on red unless permitted by local ordinance; statute not retrieved."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "NCHRP 731 App. C (2012) classifies as permissive; current statute not re-fetched."
+  },
+  "default_speed_limits_mph": {
+    "residential": null,
+    "business_district": null,
+    "rural_undivided_highway": null,
+    "interstate_rural": 80,
+    "interstate_urban": 80,
+    "school_zone": null,
+    "notes": "IIHS max posted limits only; transportation commission may set lower; statutory defaults not verified. | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (UVC §11-310 wording; state section not read)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "Clearly marked crosswalk or regular pedestrian crossing (prolongation of sidewalk lines) within a business or residence district",
+    "unmarked_crosswalks_exist": null,
+    "notes": "Text from 2013 PBIC/America Walks compilation of state yielding laws (may be amended since); not re-fetched from the current code"
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": true,
+    "notes": "3 ft on roads posted <=35 mph; 6 ft over 35 mph; may partially cross centerline if safe"
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance",
+      "any_disabled_vehicle_with_hazards"
+    ],
+    "slow_down_mph_below_limit": null
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "Common rule: opposite-direction traffic on a divided highway need not stop; traffic behind the bus and (undivided) approaching must. State statute not individually verified."
+  },
+  "handheld_phone_ban": false,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": null
+  },
+  "u_turn": {
+    "rule": null
+  },
+  "headlights": {
+    "wipers_on_rule": false,
+    "notes": null
+  },
+  "quirks": [],
+  "confidence": {
+    "right_on_red": "medium",
+    "left_on_red_one_way_to_one_way": "low",
+    "yellow": "medium",
+    "default_speed_limits_mph": "medium",
+    "basic_speed_law": "low",
+    "following_distance": "low",
+    "crosswalk": "medium",
+    "bicycle_passing": "high",
+    "move_over": "medium",
+    "school_bus": "low",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "medium",
+    "headlights": "low"
+  }
+}

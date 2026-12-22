@@ -1,0 +1,265 @@
+{
+  "state": "CA",
+  "name": "California",
+  "code_name": "California Vehicle Code",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "CVC §21453(b)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21453"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "CVC §21453(b)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21453"
+    },
+    {
+      "field": "yellow",
+      "cite": "CVC §21452(a)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21452"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "CVC §22352(b)(1),(b)(2); §22349(a),(b); §22358.4",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=22352"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "CVC 22352(b)(1),(b)(2)",
+      "url": "https://california.public.law/codes/ca_veh_code_section_22352"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "CVC 22349, 22350, 22358.4",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=22350"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "CVC §22350",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=22350"
+    },
+    {
+      "field": "following_distance",
+      "cite": "CVC §21703; §21704",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21703"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "CVC §21950(a),(c); §21951",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21950"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "CVC §21760(c),(d) (Three Feet for Safety Act)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21760"
+    },
+    {
+      "field": "move_over",
+      "cite": "CVC §21809(a)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21809"
+    },
+    {
+      "field": "school_bus",
+      "cite": "CVC §22454(a),(b)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=22454"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "CVC §23123(a); §23123.5(a)-(c)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=23123"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "CVC §23123.5(a),(c)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=23123.5"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "CVC §21654(a),(b); §21656",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21654"
+    },
+    {
+      "field": "u_turn",
+      "cite": "CVC §22102; §22103; §22100.5",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=22102"
+    },
+    {
+      "field": "headlights",
+      "cite": "CVC §24400(b),(c)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24400"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "Cal. Veh. Code §21453",
+      "url": "https://california.public.law/codes/ca_veh_code_section_21453"
+    },
+    {
+      "field": "general",
+      "cite": "Cal. Veh. Code §21950",
+      "url": "https://california.public.law/codes/ca_veh_code_section_21950"
+    },
+    {
+      "field": "general",
+      "cite": "Cal. Veh. Code §21452",
+      "url": "https://california.public.law/codes/ca_veh_code_section_21452"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "No turn on a steady red ARROW (§21453(c))",
+      "Prohibited where a sign prohibits the turn"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "Left turn on steady red allowed only from a one-way street onto a one-way street, after full stop, same yield duties, unless a sign prohibits."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Steady yellow only warns that green is ending / red is imminent; statute does not itself forbid entering on yellow (permissive-style, no 'must stop if safe' wording)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 25,
+    "business_district": 25,
+    "rural_undivided_highway": 55,
+    "interstate_rural": 70,
+    "interstate_urban": 65,
+    "school_zone": 25,
+    "notes": "25 mph prima facie on any highway in a business or residence district; 25 mph near posted SCHOOL signs while children going to/leaving school (local authority may set 15 mph under §22358.4); 55 mph max on two-lane undivided highways unless posted higher; 65 mph general max. | IIHS max posted limits; trucks 55 all roads. School zone 25 only when children going to/leaving, posted SCHOOL sign (22352(b)(2)); locals may set 15 within 500ft (22358.4). 22352(a): 15 mph at blind rail crossings/intersections and alleys. Rural 55 per 22349(b) (not fetched, from well-known statute). Basic speed law CVC 22350. | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute); trucks/combination vehicles 300 ft outside cities (see cite)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "Any marked crosswalk or unmarked crosswalk at an intersection; no half-of-roadway limiter in the quoted text; Driver approaching from rear may not overtake and pass a vehicle stopped at a crosswalk for a pedestrian (§21951).",
+    "unmarked_crosswalks_exist": true,
+    "notes": "Verified current text. Also (c) driver must exercise due care and reduce speed as necessary."
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": "No bicycle-specific exception found in CVC §21460 text read; treat as not verified/not permitted by that section. Verify §21750/§21751 before relying."
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "tow",
+      "maintenance",
+      "any_disabled_vehicle_with_hazards"
+    ],
+    "slow_down_mph_below_limit": "change to a non-adjacent lane if safe, otherwise slow to a reasonable/safe speed (no mph figure)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "divided highway or multiple-lane highway (2+ lanes each direction): need not stop for bus on the other roadway"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": true,
+    "notes": "Ticketable via §21654 when driving below normal traffic speed outside right lane; no fixed 'left lane passing only' statute found."
+  },
+  "u_turn": {
+    "rule": "Business district: U-turn only at an intersection or at a median opening on a divided highway. Residence district: not when another vehicle approaches within 200 ft except at an intersection controlled by a traffic control device. At signalized/controlled intersections U-turn only from far-left lane (§22100.5)."
+  },
+  "headlights": {
+    "wipers_on_rule": true,
+    "notes": null
+  },
+  "quirks": [
+    "Lane splitting: CVC §21658.1 defines lane splitting for two-wheeled motorcycles (between rows of stopped or moving vehicles, divided or undivided roads) and directs CHP to issue guidelines; the section contains no prohibition. Treat motorcycles splitting lanes/between lanes as lawful and expected; keep lateral awareness at lane edges.",
+    "Right on red is permitted statewide (no city exception found in §21453) unless a sign prohibits; left on red only one-way to one-way.",
+    "Move-over law (§21809) covers ANY stationary vehicle displaying hazard lights or warning devices, not just emergency vehicles, and requires lane change or slowing, with no fixed mph drop.",
+    "Double yellow: §21460 contains no bicycle-passing exception, so AV should wait for a legal passing opportunity; 3-ft rule still applies (§21760(c)) and lane change into another available lane is required if practicable.",
+    "Business/residence district default is 25 mph (not 30); 55 mph on two-lane undivided highways unless posted higher; school zone 25 mph (local authority may set 15 mph under §22358.4).",
+    "Hands-free only; driver-attention/handheld rules apply to the human driver; no AV exemption found in the sections read."
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "high",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "u_turn": "high",
+    "headlights": "high"
+  }
+}

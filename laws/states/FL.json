@@ -1,0 +1,264 @@
+{
+  "state": "FL",
+  "name": "Florida",
+  "code_name": "Florida Statutes ch. 316",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "Fla. Stat. §316.075(1)(c)1.a.",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.075"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Fla. Stat. §316.075(1)(c)1.b.",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.075"
+    },
+    {
+      "field": "yellow",
+      "cite": "Fla. Stat. §316.075(1)(b)1.",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.075"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "Fla. Stat. §316.183(2); §316.187; §316.1895(5)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.183"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "Fla. Stat. 316.183",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.183.html"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "Fla. Stat. 316.1895",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2024/316.1895"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "Fla. Stat. §316.183(1),(4)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.183"
+    },
+    {
+      "field": "following_distance",
+      "cite": "Fla. Stat. §316.0895(1),(2)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.0895"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "Fla. Stat. §316.130(7)(a)-(c),(9)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.130"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "Fla. Stat. §316.083(2),(3); §316.0875(3)(c)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.083"
+    },
+    {
+      "field": "move_over",
+      "cite": "Fla. Stat. §316.126(1)(b)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.126"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Fla. Stat. §316.172(1),(2)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.172"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "Fla. Stat. §316.306(3)(a)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.306"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "Fla. Stat. §316.305(3)(a),(b)7",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.305"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "Fla. Stat. §316.081(2),(3)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.081"
+    },
+    {
+      "field": "u_turn",
+      "cite": "Fla. Stat. §316.1515; §316.152; §316.075(1)(a)2.",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.1515"
+    },
+    {
+      "field": "headlights",
+      "cite": "Fla. Stat. §316.217(1)",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.217"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "Fla. Stat. §316.130",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.130.html"
+    },
+    {
+      "field": "general",
+      "cite": "Fla. Stat. §316.075",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.075.html"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Municipal/county authorities may prohibit by posted sign",
+      "Municipal and county authorities may prohibit right turn on red by erecting a sign",
+      "Left-on-red local prohibition also allowed by sign"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "Driver on a one-way street intersecting another one-way street with traffic moving left may turn left on red after stopping, yielding to pedestrians and traffic; local authorities may prohibit by sign on the signal."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "Steady yellow warns that green is terminating or red will be exhibited immediately, 'when vehicular traffic shall not enter the intersection'; does not prohibit entry while yellow (permissive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 30,
+    "business_district": 30,
+    "rural_undivided_highway": 55,
+    "interstate_rural": 70,
+    "interstate_urban": 65,
+    "school_zone": null,
+    "notes": "30 mph in business or residence districts (counties/municipalities may set 20 or 25 on residential local streets after investigation), 55 mph at all other locations; DOT may set up to 70 mph on limited-access highways and 65 on qualifying divided four-lane highways outside urban areas. School-zone limit not less than 15 mph (except by local regulation) and not more than 20 mph in an urbanized area, in force 30 minutes before/during/after school periods. Minimum speed 40 on 4+ lane interstates (50 where 70 posted). | IIHS max posted limits. 30 in business or residence districts, 55 elsewhere; locals may set 20/25 on residential streets. School zone: no fixed statewide value; 316.1895(5) says not below 15 (except local) and not above 20 in urbanized areas, during arrival/departure +-30min. Basic law 316.183(1). | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute); trucks/combination vehicles 300 ft outside cities (see cite)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "yield",
+    "lane_rule": "(c) Pedestrian crossing in a crosswalk; (a)/(b) stop-and-remain-stopped rules apply when pedestrian is in or steps into the crosswalk upon the half of the roadway on which the vehicle travels or approaching so closely from the opposite half as to be in danger; Driver approaching from rear shall not overtake and pass a vehicle stopped at a marked crosswalk or unmarked intersection crosswalk to let a pedestrian cross (§316.130(9)).",
+    "unmarked_crosswalks_exist": null,
+    "notes": "Yield at unsignaled/unsigned crosswalks; stop required at signals and where signage so indicates"
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": true,
+    "notes": "Allowed briefly and only to the extent necessary to pass a bicycle at >= 3 ft safely (§316.0875(3)(c))"
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "tow",
+      "maintenance",
+      "utility",
+      "solid_waste",
+      "any_disabled_vehicle_with_hazards"
+    ],
+    "slow_down_mph_below_limit": "20 mph below posted if posted >= 25; 5 mph if posted <= 20 (two-lane roads)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "divided highway with >=5 ft unpaved space, raised median, or physical barrier: opposite-direction traffic need not stop"
+  },
+  "handheld_phone_ban": false,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "required",
+    "left_lane_camping_ticketable": true,
+    "notes": "Noncriminal moving violation (§316.081(5))"
+  },
+  "u_turn": {
+    "rule": "No U-turn unless it can be made safely and without interfering with traffic and is not prohibited by posted signs; no U-turn on a curve or near crest of a grade where vehicle cannot be seen within 500 ft (§316.152). A driver facing a green arrow may U-turn unless prohibited."
+  },
+  "headlights": {
+    "wipers_on_rule": false,
+    "notes": "Headlights required during rain/smoke/fog (rain-triggered), not tied to wiper use."
+  },
+  "quirks": [
+    "'Steer It, Clear It': Fla. Stat. §316.061(2) requires drivers in a crash involving only damage to move a damaged vehicle that obstructs traffic so as not to block the regular flow (failure is a nonmoving violation).",
+    "Left-lane law §316.081(3): may not stay in the far-left lane when you know or should know you are being overtaken from behind by a faster vehicle; exceptions when overtaking or preparing a left turn.",
+    "Florida's texting ban §316.305(3)(b)7 explicitly exempts an autonomous vehicle with the automated driving system engaged.",
+    "Crosswalk yield vs stop: yield at unsignaled, unsigned crosswalks (§316.130(7)(c)); stop and remain stopped at signals and where signage says so; may not pass a car stopped at a crosswalk (§316.130(9)).",
+    "3-ft bicycle passing (§316.083), and drivers may briefly cross the no-passing line to pass a bicycle (§316.0875(3)(c)).",
+    "Move-over reaches beyond emergency vehicles to sanitation, utility, wreckers, maintenance and disabled vehicles with hazard lights, with a 20 mph/5 mph speed drop if the lane can't be vacated (two-lane roads).",
+    "Handheld phone ban only in: school crossings, school zones, and work zones (with personnel present)"
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "high",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "u_turn": "high",
+    "headlights": "medium"
+  }
+}

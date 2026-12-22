@@ -1,0 +1,259 @@
+{
+  "state": "DC",
+  "name": "District of Columbia",
+  "code_name": "D.C. Code / 18 DCMR",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "D.C. Code §50-2201.04e [Repealed]; D.C. Law 26-189 §7224",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-2201.04e"
+    },
+    {
+      "field": "right_on_red",
+      "cite": "18 DCMR §2103.7(c); D.C. Law 24-214 §2(d); D.C. Law 26-189 §7224",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleDetail.aspx?RuleId=R0003025"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "18 DCMR §2103.7",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleDetail.aspx?RuleId=R0003025"
+    },
+    {
+      "field": "yellow",
+      "cite": "18 DCMR §2103.5",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleDetail.aspx?RuleId=R0003025"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "18 DCMR §2200.6-2200.9",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleDetail.aspx?RuleId=R0054893"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "DDOT speeding laws",
+      "url": "https://ddot.dc.gov/page/speeding-laws-fines-and-safety-tips"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "DC Code 38-3107",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/38-3107"
+    },
+    {
+      "field": "basic_speed_law",
+      "cite": "18 DCMR §2200.3-2200.5",
+      "url": "https://dcregs.dc.gov/Common/DCMR/RuleDetail.aspx?RuleId=R0054893"
+    },
+    {
+      "field": "following_distance",
+      "cite": "18 DCMR §2201.9",
+      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=18-2201"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "D.C. Code §50-2201.28(a),(a-1)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-2201.28"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "18 DCMR §2202.10",
+      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=18-2202"
+    },
+    {
+      "field": "move_over",
+      "cite": "18 DCMR §2210.6-2210.7",
+      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=18-2210"
+    },
+    {
+      "field": "school_bus",
+      "cite": "18 DCMR §2209.1",
+      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=18-2209"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "D.C. Code §50-1731.04(a)-(c)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-1731.04"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "texting_ban",
+      "cite": "D.C. Code §50-1731.03-.04",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-1731.04"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "18 DCMR §2201.2",
+      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=18-2201"
+    },
+    {
+      "field": "u_turn",
+      "cite": "18 DCMR §2204.1,2204.6-2204.8,2204.10",
+      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=18-2204"
+    },
+    {
+      "field": "headlights",
+      "cite": "18 DCMR §703.1, §703.10",
+      "url": "https://dcregs.dc.gov/Common/DCMR/SectionList.aspx?SectionNumber=18-703"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "general",
+      "cite": "D.C. Code §50-2201.28",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-2201.28"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Prohibited where NO TURN ON RED is posted (18 DCMR §2204.6) — common in DC.",
+      "The citywide RTOR ban (D.C. Law 24-214 amending D.C. Code §50-2201.04e) was never implemented (funding contingency) and §50-2201.04e is marked [Repealed] by D.C. Law 26-189 §7224 (Oct. 2, 2026); §7224 text itself not read."
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": false,
+    "notes": "18 DCMR §2103.7 authorizes right turns on steady red only; no left-on-red provision found."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "restrictive",
+    "notes": "Steady yellow: warned green terminating/red to follow; traffic shall stop before the nearest crosswalk unless so close that a stop cannot safely be made (restrictive)."
+  },
+  "default_speed_limits_mph": {
+    "residential": 20,
+    "business_district": 20,
+    "rural_undivided_highway": null,
+    "interstate_rural": null,
+    "interstate_urban": 55,
+    "school_zone": 15,
+    "notes": "Maximum lawful speed 20 mph on all streets and highways unless otherwise designated (2200.6); 15 mph in alleys (2200.7); school zones 15 mph 6:00 a.m.-7:00 p.m. unless signed otherwise (2200.8); 15 mph adjacent to signed playgrounds/recreation/health facilities etc. at signed times (2200.9). Section last amended Feb 21 2025 (72 DCR 1689). DDOT FAQ: default 20 mph in effect June 1 2020. | IIHS max posted limits; IIHS lists no rural/limited-access categories. DDOT states default max is 20 mph on all streets unless designated (emergency/permanent rule 2020; 18 DCMR 2200 text not fetched). IIHS lists 'other roads' 25 (conflict, older). School zones 15 mph per signs (18 DCMR 2200 / DC Code 38-3107: 15 mph 6am-7pm, DDOT may raise arterials to 25). No rural roads. Basic speed law not verified. | note: Many arterials posted 25-30; posted limits govern. | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (no numeric gap in statute)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "stop",
+    "lane_rule": "pedestrian in vehicle's lane or within one lane approaching it (incl. lane being turned into)",
+    "unmarked_crosswalks_exist": true,
+    "notes": "\"shall stop and give the right-of-way\" (D.C. Law 15-224 substituted stop for yield). Marked crosswalk or unmarked crosswalk at an intersection. Lane description from a summary of the current section."
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": null
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "any_disabled_vehicle_with_hazards"
+    ],
+    "slow_down_mph_below_limit": "change to a non-adjacent lane if safe, otherwise slow to a reasonable/safe speed (no mph figure)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "opposite-direction traffic on a street with a median strip divider"
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "slower traffic keep right",
+    "left_lane_camping_ticketable": null,
+    "notes": null
+  },
+  "u_turn": {
+    "rule": "No U-turn on a curve/near crest of a grade where not visible within 500 ft; no U-turn at an intersection controlled by traffic lights or a police officer or on an adjacent crosswalk unless allowed per 2203.2; no U-turn across a bicycle lane; obey NO U-TURN signs; must be safe."
+  },
+  "headlights": {
+    "wipers_on_rule": true,
+    "notes": null
+  },
+  "quirks": [
+    "Right on red: legal after a full stop unless signed — but NO TURN ON RED signs are widespread; the never-implemented citywide ban was repealed in 2026 (D.C. Law 26-189 §7224).",
+    "20 mph default speed limit (2200.6) on unposted streets; 15 mph alleys and school zones (6am-7pm).",
+    "Crosswalk duty is STOP in the vehicle's lane or one lane away, including the lane being turned into; and others must stop before passing a car stopped at an unsignalized marked crosswalk.",
+    "School-bus exception only for median-divided streets.",
+    "Heavy automated enforcement (speed, red light, stop sign, bus lane).",
+    "Not verified: left on red (none found), texting-specific provision, double-yellow bicycle passing, DCMR text was extracted from rule documents bearing 1/1/1900 effective-date placeholder."
+  ],
+  "confidence": {
+    "right_on_red": "medium",
+    "left_on_red_one_way_to_one_way": "medium",
+    "yellow": "high",
+    "default_speed_limits_mph": "high",
+    "basic_speed_law": "high",
+    "following_distance": "high",
+    "crosswalk": "high",
+    "bicycle_passing": "high",
+    "move_over": "medium",
+    "school_bus": "high",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "high",
+    "u_turn": "high",
+    "headlights": "high"
+  }
+}

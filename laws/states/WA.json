@@ -1,0 +1,198 @@
+{
+  "state": "WA",
+  "name": "Washington",
+  "code_name": "Revised Code of Washington, Title 46",
+  "sources": [
+    {
+      "field": "right_on_red",
+      "cite": "RCW 46.61.055(3)",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.055"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "RCW 46.61.055(3)",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.055"
+    },
+    {
+      "field": "yellow",
+      "cite": null,
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "default_speed_limits_mph",
+      "cite": "IIHS speed limit laws table",
+      "url": "https://www.iihs.org/research-areas/speed/speed-limit-laws"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "RCW 46.61.235(1)",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.235"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "RCW 46.61.110",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "move_over",
+      "cite": "RCW 46.61.212",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "RCW 46.61.370",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "handheld_phone_ban",
+      "cite": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws/issues/distracted-driving"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "RCW 46.61.100",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "bicycle_passing",
+      "cite": "NCSL Safely Passing Bicyclists Chart",
+      "url": "https://www.ncsl.org/transportation/safely-passing-bicyclists-chart"
+    },
+    {
+      "field": "headlights",
+      "cite": "Secondary wiper/headlight lists (Jalopnik, YourMechanic, TheCarBuzz); statute checks where noted",
+      "url": "https://www.jalopnik.com/2117391/using-wipers-without-headlights-illegal-us-states/"
+    },
+    {
+      "field": "yellow",
+      "cite": "NCHRP Report 731 App. C (yellow-law classification by state, 2012)",
+      "url": "https://redlightrobber.com/red/links_pdf/NCHRP-Guidelines-for-Timing-RPT-731.pdf"
+    },
+    {
+      "field": "crosswalk",
+      "cite": "PBIC/America Walks State by State Yielding Laws (2013)",
+      "url": "https://www.pedbikeinfo.org/downloads/StatebyStateYieldingLaws_2013.xls"
+    },
+    {
+      "field": "left_on_red_one_way_to_one_way",
+      "cite": "Wikipedia: Turn on red (pointer only)",
+      "url": "https://en.wikipedia.org/wiki/Turn_on_red"
+    },
+    {
+      "field": "move_over",
+      "cite": "AAA Digest summary of move-over laws (partial: AZ, CA, ID, MT, NV, OR, UT, WA, WY)",
+      "url": "https://www.mwg.aaa.com/via/car/move-over-laws"
+    },
+    {
+      "field": "move_over",
+      "cite": "NCSL: States toughen move-over laws",
+      "url": "https://www.ncsl.org/resources/details/states-toughen-move-over-laws-to-protect-first-responders-roadside-workers"
+    },
+    {
+      "field": "keep_right_except_to_pass",
+      "cite": "MIT (Coffin) State keep-right laws table (dated)",
+      "url": "https://www.mit.edu/~jfc/right.html"
+    },
+    {
+      "field": "school_bus",
+      "cite": "Wikipedia: School bus traffic stop laws",
+      "url": "https://en.wikipedia.org/wiki/School_bus_traffic_stop_laws"
+    },
+    {
+      "field": "school_bus",
+      "cite": "EdWeek: when cars must stop for school buses",
+      "url": "https://www.edweek.org/leadership/when-cars-have-to-stop-for-school-buses-and-when-they-dont-in-every-state/2023/06"
+    },
+    {
+      "field": "move_over",
+      "cite": "KY legislature 'Slow Down Move Over' state chart (Jan 2024) - used for statute numbers only",
+      "url": "https://apps.legislature.ky.gov/CommitteeDocuments/95/28499/HB%2019%20SDMO%20State%20Chart.pdf"
+    }
+  ],
+  "right_on_red": {
+    "allowed": true,
+    "after_stop": true,
+    "exceptions": [
+      "Prohibited where a sign posted by competent authority prohibits it"
+    ]
+  },
+  "left_on_red_one_way_to_one_way": {
+    "allowed": true,
+    "notes": "Left turn from a one-way OR two-way street into a one-way street carrying traffic in the direction of the turn after stopping; also allowed on red arrow after stopping. Local restrictions exist (e.g., Seattle). Also allowed from a two-way onto a one-way street."
+  },
+  "yellow": {
+    "permissive_or_restrictive": "permissive",
+    "notes": "NCHRP 731 App. C (2012) classifies as permissive; current statute not re-fetched."
+  },
+  "default_speed_limits_mph": {
+    "residential": null,
+    "business_district": null,
+    "rural_undivided_highway": null,
+    "interstate_rural": 70,
+    "interstate_urban": 60,
+    "school_zone": null,
+    "notes": "IIHS max posted limits only; 75 on specified segments; trucks 60; statutory defaults not verified. | interstate_* = IIHS maximum posted limits, not unposted defaults."
+  },
+  "speeding_tolerance": null,
+  "basic_speed_law": true,
+  "following_distance": {
+    "rule": "reasonable and prudent (UVC §11-310 wording; state section not read)"
+  },
+  "crosswalk": {
+    "yield_or_stop": "stop",
+    "lane_rule": "Pedestrian upon or within one lane of the half of the roadway on which the vehicle is traveling or onto which it is turning (half = all lanes in one direction)",
+    "unmarked_crosswalks_exist": true,
+    "notes": "\"shall stop and remain stopped\". Verified."
+  },
+  "bicycle_passing": {
+    "min_ft": 3,
+    "may_cross_double_yellow_to_pass": null,
+    "notes": "3 ft where practicable; move fully into left lane if multiple lanes"
+  },
+  "move_over": {
+    "applies_to": [
+      "emergency",
+      "police",
+      "tow",
+      "maintenance",
+      "utility"
+    ],
+    "slow_down_mph_below_limit": "at least 10 mph below posted limit if unable to move over (AAA summary)"
+  },
+  "school_bus": {
+    "stop_both_directions_divided_highway": false,
+    "notes": "Opposite traffic need not stop on highways with 3+ lanes (a center turn lane counts toward the lane count)."
+  },
+  "handheld_phone_ban": true,
+  "texting_ban": true,
+  "keep_right_except_to_pass": {
+    "rule": "required",
+    "left_lane_camping_ticketable": true
+  },
+  "u_turn": {
+    "rule": null
+  },
+  "headlights": {
+    "wipers_on_rule": false,
+    "notes": "RCW 46.37.020 verified: no wiper trigger, only 1000-ft visibility"
+  },
+  "quirks": [
+    "Cyclists may treat stop signs as yield signs (RCW 46.61.190, 2020). (medium confidence)"
+  ],
+  "confidence": {
+    "right_on_red": "high",
+    "left_on_red_one_way_to_one_way": "high",
+    "yellow": "medium",
+    "default_speed_limits_mph": "medium",
+    "basic_speed_law": "low",
+    "following_distance": "low",
+    "crosswalk": "high",
+    "bicycle_passing": "medium",
+    "move_over": "medium",
+    "school_bus": "medium",
+    "handheld_phone_ban": "high",
+    "texting_ban": "high",
+    "keep_right_except_to_pass": "medium",
+    "headlights": "high"
+  }
+}
